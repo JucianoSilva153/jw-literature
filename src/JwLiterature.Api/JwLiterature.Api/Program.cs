@@ -9,6 +9,8 @@ builder.Services.AddDbContext<JwLiteratureDbContext>(options =>
 
 builder.Services.AddScoped<PublicacaoService>();
 builder.Services.AddScoped<CongregacaoService>();
+builder.Services.AddScoped<MovimentoService>();
+builder.Services.AddScoped<StockService>();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
