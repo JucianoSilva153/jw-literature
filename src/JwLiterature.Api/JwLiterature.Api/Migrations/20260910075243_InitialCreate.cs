@@ -15,8 +15,7 @@ namespace JwLiterature.Api.Migrations
                 name: "Congregacoes",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "INTEGER", nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true),
+                    Id = table.Column<Guid>(type: "TEXT", nullable: false),
                     Nome = table.Column<string>(type: "TEXT", maxLength: 200, nullable: false)
                 },
                 constraints: table =>
@@ -28,8 +27,7 @@ namespace JwLiterature.Api.Migrations
                 name: "Publicacoes",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "INTEGER", nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true),
+                    Id = table.Column<Guid>(type: "TEXT", nullable: false),
                     Codigo = table.Column<string>(type: "TEXT", maxLength: 50, nullable: true),
                     Nome = table.Column<string>(type: "TEXT", maxLength: 200, nullable: false),
                     Idioma = table.Column<string>(type: "TEXT", maxLength: 50, nullable: false),
@@ -44,9 +42,8 @@ namespace JwLiterature.Api.Migrations
                 name: "Assinaturas",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "INTEGER", nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true),
-                    PublicacaoId = table.Column<int>(type: "INTEGER", nullable: false),
+                    Id = table.Column<Guid>(type: "TEXT", nullable: false),
+                    PublicacaoId = table.Column<Guid>(type: "TEXT", nullable: false),
                     Publicador = table.Column<string>(type: "TEXT", maxLength: 200, nullable: false),
                     Quantidade = table.Column<int>(type: "INTEGER", nullable: false),
                     DataAdesao = table.Column<DateTime>(type: "TEXT", nullable: false)
@@ -66,10 +63,9 @@ namespace JwLiterature.Api.Migrations
                 name: "ContagensFisicas",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "INTEGER", nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true),
+                    Id = table.Column<Guid>(type: "TEXT", nullable: false),
                     Data = table.Column<DateTime>(type: "TEXT", nullable: false),
-                    PublicacaoId = table.Column<int>(type: "INTEGER", nullable: false),
+                    PublicacaoId = table.Column<Guid>(type: "TEXT", nullable: false),
                     QuantidadeContada = table.Column<int>(type: "INTEGER", nullable: false),
                     QuantidadeCalculadaNoMomento = table.Column<int>(type: "INTEGER", nullable: false),
                     Diferenca = table.Column<int>(type: "INTEGER", nullable: false)
@@ -89,12 +85,11 @@ namespace JwLiterature.Api.Migrations
                 name: "Movimentos",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "INTEGER", nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true),
+                    Id = table.Column<Guid>(type: "TEXT", nullable: false),
                     Data = table.Column<DateTime>(type: "TEXT", nullable: false),
                     Tipo = table.Column<int>(type: "INTEGER", nullable: false),
-                    PublicacaoId = table.Column<int>(type: "INTEGER", nullable: false),
-                    CongregacaoId = table.Column<int>(type: "INTEGER", nullable: false),
+                    PublicacaoId = table.Column<Guid>(type: "TEXT", nullable: false),
+                    CongregacaoId = table.Column<Guid>(type: "TEXT", nullable: false),
                     Publicador = table.Column<string>(type: "TEXT", maxLength: 200, nullable: true),
                     Quantidade = table.Column<int>(type: "INTEGER", nullable: false),
                     Observacoes = table.Column<string>(type: "TEXT", maxLength: 500, nullable: true)
@@ -120,9 +115,8 @@ namespace JwLiterature.Api.Migrations
                 name: "PedidosEspeciais",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "INTEGER", nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true),
-                    PublicacaoId = table.Column<int>(type: "INTEGER", nullable: true),
+                    Id = table.Column<Guid>(type: "TEXT", nullable: false),
+                    PublicacaoId = table.Column<Guid>(type: "TEXT", nullable: true),
                     DescricaoLivre = table.Column<string>(type: "TEXT", maxLength: 500, nullable: true),
                     Publicador = table.Column<string>(type: "TEXT", maxLength: 200, nullable: false),
                     Estado = table.Column<int>(type: "INTEGER", nullable: false),

@@ -1,10 +1,14 @@
 using JwLiterature.Api.Data;
+using JwLiterature.Api.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<JwLiteratureDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddScoped<PublicacaoService>();
+builder.Services.AddScoped<CongregacaoService>();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();

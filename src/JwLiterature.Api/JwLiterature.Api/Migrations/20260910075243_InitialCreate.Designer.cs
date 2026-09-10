@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace JwLiterature.Api.Migrations
 {
     [DbContext(typeof(JwLiteratureDbContext))]
-    [Migration("20260910073934_InitialCreate")]
+    [Migration("20260910075243_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -22,15 +22,15 @@ namespace JwLiterature.Api.Migrations
 
             modelBuilder.Entity("JwLiterature.Api.Models.Assinatura", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("TEXT");
 
                     b.Property<DateTime>("DataAdesao")
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("PublicacaoId")
-                        .HasColumnType("INTEGER");
+                    b.Property<Guid>("PublicacaoId")
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Publicador")
                         .IsRequired()
@@ -49,9 +49,9 @@ namespace JwLiterature.Api.Migrations
 
             modelBuilder.Entity("JwLiterature.Api.Models.Congregacao", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Nome")
                         .IsRequired()
@@ -65,9 +65,9 @@ namespace JwLiterature.Api.Migrations
 
             modelBuilder.Entity("JwLiterature.Api.Models.ContagemFisica", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("TEXT");
 
                     b.Property<DateTime>("Data")
                         .HasColumnType("TEXT");
@@ -75,8 +75,8 @@ namespace JwLiterature.Api.Migrations
                     b.Property<int>("Diferenca")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("PublicacaoId")
-                        .HasColumnType("INTEGER");
+                    b.Property<Guid>("PublicacaoId")
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("QuantidadeCalculadaNoMomento")
                         .HasColumnType("INTEGER");
@@ -93,12 +93,12 @@ namespace JwLiterature.Api.Migrations
 
             modelBuilder.Entity("JwLiterature.Api.Models.Movimento", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("TEXT");
 
-                    b.Property<int>("CongregacaoId")
-                        .HasColumnType("INTEGER");
+                    b.Property<Guid>("CongregacaoId")
+                        .HasColumnType("TEXT");
 
                     b.Property<DateTime>("Data")
                         .HasColumnType("TEXT");
@@ -107,8 +107,8 @@ namespace JwLiterature.Api.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("PublicacaoId")
-                        .HasColumnType("INTEGER");
+                    b.Property<Guid>("PublicacaoId")
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Publicador")
                         .HasMaxLength(200)
@@ -131,9 +131,9 @@ namespace JwLiterature.Api.Migrations
 
             modelBuilder.Entity("JwLiterature.Api.Models.PedidoEspecial", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("TEXT");
 
                     b.Property<DateTime>("DataAtualizacaoEstado")
                         .HasColumnType("TEXT");
@@ -148,8 +148,8 @@ namespace JwLiterature.Api.Migrations
                     b.Property<int>("Estado")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int?>("PublicacaoId")
-                        .HasColumnType("INTEGER");
+                    b.Property<Guid?>("PublicacaoId")
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Publicador")
                         .IsRequired()
@@ -165,9 +165,9 @@ namespace JwLiterature.Api.Migrations
 
             modelBuilder.Entity("JwLiterature.Api.Models.Publicacao", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Categoria")
                         .IsRequired()

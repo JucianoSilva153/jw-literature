@@ -2,7 +2,7 @@ namespace JwLiterature.Api.Models;
 
 public class Publicacao
 {
-    public int Id { get; set; }
+    public Guid Id { get; set; }
     public string? Codigo { get; set; }
     public string Nome { get; set; } = string.Empty;
     public string Idioma { get; set; } = string.Empty;
