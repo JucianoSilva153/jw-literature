@@ -1,0 +1,77 @@
+using JwLiterature.Api.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace JwLiterature.Api.Data;
+
+public class JwLiteratureDbContext : DbContext
+{
+    public JwLiteratureDbContext(DbContextOptions<JwLiteratureDbContext> options)
+        : base(options)
+    {
+    }
+
+    public DbSet<Publicacao> Publicacoes => Set<Publicacao>();
+    public DbSet<Congregacao> Congregacoes => Set<Congregacao>();
+    public DbSet<Movimento> Movimentos => Set<Movimento>();
+    public DbSet<PedidoEspecial> PedidosEspeciais => Set<PedidoEspecial>();
+    public DbSet<Assinatura> Assinaturas => Set<Assinatura>();
+    public DbSet<ContagemFisica> ContagensFisicas => Set<ContagemFisica>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Publicacao>(e =>
+        {
+            e.HasIndex(p => p.Codigo).IsUnique().HasFilter("\"Codigo\" IS NOT NULL");
+            e.Property(p => p.Nome).IsRequired().HasMaxLength(200);
+            e.Property(p => p.Idioma).IsRequired().HasMaxLength(50);
+            e.Property(p => p.Categoria).IsRequired().HasMaxLength(100);
+            e.Property(p => p.Codigo).HasMaxLength(50);
+        });
+
+        modelBuilder.Entity<Congregacao>(e =>
+        {
+            e.Property(c => c.Nome).IsRequired().HasMaxLength(200);
+        });
+
+        modelBuilder.Entity<Movimento>(e =>
+        {
+            e.Property(m => m.Quantidade).IsRequired();
+            e.Property(m => m.Publicador).HasMaxLength(200);
+            e.Property(m => m.Observacoes).HasMaxLength(500);
+
+            e.HasOne(m => m.Publicacao)
+             .WithMany(p => p.Movimentos)
+             .HasForeignKey(m => m.PublicacaoId);
+
+            e.HasOne(m => m.Congregacao)
+             .WithMany(c => c.Movimentos)
+             .HasForeignKey(m => m.CongregacaoId);
+        });
+
+        modelBuilder.Entity<PedidoEspecial>(e =>
+        {
+            e.Property(pe => pe.Publicador).IsRequired().HasMaxLength(200);
+            e.Property(pe => pe.DescricaoLivre).HasMaxLength(500);
+
+            e.HasOne(pe => pe.Publicacao)
+             .WithMany(p => p.PedidosEspeciais)
+             .HasForeignKey(pe => pe.PublicacaoId);
+        });
+
+        modelBuilder.Entity<Assinatura>(e =>
+        {
+            e.Property(a => a.Publicador).IsRequired().HasMaxLength(200);
+
+            e.HasOne(a => a.Publicacao)
+             .WithMany(p => p.Assinaturas)
+             .HasForeignKey(a => a.PublicacaoId);
+        });
+
+        modelBuilder.Entity<ContagemFisica>(e =>
+        {
+            e.HasOne(cf => cf.Publicacao)
+             .WithMany(p => p.ContagensFisicas)
+             .HasForeignKey(cf => cf.PublicacaoId);
+        });
+    }
+}
