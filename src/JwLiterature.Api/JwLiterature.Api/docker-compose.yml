@@ -1,0 +1,18 @@
+services:
+  jwliterature-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: jwliterature-api:latest
+    container_name: jwliterature-api
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__DefaultConnection: "Data Source=/data/jwliterature.db"
+    volumes:
+      - jwliterature-data:/data
+    restart: unless-stopped
+
+volumes:
+  jwliterature-data:
