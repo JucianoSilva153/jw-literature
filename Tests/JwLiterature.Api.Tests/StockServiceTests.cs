@@ -1,0 +1,110 @@
+using JwLiterature.Api.Models.Enums;
+using JwLiterature.Api.Services;
+
+namespace JwLiterature.Api.Tests;
+
+public class StockServiceTests
+{
+    private static DateTime Agora => DateTime.UtcNow;
+
+    [Fact]
+    public async Task GetStock_ComSaidasUltimos3Meses_CalculaCobertura()
+    {
+        using var db = new TestDb();
+        var (pub, cong) = db.SeedBase();
+        var service = new StockService(db.Db);
+
+        await db.AdicionarMovimentoAsync(pub, cong, TipoMovimento.Entrada, 100, Agora.AddMonths(-5));
+        await db.AdicionarMovimentoAsync(pub, cong, TipoMovimento.SaidaPublicador, 10, Agora.AddDays(-20), "Ana");
+        await db.AdicionarMovimentoAsync(pub, cong, TipoMovimento.SaidaPublicador, 5, Agora.AddDays(-40), "Ana");
+        await db.AdicionarMovimentoAsync(pub, cong, TipoMovimento.Cedencia, 6, Agora.AddDays(-60));
+
+        var stock = await service.GetStockAsync(pub)!;
+
+        Assert.NotNull(stock);
+        Assert.Equal(79, stock.StockAtual);
+        Assert.Equal(7.0, stock.MediaMensalSaidas);
+        Assert.Equal(11.3, stock.CoberturaEmMeses);
+        Assert.Equal("Excesso de stock (cobertura > 3 meses)", stock.Alerta);
+    }
+
+    [Fact]
+    public async Task GetStock_SemSaidasEComStock_Cobertura999SemAlerta()
+    {
+        using var db = new TestDb();
+        var (pub, cong) = db.SeedBase();
+        var service = new StockService(db.Db);
+
+        await db.AdicionarMovimentoAsync(pub, cong, TipoMovimento.Entrada, 100, Agora.AddMonths(-5));
+
+        var stock = await service.GetStockAsync(pub);
+
+        Assert.NotNull(stock);
+        Assert.Equal(100, stock.StockAtual);
+        Assert.Equal(999.0, stock.CoberturaEmMeses);
+        Assert.Equal("Excesso de stock (cobertura > 3 meses)", stock.Alerta);
+    }
+
+    [Fact]
+    public async Task GetStock_SemMovimentos_StockZeroEAlertaEsgotado()
+    {
+        using var db = new TestDb();
+        var (pub, _) = db.SeedBase();
+        var service = new StockService(db.Db);
+
+        var stock = await service.GetStockAsync(pub);
+
+        Assert.NotNull(stock);
+        Assert.Equal(0, stock.StockAtual);
+        Assert.Equal("Stock esgotado", stock.Alerta);
+    }
+
+    [Fact]
+    public async Task GetStock_StockNegativo_AlertaEsgotado()
+    {
+        using var db = new TestDb();
+        var (pub, cong) = db.SeedBase();
+        var service = new StockService(db.Db);
+
+        await db.AdicionarMovimentoAsync(pub, cong, TipoMovimento.Entrada, 10, Agora.AddMonths(-5));
+        await db.AdicionarMovimentoAsync(pub, cong, TipoMovimento.SaidaPublicador, 15, Agora.AddDays(-10), "Ana");
+
+        var stock = await service.GetStockAsync(pub);
+
+        Assert.NotNull(stock);
+        Assert.Equal(-5, stock.StockAtual);
+        Assert.Equal("Stock esgotado", stock.Alerta);
+    }
+
+    [Fact]
+    public async Task GetStock_CoberturaSemAlerta_QuandoAte3Meses()
+    {
+        using var db = new TestDb();
+        var (pub, cong) = db.SeedBase();
+        var service = new StockService(db.Db);
+
+        await db.AdicionarMovimentoAsync(pub, cong, TipoMovimento.Entrada, 18, Agora.AddMonths(-5));
+        await db.AdicionarMovimentoAsync(pub, cong, TipoMovimento.SaidaPublicador, 3, Agora.AddDays(-10), "Ana");
+        await db.AdicionarMovimentoAsync(pub, cong, TipoMovimento.SaidaPublicador, 3, Agora.AddDays(-40), "Ana");
+        await db.AdicionarMovimentoAsync(pub, cong, TipoMovimento.SaidaPublicador, 3, Agora.AddDays(-70), "Ana");
+
+        var stock = await service.GetStockAsync(pub);
+
+        Assert.NotNull(stock);
+        Assert.Equal(9, stock.StockAtual);
+        Assert.Equal(3.0, stock.MediaMensalSaidas);
+        Assert.Equal(3.0, stock.CoberturaEmMeses);
+        Assert.Null(stock.Alerta);
+    }
+
+    [Fact]
+    public async Task GetStock_PublicacaoInexistente_RetornaNull()
+    {
+        using var db = new TestDb();
+        var service = new StockService(db.Db);
+
+        var stock = await service.GetStockAsync(Guid.NewGuid());
+
+        Assert.Null(stock);
+    }
+}
