@@ -13,6 +13,7 @@ builder.Services.AddScoped<MovimentoService>();
 builder.Services.AddScoped<StockService>();
 builder.Services.AddScoped<PedidoEspecialService>();
 builder.Services.AddScoped<AssinaturaService>();
+builder.Services.AddScoped<ContagemFisicaService>();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
