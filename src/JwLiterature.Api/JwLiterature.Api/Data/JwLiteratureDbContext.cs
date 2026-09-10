@@ -16,6 +16,7 @@ public class JwLiteratureDbContext : DbContext
     public DbSet<PedidoEspecial> PedidosEspeciais => Set<PedidoEspecial>();
     public DbSet<Assinatura> Assinaturas => Set<Assinatura>();
     public DbSet<ContagemFisica> ContagensFisicas => Set<ContagemFisica>();
+    public DbSet<User> Users => Set<User>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -72,6 +73,13 @@ public class JwLiteratureDbContext : DbContext
             e.HasOne(cf => cf.Publicacao)
              .WithMany(p => p.ContagensFisicas)
              .HasForeignKey(cf => cf.PublicacaoId);
+        });
+
+        modelBuilder.Entity<User>(e =>
+        {
+            e.HasIndex(u => u.Username).IsUnique();
+            e.Property(u => u.Username).IsRequired().HasMaxLength(50);
+            e.Property(u => u.PasswordHash).IsRequired();
         });
     }
 }

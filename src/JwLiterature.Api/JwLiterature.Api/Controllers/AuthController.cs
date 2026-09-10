@@ -20,10 +20,15 @@ public class AuthController : ControllerBase
     [HttpPost("login")]
     public async Task<IActionResult> Login([FromBody] LoginRequest request)
     {
-        if (!_auth.Validate(request.Username, request.Password))
+        var user = await _auth.FindByCredentialsAsync(request.Username, request.Password);
+        if (user is null)
             return Unauthorized(new { error = "Credenciais invalidas." });
 
-        var claims = new[] { new Claim(ClaimTypes.Name, request.Username!) };
+        var claims = new[]
+        {
+            new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
+            new Claim(ClaimTypes.Name, user.Username)
+        };
         var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
         var principal = new ClaimsPrincipal(identity);
 
@@ -32,7 +37,7 @@ public class AuthController : ControllerBase
             principal,
             new AuthenticationProperties { IsPersistent = true });
 
-        return Ok(new { username = request.Username });
+        return Ok(new { user = new { user.Id, user.Username } });
     }
 
     [HttpPost("logout")]

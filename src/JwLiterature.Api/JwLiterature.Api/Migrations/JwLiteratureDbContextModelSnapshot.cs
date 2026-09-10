@@ -194,6 +194,32 @@ namespace JwLiterature.Api.Migrations
                     b.ToTable("Publicacoes");
                 });
 
+            modelBuilder.Entity("JwLiterature.Api.Models.User", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Username")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Username")
+                        .IsUnique();
+
+                    b.ToTable("Users");
+                });
+
             modelBuilder.Entity("JwLiterature.Api.Models.Assinatura", b =>
                 {
                     b.HasOne("JwLiterature.Api.Models.Publicacao", "Publicacao")

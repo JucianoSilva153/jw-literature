@@ -38,7 +38,8 @@ builder.Services.AddScoped<PedidoEspecialService>();
 builder.Services.AddScoped<AssinaturaService>();
 builder.Services.AddScoped<ContagemFisicaService>();
 builder.Services.AddScoped<RelatorioMensalService>();
-builder.Services.AddSingleton<AuthService>();
+builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<UserService>();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
@@ -60,5 +61,12 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<JwLiteratureDbContext>();
+    db.Database.MigrateAsync().GetAwaiter().GetResult();
+    JwLiterature.Api.Data.DbInitializer.Seed(app.Configuration, db);
+}
 
 app.Run();
