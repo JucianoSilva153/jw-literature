@@ -1,11 +1,13 @@
 using JwLiterature.Api.Dtos;
 using JwLiterature.Api.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace JwLiterature.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class AssinaturasController : ControllerBase
 {
     private readonly AssinaturaService _service;
@@ -13,10 +15,12 @@ public class AssinaturasController : ControllerBase
     public AssinaturasController(AssinaturaService service) => _service = service;
 
     [HttpGet]
+    [AllowAnonymous]
     public async Task<ActionResult<List<AssinaturaResponse>>> GetAll([FromQuery] Guid? publicacaoId)
         => Ok(await _service.GetAllAsync(publicacaoId));
 
     [HttpGet("{id:guid}")]
+    [AllowAnonymous]
     public async Task<ActionResult<AssinaturaResponse>> GetById(Guid id)
     {
         var result = await _service.GetByIdAsync(id);

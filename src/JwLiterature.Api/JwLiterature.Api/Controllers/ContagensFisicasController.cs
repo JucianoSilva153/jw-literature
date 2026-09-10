@@ -1,11 +1,13 @@
 using JwLiterature.Api.Dtos;
 using JwLiterature.Api.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace JwLiterature.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class ContagensFisicasController : ControllerBase
 {
     private readonly ContagemFisicaService _service;
@@ -13,6 +15,7 @@ public class ContagensFisicasController : ControllerBase
     public ContagensFisicasController(ContagemFisicaService service) => _service = service;
 
     [HttpGet]
+    [AllowAnonymous]
     public async Task<ActionResult<List<ContagemFisicaResponse>>> GetAll(
         [FromQuery] Guid? publicacaoId,
         [FromQuery] DateTime? de,
@@ -20,6 +23,7 @@ public class ContagensFisicasController : ControllerBase
         => Ok(await _service.GetAllAsync(publicacaoId, de, ate));
 
     [HttpGet("{id:guid}")]
+    [AllowAnonymous]
     public async Task<ActionResult<ContagemFisicaResponse>> GetById(Guid id)
     {
         var result = await _service.GetByIdAsync(id);

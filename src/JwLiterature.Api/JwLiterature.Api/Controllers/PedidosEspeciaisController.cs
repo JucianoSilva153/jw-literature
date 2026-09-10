@@ -1,12 +1,14 @@
 using JwLiterature.Api.Dtos;
 using JwLiterature.Api.Models.Enums;
 using JwLiterature.Api.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace JwLiterature.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class PedidosEspeciaisController : ControllerBase
 {
     private readonly PedidoEspecialService _service;
@@ -14,12 +16,14 @@ public class PedidosEspeciaisController : ControllerBase
     public PedidosEspeciaisController(PedidoEspecialService service) => _service = service;
 
     [HttpGet]
+    [AllowAnonymous]
     public async Task<ActionResult<List<PedidoEspecialResponse>>> GetAll(
         [FromQuery] EstadoPedido? estado,
         [FromQuery] Guid? publicacaoId)
         => Ok(await _service.GetAllAsync(estado, publicacaoId));
 
     [HttpGet("{id:guid}")]
+    [AllowAnonymous]
     public async Task<ActionResult<PedidoEspecialResponse>> GetById(Guid id)
     {
         var result = await _service.GetByIdAsync(id);

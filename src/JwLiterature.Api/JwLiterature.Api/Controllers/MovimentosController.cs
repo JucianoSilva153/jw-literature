@@ -1,12 +1,14 @@
 using JwLiterature.Api.Dtos;
 using JwLiterature.Api.Models.Enums;
 using JwLiterature.Api.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace JwLiterature.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class MovimentosController : ControllerBase
 {
     private readonly MovimentoService _service;
@@ -14,6 +16,7 @@ public class MovimentosController : ControllerBase
     public MovimentosController(MovimentoService service) => _service = service;
 
     [HttpGet]
+    [AllowAnonymous]
     public async Task<ActionResult<List<MovimentoResponse>>> GetAll(
         [FromQuery] Guid? publicacaoId,
         [FromQuery] TipoMovimento? tipo,
@@ -22,6 +25,7 @@ public class MovimentosController : ControllerBase
         => Ok(await _service.GetAllAsync(publicacaoId, tipo, de, ate));
 
     [HttpGet("{id:guid}")]
+    [AllowAnonymous]
     public async Task<ActionResult<MovimentoResponse>> GetById(Guid id)
     {
         var result = await _service.GetByIdAsync(id);
