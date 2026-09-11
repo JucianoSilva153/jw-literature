@@ -8,4 +8,5 @@ public class PublicacaoResponse
     public string Idioma { get; set; } = string.Empty;
     public Guid? CategoriaId { get; set; }
     public string? CategoriaNome { get; set; }
+    public bool EhPeriodico { get; set; }
 }

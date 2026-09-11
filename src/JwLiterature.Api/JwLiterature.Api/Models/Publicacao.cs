@@ -8,6 +8,7 @@ public class Publicacao
     public string Idioma { get; set; } = string.Empty;
     public Guid? CategoriaId { get; set; }
     public Categoria? Categoria { get; set; }
+    public bool EhPeriodico { get; set; }
 
     public ICollection<Movimento> Movimentos { get; set; } = new List<Movimento>();
     public ICollection<PedidoEspecial> PedidosEspeciais { get; set; } = new List<PedidoEspecial>();

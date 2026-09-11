@@ -23,15 +23,7 @@ namespace JwLiterature.Api.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
-                    b.Property<DateTime>("DataAdesao")
-                        .HasColumnType("TEXT");
-
                     b.Property<Guid>("PublicacaoId")
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("Publicador")
-                        .IsRequired()
-                        .HasMaxLength(200)
                         .HasColumnType("TEXT");
 
                     b.Property<int>("Quantidade")
@@ -39,7 +31,8 @@ namespace JwLiterature.Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("PublicacaoId");
+                    b.HasIndex("PublicacaoId")
+                        .IsUnique();
 
                     b.ToTable("Assinaturas");
                 });
@@ -191,6 +184,9 @@ namespace JwLiterature.Api.Migrations
                     b.Property<string>("Codigo")
                         .HasMaxLength(50)
                         .HasColumnType("TEXT");
+
+                    b.Property<bool>("EhPeriodico")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Idioma")
                         .IsRequired()

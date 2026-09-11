@@ -24,14 +24,18 @@ public sealed class TestDb : IDisposable
         Db.Database.EnsureCreated();
     }
 
-    public (Guid PublicacaoId, Guid CongregacaoId) SeedBase()
+    private static int _seedContador;
+
+    public (Guid PublicacaoId, Guid CongregacaoId) SeedBase(bool ehPeriodico = false)
     {
+        var n = ++_seedContador;
         var pub = new Publicacao
         {
             Id = Guid.NewGuid(),
-            Codigo = "TQ",
+            Codigo = $"TQ{n}",
             Nome = "Traquejos de Proclamacao",
-            Idioma = "Portugues"
+            Idioma = "Portugues",
+            EhPeriodico = ehPeriodico
         };
         var cong = new Congregacao
         {
@@ -43,6 +47,17 @@ public sealed class TestDb : IDisposable
         Db.SaveChanges();
 
         return (pub.Id, cong.Id);
+    }
+
+    public async Task AdicionarAssinaturaAsync(Guid publicacaoId, int quantidade)
+    {
+        Db.Assinaturas.Add(new Assinatura
+        {
+            Id = Guid.NewGuid(),
+            PublicacaoId = publicacaoId,
+            Quantidade = quantidade
+        });
+        await Db.SaveChangesAsync();
     }
 
     public async Task AdicionarMovimentoAsync(Guid publicacaoId, Guid congregacaoId,

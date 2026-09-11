@@ -41,6 +41,20 @@ public class AssinaturasController : ControllerBase
         }
     }
 
+    [HttpPut("{id:guid}")]
+    public async Task<ActionResult<AssinaturaResponse>> Update(Guid id, [FromBody] AssinaturaRequest request)
+    {
+        try
+        {
+            var result = await _service.UpdateAsync(id, request);
+            return result is null ? NotFound() : Ok(result);
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(new { error = ex.Message });
+        }
+    }
+
     [HttpDelete("{id:guid}")]
     public async Task<IActionResult> Delete(Guid id)
     {

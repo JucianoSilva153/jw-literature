@@ -7,6 +7,8 @@ public class StockResponse
     public string? Codigo { get; set; }
     public int StockAtual { get; set; }
     public double MediaMensalSaidas { get; set; }
-    public double CoberturaEmMeses { get; set; }
+    public double? CoberturaEmMeses { get; set; }
     public string? Alerta { get; set; }
+    public bool Periodico { get; set; }
+    public int? QuantidadeSugerida { get; set; }
 }

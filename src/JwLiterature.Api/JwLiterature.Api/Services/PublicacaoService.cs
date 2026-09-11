@@ -23,7 +23,8 @@ public class PublicacaoService
                 Nome = p.Nome,
                 Idioma = p.Idioma,
                 CategoriaId = p.CategoriaId,
-                CategoriaNome = p.Categoria != null ? p.Categoria.Nome : null
+                CategoriaNome = p.Categoria != null ? p.Categoria.Nome : null,
+                EhPeriodico = p.EhPeriodico
             })
             .ToListAsync();
     }
@@ -59,7 +60,8 @@ public class PublicacaoService
             Codigo = request.Codigo,
             Nome = request.Nome.Trim(),
             Idioma = request.Idioma.Trim(),
-            CategoriaId = request.CategoriaId
+            CategoriaId = request.CategoriaId,
+            EhPeriodico = request.EhPeriodico
         };
 
         _db.Publicacoes.Add(entity);
@@ -94,6 +96,7 @@ public class PublicacaoService
         entity.Nome = request.Nome.Trim();
         entity.Idioma = request.Idioma.Trim();
         entity.CategoriaId = request.CategoriaId;
+        entity.EhPeriodico = request.EhPeriodico;
 
         await _db.SaveChangesAsync();
         return await ToResponseAsync(entity);
@@ -121,7 +124,8 @@ public class PublicacaoService
                 Nome = p.Nome,
                 Idioma = p.Idioma,
                 CategoriaId = p.CategoriaId,
-                CategoriaNome = cat?.Nome
+                CategoriaNome = cat?.Nome,
+                EhPeriodico = p.EhPeriodico
             };
         }
 
@@ -132,7 +136,8 @@ public class PublicacaoService
             Nome = p.Nome,
             Idioma = p.Idioma,
             CategoriaId = p.CategoriaId,
-            CategoriaNome = p.Categoria?.Nome
+            CategoriaNome = p.Categoria?.Nome,
+            EhPeriodico = p.EhPeriodico
         };
     }
 }

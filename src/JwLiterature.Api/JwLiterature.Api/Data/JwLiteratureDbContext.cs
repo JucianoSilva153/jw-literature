@@ -72,7 +72,8 @@ public class JwLiteratureDbContext : DbContext
 
         modelBuilder.Entity<Assinatura>(e =>
         {
-            e.Property(a => a.Publicador).IsRequired().HasMaxLength(200);
+            e.Property(a => a.Quantidade).IsRequired();
+            e.HasIndex(a => a.PublicacaoId).IsUnique();
 
             e.HasOne(a => a.Publicacao)
              .WithMany(p => p.Assinaturas)

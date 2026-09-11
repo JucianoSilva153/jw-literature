@@ -38,13 +38,30 @@ public class StockService
 
         var mediaMensal = saidasUltimos3Meses / 3.0;
 
-        var cobertura = mediaMensal > 0 ? stockAtual / mediaMensal : stockAtual > 0 ? 999.0 : 0;
+        double? cobertura;
+        string? alerta;
+        int? quantidadeSugerida = null;
 
-        string? alerta = null;
-        if (stockAtual <= 0)
-            alerta = "Stock esgotado";
-        else if (cobertura > 3)
-            alerta = "Excesso de stock (cobertura > 3 meses)";
+        if (pub.EhPeriodico)
+        {
+            cobertura = null;
+            alerta = null;
+            quantidadeSugerida = await _db.Assinaturas
+                .Where(a => a.PublicacaoId == publicacaoId)
+                .Select(a => (int?)a.Quantidade)
+                .FirstOrDefaultAsync();
+        }
+        else
+        {
+            cobertura = mediaMensal > 0 ? stockAtual / mediaMensal : stockAtual > 0 ? 999.0 : 0;
+
+            if (stockAtual <= 0)
+                alerta = "Stock esgotado";
+            else if (cobertura > 3)
+                alerta = "Excesso de stock (cobertura > 3 meses)";
+            else
+                alerta = null;
+        }
 
         return new StockResponse
         {
@@ -52,9 +69,11 @@ public class StockService
             PublicacaoNome = pub.Nome,
             Codigo = pub.Codigo,
             StockAtual = stockAtual,
-            MediaMensalSaidas = Math.Round(mediaMensal, 2),
-            CoberturaEmMeses = Math.Round(cobertura, 1),
-            Alerta = alerta
+            MediaMensalSaidas = pub.EhPeriodico ? 0 : Math.Round(mediaMensal, 2),
+            CoberturaEmMeses = cobertura is null ? null : Math.Round(cobertura.Value, 1),
+            Alerta = alerta,
+            Periodico = pub.EhPeriodico,
+            QuantidadeSugerida = quantidadeSugerida
         };
     }
 

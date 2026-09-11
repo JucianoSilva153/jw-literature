@@ -21,7 +21,7 @@ public class AssinaturaService
             query = query.Where(a => a.PublicacaoId == publicacaoId.Value);
 
         return await query
-            .OrderBy(a => a.Publicador)
+            .OrderBy(a => a.Publicacao.Nome)
             .Select(a => ToResponse(a))
             .ToListAsync();
     }
@@ -44,22 +44,47 @@ public class AssinaturaService
         if (!pubExists)
             throw new InvalidOperationException("Publicacao nao encontrada.");
 
-        if (string.IsNullOrWhiteSpace(request.Publicador))
-            throw new InvalidOperationException("Publicador e obrigatorio.");
+        var existente = await _db.Assinaturas.AnyAsync(a => a.PublicacaoId == request.PublicacaoId);
+        if (existente)
+            throw new InvalidOperationException("Ja existe uma assinatura para esta publicacao.");
 
         var entity = new Assinatura
         {
             Id = Guid.NewGuid(),
             PublicacaoId = request.PublicacaoId,
-            Publicador = request.Publicador.Trim(),
-            Quantidade = request.Quantidade,
-            DataAdesao = request.DataAdesao == default ? DateTime.UtcNow.Date : request.DataAdesao
+            Quantidade = request.Quantidade
         };
 
         _db.Assinaturas.Add(entity);
         await _db.SaveChangesAsync();
 
         return await GetByIdAsync(entity.Id) ?? throw new InvalidOperationException("Erro ao criar assinatura.");
+    }
+
+    public async Task<AssinaturaResponse?> UpdateAsync(Guid id, AssinaturaRequest request)
+    {
+        var entity = await _db.Assinaturas.FindAsync(id);
+        if (entity is null) return null;
+
+        if (request.Quantidade <= 0)
+            throw new InvalidOperationException("Quantidade deve ser maior que zero.");
+
+        var pubExists = await _db.Publicacoes.AnyAsync(p => p.Id == request.PublicacaoId);
+        if (!pubExists)
+            throw new InvalidOperationException("Publicacao nao encontrada.");
+
+        if (request.PublicacaoId != entity.PublicacaoId)
+        {
+            var ocupado = await _db.Assinaturas.AnyAsync(a => a.PublicacaoId == request.PublicacaoId);
+            if (ocupado)
+                throw new InvalidOperationException("Ja existe uma assinatura para esta publicacao.");
+        }
+
+        entity.PublicacaoId = request.PublicacaoId;
+        entity.Quantidade = request.Quantidade;
+
+        await _db.SaveChangesAsync();
+        return await GetByIdAsync(entity.Id);
     }
 
     public async Task<bool> DeleteAsync(Guid id)
@@ -77,8 +102,6 @@ public class AssinaturaService
         Id = a.Id,
         PublicacaoId = a.PublicacaoId,
         PublicacaoNome = a.Publicacao.Nome,
-        Publicador = a.Publicador,
-        Quantidade = a.Quantidade,
-        DataAdesao = a.DataAdesao
+        Quantidade = a.Quantidade
     };
 }

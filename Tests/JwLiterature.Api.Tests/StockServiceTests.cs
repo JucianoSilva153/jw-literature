@@ -24,8 +24,9 @@ public class StockServiceTests
         Assert.NotNull(stock);
         Assert.Equal(79, stock.StockAtual);
         Assert.Equal(7.0, stock.MediaMensalSaidas);
-        Assert.Equal(11.3, stock.CoberturaEmMeses);
+        Assert.Equal(11.3, stock.CoberturaEmMeses!.Value);
         Assert.Equal("Excesso de stock (cobertura > 3 meses)", stock.Alerta);
+        Assert.False(stock.Periodico);
     }
 
     [Fact]
@@ -41,7 +42,7 @@ public class StockServiceTests
 
         Assert.NotNull(stock);
         Assert.Equal(100, stock.StockAtual);
-        Assert.Equal(999.0, stock.CoberturaEmMeses);
+        Assert.Equal(999.0, stock.CoberturaEmMeses!.Value);
         Assert.Equal("Excesso de stock (cobertura > 3 meses)", stock.Alerta);
     }
 
@@ -93,7 +94,7 @@ public class StockServiceTests
         Assert.NotNull(stock);
         Assert.Equal(9, stock.StockAtual);
         Assert.Equal(3.0, stock.MediaMensalSaidas);
-        Assert.Equal(3.0, stock.CoberturaEmMeses);
+        Assert.Equal(3.0, stock.CoberturaEmMeses!.Value);
         Assert.Null(stock.Alerta);
     }
 
@@ -106,5 +107,89 @@ public class StockServiceTests
         var stock = await service.GetStockAsync(Guid.NewGuid());
 
         Assert.Null(stock);
+    }
+
+    [Fact]
+    public async Task GetStock_Periodico_StockBaixo_NaoDaAlertaNemCobertura()
+    {
+        using var db = new TestDb();
+        var (pub, cong) = db.SeedBase(ehPeriodico: true);
+        var service = new StockService(db.Db);
+
+        await db.AdicionarMovimentoAsync(pub, cong, TipoMovimento.Entrada, 10, Agora.AddMonths(-5));
+        await db.AdicionarMovimentoAsync(pub, cong, TipoMovimento.SaidaPublicador, 15, Agora.AddDays(-10), "Ana");
+
+        var stock = await service.GetStockAsync(pub);
+
+        Assert.NotNull(stock);
+        Assert.Equal(-5, stock.StockAtual);
+        Assert.True(stock.Periodico);
+        Assert.Null(stock.CoberturaEmMeses);
+        Assert.Null(stock.Alerta);
+        Assert.Null(stock.QuantidadeSugerida);
+    }
+
+    [Fact]
+    public async Task GetStock_Periodico_Excesso_NaoDaAlertaNemCobertura()
+    {
+        using var db = new TestDb();
+        var (pub, cong) = db.SeedBase(ehPeriodico: true);
+        var service = new StockService(db.Db);
+
+        await db.AdicionarMovimentoAsync(pub, cong, TipoMovimento.Entrada, 500, Agora.AddMonths(-5));
+        await db.AdicionarMovimentoAsync(pub, cong, TipoMovimento.SaidaPublicador, 5, Agora.AddDays(-10), "Ana");
+
+        var stock = await service.GetStockAsync(pub);
+
+        Assert.NotNull(stock);
+        Assert.Equal(495, stock.StockAtual);
+        Assert.True(stock.Periodico);
+        Assert.Null(stock.CoberturaEmMeses);
+        Assert.Null(stock.Alerta);
+    }
+
+    [Fact]
+    public async Task GetStock_Periodico_QuantidadeSugerida_VemDaAssinatura()
+    {
+        using var db = new TestDb();
+        var (pub, _) = db.SeedBase(ehPeriodico: true);
+        var service = new StockService(db.Db);
+
+        await db.AdicionarAssinaturaAsync(pub, 25);
+
+        var stock = await service.GetStockAsync(pub);
+
+        Assert.NotNull(stock);
+        Assert.True(stock.Periodico);
+        Assert.Equal(25, stock.QuantidadeSugerida);
+    }
+
+    [Fact]
+    public async Task GetStock_Periodico_SemAssinatura_QuantidadeSugeridaNull()
+    {
+        using var db = new TestDb();
+        var (pub, _) = db.SeedBase(ehPeriodico: true);
+        var service = new StockService(db.Db);
+
+        var stock = await service.GetStockAsync(pub);
+
+        Assert.NotNull(stock);
+        Assert.True(stock.Periodico);
+        Assert.Null(stock.CoberturaEmMeses);
+        Assert.Null(stock.QuantidadeSugerida);
+    }
+
+    [Fact]
+    public async Task GetStock_NaoPeriodico_QuantidadeSugeridaNull()
+    {
+        using var db = new TestDb();
+        var (pub, _) = db.SeedBase();
+        var service = new StockService(db.Db);
+
+        var stock = await service.GetStockAsync(pub);
+
+        Assert.NotNull(stock);
+        Assert.False(stock.Periodico);
+        Assert.Null(stock.QuantidadeSugerida);
     }
 }
