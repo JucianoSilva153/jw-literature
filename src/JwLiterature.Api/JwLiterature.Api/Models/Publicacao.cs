@@ -6,7 +6,8 @@ public class Publicacao
     public string? Codigo { get; set; }
     public string Nome { get; set; } = string.Empty;
     public string Idioma { get; set; } = string.Empty;
-    public string Categoria { get; set; } = string.Empty;
+    public Guid? CategoriaId { get; set; }
+    public Categoria? Categoria { get; set; }
 
     public ICollection<Movimento> Movimentos { get; set; } = new List<Movimento>();
     public ICollection<PedidoEspecial> PedidosEspeciais { get; set; } = new List<PedidoEspecial>();

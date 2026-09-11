@@ -31,8 +31,7 @@ public sealed class TestDb : IDisposable
             Id = Guid.NewGuid(),
             Codigo = "TQ",
             Nome = "Traquejos de Proclamacao",
-            Idioma = "Portugues",
-            Categoria = "Revista"
+            Idioma = "Portugues"
         };
         var cong = new Congregacao
         {

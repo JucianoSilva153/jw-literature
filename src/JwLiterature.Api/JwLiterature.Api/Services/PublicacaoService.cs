@@ -14,15 +14,24 @@ public class PublicacaoService
     public async Task<List<PublicacaoResponse>> GetAllAsync()
     {
         return await _db.Publicacoes
+            .Include(p => p.Categoria)
             .OrderBy(p => p.Nome)
-            .Select(p => ToResponse(p))
+            .Select(p => new PublicacaoResponse
+            {
+                Id = p.Id,
+                Codigo = p.Codigo,
+                Nome = p.Nome,
+                Idioma = p.Idioma,
+                CategoriaId = p.CategoriaId,
+                CategoriaNome = p.Categoria != null ? p.Categoria.Nome : null
+            })
             .ToListAsync();
     }
 
     public async Task<PublicacaoResponse?> GetByIdAsync(Guid id)
     {
-        var pub = await _db.Publicacoes.FindAsync(id);
-        return pub is null ? null : ToResponse(pub);
+        var pub = await _db.Publicacoes.Include(p => p.Categoria).FirstOrDefaultAsync(p => p.Id == id);
+        return pub is null ? null : await ToResponseAsync(pub);
     }
 
     public async Task<PublicacaoResponse> CreateAsync(PublicacaoRequest request)
@@ -37,19 +46,26 @@ public class PublicacaoService
                 throw new InvalidOperationException($"Ja existe uma publicacao com o codigo '{request.Codigo}'.");
         }
 
+        if (request.CategoriaId.HasValue)
+        {
+            var catExists = await _db.Categorias.AnyAsync(c => c.Id == request.CategoriaId.Value);
+            if (!catExists)
+                throw new InvalidOperationException("Categoria invalida.");
+        }
+
         var entity = new Publicacao
         {
             Id = Guid.NewGuid(),
             Codigo = request.Codigo,
             Nome = request.Nome.Trim(),
             Idioma = request.Idioma.Trim(),
-            Categoria = request.Categoria.Trim()
+            CategoriaId = request.CategoriaId
         };
 
         _db.Publicacoes.Add(entity);
         await _db.SaveChangesAsync();
 
-        return ToResponse(entity);
+        return await ToResponseAsync(entity);
     }
 
     public async Task<PublicacaoResponse?> UpdateAsync(Guid id, PublicacaoRequest request)
@@ -67,13 +83,20 @@ public class PublicacaoService
                 throw new InvalidOperationException($"Ja existe uma publicacao com o codigo '{request.Codigo}'.");
         }
 
+        if (request.CategoriaId.HasValue)
+        {
+            var catExists = await _db.Categorias.AnyAsync(c => c.Id == request.CategoriaId.Value);
+            if (!catExists)
+                throw new InvalidOperationException("Categoria invalida.");
+        }
+
         entity.Codigo = request.Codigo;
         entity.Nome = request.Nome.Trim();
         entity.Idioma = request.Idioma.Trim();
-        entity.Categoria = request.Categoria.Trim();
+        entity.CategoriaId = request.CategoriaId;
 
         await _db.SaveChangesAsync();
-        return ToResponse(entity);
+        return await ToResponseAsync(entity);
     }
 
     public async Task<bool> DeleteAsync(Guid id)
@@ -86,12 +109,30 @@ public class PublicacaoService
         return true;
     }
 
-    private static PublicacaoResponse ToResponse(Publicacao p) => new()
+    private async Task<PublicacaoResponse> ToResponseAsync(Publicacao p)
     {
-        Id = p.Id,
-        Codigo = p.Codigo,
-        Nome = p.Nome,
-        Idioma = p.Idioma,
-        Categoria = p.Categoria
-    };
+        if (p.Categoria is null && p.CategoriaId.HasValue)
+        {
+            var cat = await _db.Categorias.FindAsync(p.CategoriaId.Value);
+            return new PublicacaoResponse
+            {
+                Id = p.Id,
+                Codigo = p.Codigo,
+                Nome = p.Nome,
+                Idioma = p.Idioma,
+                CategoriaId = p.CategoriaId,
+                CategoriaNome = cat?.Nome
+            };
+        }
+
+        return new PublicacaoResponse
+        {
+            Id = p.Id,
+            Codigo = p.Codigo,
+            Nome = p.Nome,
+            Idioma = p.Idioma,
+            CategoriaId = p.CategoriaId,
+            CategoriaNome = p.Categoria?.Nome
+        };
+    }
 }

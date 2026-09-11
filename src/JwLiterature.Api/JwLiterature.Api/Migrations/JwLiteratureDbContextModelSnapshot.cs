@@ -44,6 +44,25 @@ namespace JwLiterature.Api.Migrations
                     b.ToTable("Assinaturas");
                 });
 
+            modelBuilder.Entity("JwLiterature.Api.Models.Categoria", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Nome")
+                        .IsUnique();
+
+                    b.ToTable("Categorias");
+                });
+
             modelBuilder.Entity("JwLiterature.Api.Models.Congregacao", b =>
                 {
                     b.Property<Guid>("Id")
@@ -166,9 +185,7 @@ namespace JwLiterature.Api.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("Categoria")
-                        .IsRequired()
-                        .HasMaxLength(100)
+                    b.Property<Guid?>("CategoriaId")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Codigo")
@@ -186,6 +203,8 @@ namespace JwLiterature.Api.Migrations
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CategoriaId");
 
                     b.HasIndex("Codigo")
                         .IsUnique()
@@ -268,6 +287,16 @@ namespace JwLiterature.Api.Migrations
                         .HasForeignKey("PublicacaoId");
 
                     b.Navigation("Publicacao");
+                });
+
+            modelBuilder.Entity("JwLiterature.Api.Models.Publicacao", b =>
+                {
+                    b.HasOne("JwLiterature.Api.Models.Categoria", "Categoria")
+                        .WithMany()
+                        .HasForeignKey("CategoriaId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Categoria");
                 });
 
             modelBuilder.Entity("JwLiterature.Api.Models.Congregacao", b =>

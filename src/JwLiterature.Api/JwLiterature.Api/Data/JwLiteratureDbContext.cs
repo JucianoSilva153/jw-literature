@@ -16,17 +16,28 @@ public class JwLiteratureDbContext : DbContext
     public DbSet<PedidoEspecial> PedidosEspeciais => Set<PedidoEspecial>();
     public DbSet<Assinatura> Assinaturas => Set<Assinatura>();
     public DbSet<ContagemFisica> ContagensFisicas => Set<ContagemFisica>();
+    public DbSet<Categoria> Categorias => Set<Categoria>();
     public DbSet<User> Users => Set<User>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<Categoria>(e =>
+        {
+            e.HasIndex(c => c.Nome).IsUnique();
+            e.Property(c => c.Nome).IsRequired().HasMaxLength(100);
+        });
+
         modelBuilder.Entity<Publicacao>(e =>
         {
             e.HasIndex(p => p.Codigo).IsUnique().HasFilter("\"Codigo\" IS NOT NULL");
             e.Property(p => p.Nome).IsRequired().HasMaxLength(200);
             e.Property(p => p.Idioma).IsRequired().HasMaxLength(50);
-            e.Property(p => p.Categoria).IsRequired().HasMaxLength(100);
             e.Property(p => p.Codigo).HasMaxLength(50);
+
+            e.HasOne(p => p.Categoria)
+             .WithMany()
+             .HasForeignKey(p => p.CategoriaId)
+             .OnDelete(DeleteBehavior.SetNull);
         });
 
         modelBuilder.Entity<Congregacao>(e =>

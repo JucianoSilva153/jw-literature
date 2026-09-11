@@ -6,5 +6,6 @@ public class PublicacaoResponse
     public string? Codigo { get; set; }
     public string Nome { get; set; } = string.Empty;
     public string Idioma { get; set; } = string.Empty;
-    public string Categoria { get; set; } = string.Empty;
+    public Guid? CategoriaId { get; set; }
+    public string? CategoriaNome { get; set; }
 }

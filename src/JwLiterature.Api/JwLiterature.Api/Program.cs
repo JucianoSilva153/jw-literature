@@ -38,6 +38,7 @@ builder.Services.AddScoped<PedidoEspecialService>();
 builder.Services.AddScoped<AssinaturaService>();
 builder.Services.AddScoped<ContagemFisicaService>();
 builder.Services.AddScoped<RelatorioMensalService>();
+builder.Services.AddScoped<CategoriaService>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<UserService>();
 
