@@ -1,0 +1,446 @@
+<!doctype html>
+
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @layer base {
+        html,
+        body {
+          margin: 0;
+          padding: 0;
+        }
+        body {
+          overscroll-behavior: none;
+        }
+        main > :first-child {
+          margin-top: 0 !important;
+        }
+        main > :last-child {
+          margin-bottom: 0 !important;
+        }
+      }
+      ::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-bright": "#faf8ff",
+              "on-tertiary-container": "#f4fffb",
+              "tertiary-container": "#008376",
+              outline: "#6d7a77",
+              "inverse-primary": "#6bd8cb",
+              "on-secondary-container": "#006f67",
+              "on-primary-fixed": "#00201d",
+              "on-secondary-fixed-variant": "#00504a",
+              "on-secondary-fixed": "#00201d",
+              "outline-variant": "#bcc9c6",
+              "on-primary-container": "#f4fffc",
+              "primary-container": "#008378",
+              "primary-fixed-dim": "#6bd8cb",
+              primary: "#00685f",
+              "inverse-on-surface": "#eef0ff",
+              "secondary-fixed-dim": "#80d5cb",
+              "inverse-surface": "#283044",
+              "on-surface": "#131b2e",
+              "surface-container-lowest": "#ffffff",
+              "surface-tint": "#006a61",
+              "surface-container": "#eaedff",
+              "on-secondary": "#ffffff",
+              error: "#ba1a1a",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "on-background": "#131b2e",
+              secondary: "#006a63",
+              "on-error-container": "#93000a",
+              "surface-variant": "#dae2fd",
+              "surface-container-high": "#e2e7ff",
+              "on-tertiary": "#ffffff",
+              tertiary: "#00685d",
+              "secondary-container": "#99efe5",
+              "on-tertiary-fixed-variant": "#005048",
+              "on-primary-fixed-variant": "#005049",
+              "on-surface-variant": "#3d4947",
+              "tertiary-fixed": "#71f8e4",
+              "surface-container-highest": "#dae2fd",
+              "surface-container-low": "#f2f3ff",
+              "secondary-fixed": "#9cf2e8",
+              surface: "#faf8ff",
+              "on-primary": "#ffffff",
+              "on-tertiary-fixed": "#00201c",
+              "surface-dim": "#d2d9f4",
+              background: "#faf8ff",
+              "primary-fixed": "#89f5e7",
+              "tertiary-fixed-dim": "#4fdbc8",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              "space-xs": "0.25rem",
+              "space-xl": "2rem",
+              "space-sm": "0.5rem",
+              "gutter-compact": "0.75rem",
+              gutter: "1rem",
+              "space-md": "0.75rem",
+              "space-lg": "1.25rem",
+              margin: "1.5rem",
+              "margin-mobile": "1rem",
+            },
+            fontFamily: {
+              caption: ["Inter"],
+              "body-lg": ["Inter"],
+              "headline-xl": ["Inter"],
+              "table-header": ["Inter"],
+              "headline-lg": ["Inter"],
+              "headline-sm": ["Inter"],
+              "body-md": ["Inter"],
+              "numeric-table": ["JetBrains Mono"],
+              "numeric-badge": ["JetBrains Mono"],
+              "headline-md": ["Inter"],
+              "body-sm": ["Inter"],
+            },
+            fontSize: {
+              caption: [
+                "11px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.02em",
+                  fontWeight: "500",
+                },
+              ],
+              "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "headline-xl": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "table-header": [
+                "11px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.04em",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-lg": [
+                "22px",
+                {
+                  lineHeight: "28px",
+                  letterSpacing: "-0.015em",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-sm": [
+                "15px",
+                { lineHeight: "20px", fontWeight: "600" },
+              ],
+              "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "numeric-table": [
+                "13px",
+                {
+                  lineHeight: "18px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "500",
+                },
+              ],
+              "numeric-badge": [
+                "11px",
+                { lineHeight: "14px", fontWeight: "600" },
+              ],
+              "headline-md": [
+                "18px",
+                {
+                  lineHeight: "24px",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "600",
+                },
+              ],
+              "body-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-surface font-body-md text-on-surface antialiased min-h-screen flex items-center justify-center"
+  >
+    <main class="w-full">
+      <div class="flex flex-col w-full items-center justify-center p-gutter">
+        <div class="relative w-full max-w-md">
+          <!-- Ambient back-glow element (subtle depth) -->
+          <div
+            class="absolute -top-10 -left-10 w-48 h-48 bg-primary/10 rounded-full blur-3xl pointer-events-none"
+          ></div>
+          <div
+            class="absolute -bottom-8 -right-8 w-44 h-44 bg-secondary-container/20 rounded-full blur-2xl pointer-events-none"
+          ></div>
+          <!-- Main Container Card -->
+          <div
+            class="relative bg-surface-container-lowest rounded-xl shadow-xl p-space-xl flex flex-col gap-6"
+          >
+            <!-- Brand & Header -->
+            <div class="flex flex-col items-center text-center gap-3">
+              <div
+                class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-1"
+              >
+                <span
+                  class="material-symbols-outlined text-2xl"
+                  style="font-variation-settings: &quot;FILL&quot; 1"
+                  >menu_book</span
+                >
+              </div>
+              <div class="flex flex-col gap-1">
+                <span
+                  class="font-caption text-caption text-outline tracking-wider uppercase font-semibold"
+                  >Acesso Interno</span
+                >
+                <h1
+                  class="font-headline-lg text-headline-lg text-on-surface tracking-tight"
+                >
+                  Gestão de Inventário
+                </h1>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Publicações &amp; Logística Editorial
+                </p>
+              </div>
+            </div>
+            <!-- Form Section -->
+            <form
+              class="flex flex-col gap-4 mt-2"
+              id="loginForm"
+              onsubmit="
+                event.preventDefault();
+                triggerAuth();
+              "
+            >
+              <!-- Field: Username -->
+              <div class="flex flex-col gap-1.5">
+                <label
+                  class="font-table-header text-table-header text-on-surface-variant flex items-center justify-between"
+                  for="usernameInput"
+                >
+                  <span>Utilizador</span>
+                  <span class="font-caption text-caption text-outline"
+                    >ID Operacional</span
+                  >
+                </label>
+                <div class="relative flex items-center">
+                  <span
+                    class="material-symbols-outlined absolute left-3 text-outline text-lg pointer-events-none"
+                    >badge</span
+                  >
+                  <input
+                    autocomplete="username"
+                    class="w-full h-10 pl-10 pr-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md placeholder-outline-variant focus:outline-none focus:bg-surface-bright shadow-sm transition-all"
+                    id="usernameInput"
+                    placeholder="ex: colab.0412"
+                    required=""
+                    type="text"
+                  />
+                </div>
+              </div>
+              <!-- Field: Password -->
+              <div class="flex flex-col gap-1.5">
+                <label
+                  class="font-table-header text-table-header text-on-surface-variant flex items-center justify-between"
+                  for="passwordInput"
+                >
+                  <span>Password</span>
+                  <span class="font-caption text-caption text-outline"
+                    >Código de Acesso</span
+                  >
+                </label>
+                <div class="relative flex items-center">
+                  <span
+                    class="material-symbols-outlined absolute left-3 text-outline text-lg pointer-events-none"
+                    >lock</span
+                  >
+                  <input
+                    autocomplete="current-password"
+                    class="w-full h-10 pl-10 pr-10 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md placeholder-outline-variant focus:outline-none focus:bg-surface-bright shadow-sm transition-all"
+                    id="passwordInput"
+                    placeholder="••••••••••••"
+                    required=""
+                    type="password"
+                  />
+                  <button
+                    class="absolute right-2.5 p-1 rounded-md text-outline hover:text-on-surface focus:outline-none"
+                    onclick="togglePasswordVisibility()"
+                    title="Mostrar ou ocultar senha"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-lg block"
+                      id="eyeIcon"
+                      >visibility</span
+                    >
+                  </button>
+                </div>
+              </div>
+              <!-- Submit Button -->
+              <button
+                class="w-full h-11 mt-2 bg-primary text-on-primary font-headline-sm text-headline-sm rounded-lg shadow-sm hover:bg-primary-container active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                id="submitBtn"
+                type="submit"
+              >
+                <span
+                  class="material-symbols-outlined text-lg animate-spin hidden"
+                  id="btnSpinner"
+                  >progress_activity</span
+                >
+                <span id="btnText">Entrar no Sistema</span>
+                <span class="material-symbols-outlined text-lg" id="btnIcon"
+                  >arrow_forward</span
+                >
+              </button>
+              <!-- Reserved Validation Error Message Area -->
+              <div
+                class="transition-all duration-200"
+                id="errorMessageContainer"
+              >
+                <div
+                  class="flex items-center gap-2.5 p-3 rounded-lg bg-error-container text-on-error-container text-left shadow-sm"
+                >
+                  <span
+                    class="material-symbols-outlined text-error text-xl shrink-0"
+                    >error</span
+                  >
+                  <div class="flex flex-col flex-1 min-w-0">
+                    <span
+                      class="font-caption text-caption font-semibold text-error uppercase tracking-wider"
+                      >Falha de Autenticação</span
+                    >
+                    <span
+                      class="font-body-sm text-body-sm text-on-error-container truncate"
+                      >Credenciais inválidas. Verifique os dados
+                      introduzidos.</span
+                    >
+                  </div>
+                  <button
+                    class="text-on-error-container/70 hover:text-on-error-container p-0.5"
+                    onclick="dismissError()"
+                    type="button"
+                  >
+                    <span class="material-symbols-outlined text-base block"
+                      >close</span
+                    >
+                  </button>
+                </div>
+              </div>
+            </form>
+            <!-- Terminal Status Footer -->
+            <div class="flex items-center justify-between pt-3 text-outline">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                <span class="font-caption text-caption"
+                  >Nó Central: Online</span
+                >
+              </div>
+              <span class="font-numeric-badge text-numeric-badge"
+                >v2.4.8-PROD</span
+              >
+            </div>
+          </div>
+          <!-- Security Micro-Copy -->
+          <div class="text-center mt-4">
+            <p
+              class="font-caption text-caption text-outline flex items-center justify-center gap-1"
+            >
+              <span class="material-symbols-outlined text-xs"
+                >verified_user</span
+              >
+              Sessão cifrada ponto a ponto (AES-256)
+            </p>
+          </div>
+        </div>
+      </div>
+      <script>
+        function togglePasswordVisibility() {
+          const input = document.getElementById("passwordInput");
+          const eyeIcon = document.getElementById("eyeIcon");
+          if (!input || !eyeIcon) return;
+
+          if (input.type === "password") {
+            input.type = "text";
+            eyeIcon.textContent = "visibility_off";
+          } else {
+            input.type = "password";
+            eyeIcon.textContent = "visibility";
+          }
+        }
+
+        function dismissError() {
+          const container = document.getElementById("errorMessageContainer");
+          if (container) {
+            container.classList.add(
+              "opacity-0",
+              "pointer-events-none",
+              "scale-95",
+            );
+            setTimeout(() => {
+              container.style.display = "none";
+            }, 200);
+          }
+        }
+
+        function triggerAuth() {
+          const btn = document.getElementById("submitBtn");
+          const spinner = document.getElementById("btnSpinner");
+          const text = document.getElementById("btnText");
+          const icon = document.getElementById("btnIcon");
+          const container = document.getElementById("errorMessageContainer");
+
+          if (!btn || !spinner || !text || !icon || !container) return;
+
+          // Simulate busy state
+          spinner.classList.remove("hidden");
+          icon.classList.add("hidden");
+          text.textContent = "A autenticar...";
+          btn.disabled = true;
+
+          // Display simulated failure for verification showcase
+          setTimeout(() => {
+            spinner.classList.add("hidden");
+            icon.classList.remove("hidden");
+            text.textContent = "Entrar no Sistema";
+            btn.disabled = false;
+
+            container.style.display = "block";
+            container.classList.remove(
+              "opacity-0",
+              "pointer-events-none",
+              "scale-95",
+            );
+          }, 600);
+        }
+      </script>
+    </main>
+  </body>
+</html>

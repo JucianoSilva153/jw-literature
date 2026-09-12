@@ -1,0 +1,1308 @@
+<!doctype html>
+
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @layer base {
+        html,
+        body {
+          margin: 0;
+          padding: 0;
+        }
+        body {
+          overscroll-behavior: none;
+        }
+        main > :first-child {
+          margin-top: 0 !important;
+        }
+        main > :last-child {
+          margin-bottom: 0 !important;
+        }
+      }
+      ::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary-container": "#f4fffb",
+              "secondary-fixed": "#9cf2e8",
+              "tertiary-fixed": "#71f8e4",
+              "surface-container-highest": "#dae2fd",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-fixed-variant": "#00504a",
+              "inverse-primary": "#6bd8cb",
+              "inverse-on-surface": "#eef0ff",
+              "surface-tint": "#006a61",
+              "on-background": "#131b2e",
+              "surface-bright": "#faf8ff",
+              "surface-container": "#eaedff",
+              "outline-variant": "#bcc9c6",
+              "primary-container": "#008378",
+              outline: "#6d7a77",
+              "on-tertiary-fixed": "#00201c",
+              "on-secondary-container": "#006f67",
+              primary: "#00685f",
+              "on-surface-variant": "#3d4947",
+              "on-error": "#ffffff",
+              tertiary: "#00685d",
+              "on-error-container": "#93000a",
+              "secondary-container": "#99efe5",
+              "on-surface": "#131b2e",
+              "on-tertiary": "#ffffff",
+              "surface-dim": "#d2d9f4",
+              "on-tertiary-fixed-variant": "#005048",
+              "on-secondary-fixed": "#00201d",
+              "inverse-surface": "#283044",
+              background: "#faf8ff",
+              "surface-variant": "#dae2fd",
+              "surface-container-high": "#e2e7ff",
+              "secondary-fixed-dim": "#80d5cb",
+              "tertiary-fixed-dim": "#4fdbc8",
+              "primary-fixed": "#89f5e7",
+              "error-container": "#ffdad6",
+              "primary-fixed-dim": "#6bd8cb",
+              "surface-container-low": "#f2f3ff",
+              secondary: "#006a63",
+              error: "#ba1a1a",
+              surface: "#faf8ff",
+              "tertiary-container": "#008376",
+              "on-primary-fixed-variant": "#005049",
+              "on-primary-fixed": "#00201d",
+              "on-primary": "#ffffff",
+              "on-secondary": "#ffffff",
+              "on-primary-container": "#f4fffc",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              "space-md": "0.75rem",
+              gutter: "1rem",
+              "space-sm": "0.5rem",
+              "space-xl": "2rem",
+              "margin-mobile": "1rem",
+              margin: "1.5rem",
+              "space-lg": "1.25rem",
+              "gutter-compact": "0.75rem",
+              "space-xs": "0.25rem",
+            },
+            fontFamily: {
+              "numeric-table": ["JetBrains Mono"],
+              "headline-xl": ["Inter"],
+              "body-lg": ["Inter"],
+              "body-md": ["Inter"],
+              "headline-lg": ["Inter"],
+              "table-header": ["Inter"],
+              caption: ["Inter"],
+              "numeric-badge": ["JetBrains Mono"],
+              "body-sm": ["Inter"],
+              "headline-sm": ["Inter"],
+              "headline-md": ["Inter"],
+            },
+            fontSize: {
+              "numeric-table": [
+                "13px",
+                {
+                  lineHeight: "18px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "500",
+                },
+              ],
+              "headline-xl": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "headline-lg": [
+                "22px",
+                {
+                  lineHeight: "28px",
+                  letterSpacing: "-0.015em",
+                  fontWeight: "600",
+                },
+              ],
+              "table-header": [
+                "11px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.04em",
+                  fontWeight: "600",
+                },
+              ],
+              caption: [
+                "11px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.02em",
+                  fontWeight: "500",
+                },
+              ],
+              "numeric-badge": [
+                "11px",
+                { lineHeight: "14px", fontWeight: "600" },
+              ],
+              "body-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }],
+              "headline-sm": [
+                "15px",
+                { lineHeight: "20px", fontWeight: "600" },
+              ],
+              "headline-md": [
+                "18px",
+                {
+                  lineHeight: "24px",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "600",
+                },
+              ],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-surface font-body-md text-on-surface antialiased">
+    <aside
+      class="fixed left-0 top-0 h-screen w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between select-none"
+    >
+      <div class="flex flex-col flex-1 overflow-y-auto">
+        <div
+          class="h-14 px-margin flex items-center gap-space-sm bg-surface-container-low"
+        >
+          <div
+            class="w-7 h-7 rounded-lg bg-primary flex items-center justify-center"
+          >
+            <span class="material-symbols-outlined text-on-primary text-[18px]"
+              >menu_book</span
+            >
+          </div>
+          <div class="flex flex-col">
+            <span
+              class="font-headline-sm text-headline-sm text-on-surface leading-tight"
+              >Publicações</span
+            ><span
+              class="font-caption text-caption text-on-surface-variant leading-none"
+              >Gestão de Stock</span
+            >
+          </div>
+        </div>
+        <nav
+          class="flex-1 px-space-sm py-space-md flex flex-col gap-space-xs"
+          data-active-classes="bg-primary-container text-on-primary-container font-medium"
+        >
+          <a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="dashboard"
+            href="#"
+            >Dashboard</a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="catalogo"
+            href="#"
+            >Catálogo</a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="congregacoes"
+            href="#"
+            >Congregações</a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="movimentos"
+            href="#"
+            >Movimentos</a
+          ><a
+            aria-current="page"
+            class="flex items-center px-space-md py-space-sm rounded-lg transition-colors bg-primary-container text-on-primary-container font-medium"
+            data-path="stock-atual"
+            href="#"
+            >Stock Atual</a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="pedidos-especiais"
+            href="#"
+            >Pedidos Especiais</a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="assinaturas"
+            href="#"
+            >Assinaturas</a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="contagem-fisica"
+            href="#"
+            >Contagem Física</a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="relatorio-mensal"
+            href="#"
+            >Relatório Mensal</a
+          >
+        </nav>
+      </div>
+      <div class="p-space-sm bg-surface-container-low">
+        <a
+          class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors font-body-md text-body-md"
+          data-path="login"
+          href="#"
+          >Sair</a
+        >
+      </div>
+    </aside>
+    <div class="pl-64">
+      <header
+        class="fixed top-0 left-64 right-0 h-14 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-margin"
+      >
+        <div
+          class="flex items-center gap-space-sm bg-surface-container-lowest px-space-md py-space-xs rounded-lg shadow-[0_1px_4px_rgba(0,0,0,0.02)]"
+        >
+          <span class="material-symbols-outlined text-outline text-[18px]"
+            >search</span
+          ><input
+            class="bg-transparent font-body-sm text-body-sm text-on-surface placeholder:text-outline outline-none w-72"
+            placeholder="Pesquisar publicações, códigos... (Ctrl+K)"
+            type="text"
+          />
+        </div>
+        <div class="flex items-center gap-space-md">
+          <div class="flex items-center gap-space-xs">
+            <button
+              class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+              title="Sincronizar"
+            >
+              <span class="material-symbols-outlined text-[20px]"
+                >sync</span
+              ></button
+            ><button
+              class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+              title="Notificações"
+            >
+              <span class="material-symbols-outlined text-[20px]"
+                >notifications</span
+              >
+            </button>
+          </div>
+          <div class="h-4 w-[1px] bg-surface-container-highest"></div>
+          <div class="flex items-center gap-space-sm">
+            <div class="text-right hidden sm:block">
+              <div
+                class="font-body-sm text-body-sm font-semibold text-on-surface leading-tight"
+              >
+                Operador Central
+              </div>
+              <div class="font-caption text-caption text-on-surface-variant">
+                Depósito Principal
+              </div>
+            </div>
+            <div
+              class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"
+            >
+              <span
+                class="material-symbols-outlined text-on-primary text-[18px]"
+                >person</span
+              >
+            </div>
+          </div>
+        </div>
+      </header>
+      <main
+        class="relative pt-14 w-full px-margin py-margin bg-surface min-h-screen"
+      >
+        <div class="flex flex-col w-full gap-space-lg">
+          <!-- Ensure Sidebar 'Stock Atual' active highlight via script -->
+          <script>
+            document.addEventListener("DOMContentLoaded", () => {
+              const links = document.querySelectorAll("aside nav a");
+              links.forEach((l) => {
+                if (l.getAttribute("data-path") === "stock-atual") {
+                  l.className =
+                    "flex items-center px-space-md py-space-sm rounded-lg bg-primary-container text-on-primary-container font-semibold transition-colors font-body-md text-body-md shadow-sm";
+                } else {
+                  l.className =
+                    "flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md";
+                }
+              });
+            });
+          </script>
+          <!-- Top Header & Context Section -->
+          <div
+            class="flex flex-col md:flex-row md:items-end justify-between gap-space-md pb-space-xs"
+          >
+            <div class="flex flex-col">
+              <div class="flex items-center gap-space-xs mb-1">
+                <span
+                  class="font-caption text-caption text-primary font-semibold uppercase tracking-wider"
+                  >Depósito Principal</span
+                >
+                <span class="text-outline text-[12px]">•</span>
+                <span class="font-caption text-caption text-on-surface-variant"
+                  >Atualizado há 4 min</span
+                >
+              </div>
+              <h1
+                class="font-headline-xl text-headline-xl text-on-surface tracking-tight"
+              >
+                Stock Atual
+              </h1>
+              <p class="font-body-md text-body-md text-on-surface-variant mt-1">
+                Níveis de inventário em tempo real, rotação e meses de cobertura
+                estimada
+              </p>
+            </div>
+            <!-- Actions & Quick Export (Strictly NO Creation Button) -->
+            <div class="flex items-center gap-space-sm self-start md:self-end">
+              <button
+                class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container-high shadow-sm font-body-sm text-body-sm font-medium transition-all group"
+              >
+                <span
+                  class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-primary transition-colors"
+                  >download</span
+                >
+                <span>Exportar Relatório</span>
+              </button>
+              <button
+                class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface shadow-sm transition-all"
+                title="Imprimir Listagem"
+              >
+                <span class="material-symbols-outlined text-[18px]">print</span>
+              </button>
+            </div>
+          </div>
+          <!-- Stat Summary KPI Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+            <!-- Stat 1: Total Armazém -->
+            <div
+              class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between"
+            >
+              <div class="flex flex-col">
+                <span
+                  class="font-caption text-caption text-on-surface-variant uppercase tracking-wider"
+                  >Total em Armazém</span
+                >
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span
+                    class="font-headline-lg text-headline-lg font-bold text-on-surface"
+                    >1.428</span
+                  >
+                  <span
+                    class="font-caption text-caption text-on-surface-variant"
+                    >unidades</span
+                  >
+                </div>
+              </div>
+              <div
+                class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary"
+              >
+                <span class="material-symbols-outlined text-[22px]"
+                  >inventory_2</span
+                >
+              </div>
+            </div>
+            <!-- Stat 2: Rutura / Baixo -->
+            <div
+              class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between"
+            >
+              <div class="flex flex-col">
+                <span
+                  class="font-caption text-caption text-error uppercase tracking-wider font-semibold"
+                  >Em Rutura / Nível Baixo</span
+                >
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span
+                    class="font-headline-lg text-headline-lg font-bold text-error"
+                    >7</span
+                  >
+                  <span class="font-caption text-caption text-error font-medium"
+                    >críticos (&lt; 1 mês)</span
+                  >
+                </div>
+              </div>
+              <div
+                class="w-10 h-10 rounded-lg bg-error-container/60 flex items-center justify-center text-error"
+              >
+                <span class="material-symbols-outlined text-[22px]"
+                  >warning</span
+                >
+              </div>
+            </div>
+            <!-- Stat 3: Excesso -->
+            <div
+              class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between"
+            >
+              <div class="flex flex-col">
+                <span
+                  class="font-caption text-caption text-amber-700 uppercase tracking-wider font-semibold"
+                  >Em Sobrestoque</span
+                >
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span
+                    class="font-headline-lg text-headline-lg font-bold text-amber-800"
+                    >12</span
+                  >
+                  <span
+                    class="font-caption text-caption text-amber-700 font-medium"
+                    >em excesso (&gt; 6 meses)</span
+                  >
+                </div>
+              </div>
+              <div
+                class="w-10 h-10 rounded-lg bg-amber-100/70 flex items-center justify-center text-amber-800"
+              >
+                <span class="material-symbols-outlined text-[22px]"
+                  >layers_clear</span
+                >
+              </div>
+            </div>
+          </div>
+          <!-- Filter & Search Toolbar -->
+          <div
+            class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-sm"
+          >
+            <div class="flex flex-wrap items-center gap-space-sm flex-1">
+              <!-- Search Bar -->
+              <div
+                class="flex items-center gap-space-xs bg-surface-container-low px-space-md py-1.5 rounded-lg flex-1 min-w-[240px] max-w-md"
+              >
+                <span class="material-symbols-outlined text-outline text-[18px]"
+                  >search</span
+                >
+                <input
+                  class="bg-transparent font-body-sm text-body-sm text-on-surface placeholder:text-outline outline-none w-full"
+                  id="searchInput"
+                  placeholder="Filtrar por título, código (ex. BIB-01)..."
+                  type="text"
+                />
+                <span
+                  class="font-numeric-badge text-[10px] px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant"
+                  >/</span
+                >
+              </div>
+              <!-- Dropdown Categoria -->
+              <div class="relative inline-block">
+                <select
+                  class="appearance-none bg-surface-container-low text-on-surface font-body-sm text-body-sm pl-space-md pr-8 py-2 rounded-lg outline-none cursor-pointer hover:bg-surface-container-high transition-colors font-medium"
+                >
+                  <option value="">Todas as Categorias</option>
+                  <option value="biblia">Bíblias</option>
+                  <option value="livro">Livros</option>
+                  <option value="brochura">Brochuras e Livretos</option>
+                  <option value="formulario">Formulários</option>
+                  <option value="folheto">Folhetos</option>
+                  <option value="revista">Revistas</option>
+                </select>
+                <span
+                  class="material-symbols-outlined absolute right-2 top-2.5 pointer-events-none text-outline text-[18px]"
+                  >expand_more</span
+                >
+              </div>
+              <!-- Dropdown Idioma -->
+              <div class="relative inline-block">
+                <select
+                  class="appearance-none bg-surface-container-low text-on-surface font-body-sm text-body-sm pl-space-md pr-8 py-2 rounded-lg outline-none cursor-pointer hover:bg-surface-container-high transition-colors font-medium"
+                >
+                  <option value="">Todos os Idiomas</option>
+                  <option value="pt">Português</option>
+                  <option value="es">Espanhol</option>
+                  <option value="en">Inglês</option>
+                  <option value="fr">Francês</option>
+                </select>
+                <span
+                  class="material-symbols-outlined absolute right-2 top-2.5 pointer-events-none text-outline text-[18px]"
+                  >expand_more</span
+                >
+              </div>
+              <!-- Status Pill Toggles -->
+              <div
+                class="hidden xl:flex items-center bg-surface-container-low p-1 rounded-lg gap-0.5"
+              >
+                <button
+                  class="px-2.5 py-1 rounded-md font-caption text-caption bg-surface-container-lowest text-on-surface font-semibold shadow-sm"
+                >
+                  Todos
+                </button>
+                <button
+                  class="px-2.5 py-1 rounded-md font-caption text-caption text-error hover:bg-surface-container-high font-medium"
+                >
+                  Baixo (7)
+                </button>
+                <button
+                  class="px-2.5 py-1 rounded-md font-caption text-caption text-primary hover:bg-surface-container-high font-medium"
+                >
+                  Normal
+                </button>
+                <button
+                  class="px-2.5 py-1 rounded-md font-caption text-caption text-amber-700 hover:bg-surface-container-high font-medium"
+                >
+                  Excesso (12)
+                </button>
+              </div>
+            </div>
+            <!-- Active Count Counter -->
+            <div
+              class="flex items-center justify-end px-2 text-on-surface-variant font-caption text-caption"
+            >
+              <span>8 registos visíveis</span>
+            </div>
+          </div>
+          <!-- Inventory Data Table Container -->
+          <div
+            class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col"
+          >
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <!-- Sticky Header with rigid typography & soft contrast surface -->
+                <thead>
+                  <tr
+                    class="bg-surface-container-low/80 backdrop-blur text-on-surface-variant font-table-header text-table-header uppercase tracking-wider select-none sticky top-0 z-10"
+                  >
+                    <th class="py-3 px-space-md w-[42%] font-semibold">
+                      Publicação
+                    </th>
+                    <th class="py-3 px-space-md w-[14%] font-semibold">
+                      Idioma
+                    </th>
+                    <th
+                      class="py-3 px-space-md w-[12%] text-right font-semibold"
+                    >
+                      Stock Atual
+                    </th>
+                    <th
+                      class="py-3 px-space-md w-[14%] text-right font-semibold"
+                    >
+                      Média Mensal
+                    </th>
+                    <th
+                      class="py-3 px-space-md w-[10%] text-right font-semibold"
+                    >
+                      Cobertura
+                    </th>
+                    <th
+                      class="py-3 px-space-md w-[8%] text-center font-semibold"
+                    >
+                      Estado
+                    </th>
+                  </tr>
+                </thead>
+                <tbody
+                  class="divide-y divide-surface-container-high font-body-sm text-body-sm text-on-surface"
+                >
+                  <!-- Row 1: Bíblia Sagrada (BIB-01) -->
+                  <tr
+                    class="hover:bg-surface-container transition-colors group cursor-default"
+                  >
+                    <td class="py-3 px-space-md">
+                      <div class="flex items-center gap-space-sm">
+                        <div
+                          class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shrink-0"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >auto_stories</span
+                          >
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                          <div class="flex items-center gap-1.5 flex-wrap">
+                            <span
+                              class="font-semibold text-on-surface group-hover:text-primary transition-colors truncate"
+                              >Bíblia Sagrada</span
+                            >
+                            <span
+                              class="font-numeric-badge text-numeric-badge px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-mono"
+                              >BIB-01</span
+                            >
+                          </div>
+                          <span
+                            class="font-caption text-caption text-on-surface-variant truncate"
+                            >Capa dura cinzenta</span
+                          >
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3 px-space-md">
+                      <span
+                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded font-caption text-caption bg-surface-container text-on-surface font-medium"
+                      >
+                        <span
+                          class="w-1.5 h-1.5 rounded-full bg-primary"
+                        ></span>
+                        Português
+                      </span>
+                    </td>
+                    <td
+                      class="py-3 px-space-md text-right font-numeric-table text-numeric-table font-semibold text-error"
+                    >
+                      3
+                      <span
+                        class="text-[11px] font-normal text-on-surface-variant"
+                        >unid.</span
+                      >
+                    </td>
+                    <td
+                      class="py-3 px-space-md text-right font-numeric-table text-numeric-table text-on-surface-variant"
+                    >
+                      12 <span class="text-[11px]">unid./mês</span>
+                    </td>
+                    <td
+                      class="py-3 px-space-md text-right font-numeric-table text-numeric-table font-bold text-error"
+                    >
+                      0.2
+                      <span
+                        class="text-[11px] font-normal text-on-surface-variant"
+                        >m</span
+                      >
+                    </td>
+                    <td class="py-3 px-space-md text-center">
+                      <span
+                        class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded font-numeric-badge text-numeric-badge bg-error-container text-on-error-container font-semibold uppercase tracking-wider"
+                      >
+                        <span
+                          class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"
+                        ></span>
+                        Baixo
+                      </span>
+                    </td>
+                  </tr>
+                  <!-- Row 2: A Sentinela N.º 1 2026 -->
+                  <tr
+                    class="hover:bg-surface-container transition-colors group cursor-default"
+                  >
+                    <td class="py-3 px-space-md">
+                      <div class="flex items-center gap-space-sm">
+                        <div
+                          class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shrink-0"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >article</span
+                          >
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                          <div class="flex items-center gap-1.5 flex-wrap">
+                            <span
+                              class="font-semibold text-on-surface group-hover:text-primary transition-colors truncate"
+                              >A Sentinela N.º 1 2026</span
+                            >
+                            <span
+                              class="font-numeric-badge text-numeric-badge px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-mono"
+                              >REV-2026-01</span
+                            >
+                          </div>
+                          <span
+                            class="font-caption text-caption text-on-surface-variant"
+                            >Edição para o Público</span
+                          >
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3 px-space-md">
+                      <span
+                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded font-caption text-caption bg-surface-container text-on-surface font-medium"
+                      >
+                        <span
+                          class="w-1.5 h-1.5 rounded-full bg-primary"
+                        ></span>
+                        Português
+                      </span>
+                    </td>
+                    <td
+                      class="py-3 px-space-md text-right font-numeric-table text-numeric-table font-semibold text-error"
+                    >
+                      18
+                      <span
+                        class="text-[11px] font-normal text-on-surface-variant"
+                        >unid.</span
+                      >
+                    </td>
+                    <td
+                      class="py-3 px-space-md text-right font-numeric-table text-numeric-table text-on-surface-variant"
+                    >
+                      45 <span class="text-[11px]">unid./mês</span>
+                    </td>
+                    <td
+                      class="py-3 px-space-md text-right font-numeric-table text-numeric-table font-bold text-error"
+                    >
+                      0.4
+                      <span
+                        class="text-[11px] font-normal text-on-surface-variant"
+                        >m</span
+                      >
+                    </td>
+                    <td class="py-3 px-space-md text-center">
+                      <span
+                        class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded font-numeric-badge text-numeric-badge bg-error-container text-on-error-container font-semibold uppercase tracking-wider"
+                      >
+                        <span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                        Baixo
+                      </span>
+                    </td>
+                  </tr>
+                  <!-- Row 3: Lições Que Aprendo da Bíblia -->
+                  <tr
+                    class="hover:bg-surface-container transition-colors group cursor-default"
+                  >
+                    <td class="py-3 px-space-md">
+                      <div class="flex items-center gap-space-sm">
+                        <div
+                          class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shrink-0"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >menu_book</span
+                          >
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                          <div class="flex items-center gap-1.5 flex-wrap">
+                            <span
+                              class="font-semibold text-on-surface group-hover:text-primary transition-colors truncate"
+                              >Lições Que Aprendo da Bíblia</span
+                            >
+                            <span
+                              class="font-numeric-badge text-numeric-badge px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-mono"
+                              >LIV-LCB-02</span
+                            >
+                          </div>
+                          <span
+                            class="font-caption text-caption text-on-surface-variant"
+                            >Livro ilustrado infantil</span
+                          >
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3 px-space-md">
+                      <span
+                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded font-caption text-caption bg-surface-container text-on-surface font-medium"
+                      >
+                        <span
+                          class="w-1.5 h-1.5 rounded-full bg-primary"
+                        ></span>
+                        Português
+                      </span>
+                    </td>
+                    <td
+                      class="py-3 px-space-md text-right font-numeric-table text-numeric-table font-semibold text-amber-800"
+                    >
+                      240
+                      <span
+                        class="text-[11px] font-normal text-on-surface-variant"
+                        >unid.</span
+                      >
+                    </td>
+                    <td
+                      class="py-3 px-space-md text-right font-numeric-table text-numeric-table text-on-surface-variant"
+                    >
+                      25 <span class="text-[11px]">unid./mês</span>
+                    </td>
+                    <td
+                      class="py-3 px-space-md text-right font-numeric-table text-numeric-table font-bold text-amber-800"
+                    >
+                      9.6
+                      <span
+                        class="text-[11px] font-normal text-on-surface-variant"
+                        >m</span
+                      >
+                    </td>
+                    <td class="py-3 px-space-md text-center">
+                      <span
+                        class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded font-numeric-badge text-numeric-badge bg-amber-100 text-amber-900 font-semibold uppercase tracking-wider"
+                      >
+                        <span
+                          class="w-1.5 h-1.5 rounded-full bg-amber-600"
+                        ></span>
+                        Excesso
+                      </span>
+                    </td>
+                  </tr>
+                  <!-- Row 4: Folheto Esperança Futura -->
+                  <tr
+                    class="hover:bg-surface-container transition-colors group cursor-default"
+                  >
+                    <td class="py-3 px-space-md">
+                      <div class="flex items-center gap-space-sm">
+                        <div
+                          class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shrink-0"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >draft</span
+                          >
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                          <div class="flex items-center gap-1.5 flex-wrap">
+                            <span
+                              class="font-semibold text-on-surface group-hover:text-primary transition-colors truncate"
+                              >Folheto Esperança Futura</span
+                            >
+                            <span
+                              class="font-numeric-badge text-numeric-badge px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-mono"
+                              >FOL-14</span
+                            >
+                          </div>
+                          <span
+                            class="font-caption text-caption text-on-surface-variant"
+                            >Tratado informativo padrão</span
+                          >
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3 px-space-md">
+                      <span
+                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded font-caption text-caption bg-surface-container text-on-surface font-medium"
+                      >
+                        <span
+                          class="w-1.5 h-1.5 rounded-full bg-primary"
+                        ></span>
+                        Português
+                      </span>
+                    </td>
+                    <td
+                      class="py-3 px-space-md text-right font-numeric-table text-numeric-table font-semibold text-amber-800"
+                    >
+                      620
+                      <span
+                        class="text-[11px] font-normal text-on-surface-variant"
+                        >unid.</span
+                      >
+                    </td>
+                    <td
+                      class="py-3 px-space-md text-right font-numeric-table text-numeric-table text-on-surface-variant"
+                    >
+                      80 <span class="text-[11px]">unid./mês</span>
+                    </td>
+                    <td
+                      class="py-3 px-space-md text-right font-numeric-table text-numeric-table font-bold text-amber-800"
+                    >
+                      7.7
+                      <span
+                        class="text-[11px] font-normal text-on-surface-variant"
+                        >m</span
+                      >
+                    </td>
+                    <td class="py-3 px-space-md text-center">
+                      <span
+                        class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded font-numeric-badge text-numeric-badge bg-amber-100 text-amber-900 font-semibold uppercase tracking-wider"
+                      >
+                        <span
+                          class="w-1.5 h-1.5 rounded-full bg-amber-600"
+                        ></span>
+                        Excesso
+                      </span>
+                    </td>
+                  </tr>
+                  <!-- Row 5: Viva Feliz Para Sempre! -->
+                  <tr
+                    class="hover:bg-surface-container transition-colors group cursor-default"
+                  >
+                    <td class="py-3 px-space-md">
+                      <div class="flex items-center gap-space-sm">
+                        <div
+                          class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shrink-0"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >book</span
+                          >
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                          <div class="flex items-center gap-1.5 flex-wrap">
+                            <span
+                              class="font-semibold text-on-surface group-hover:text-primary transition-colors truncate"
+                              >Viva Feliz Para Sempre!</span
+                            >
+                            <span
+                              class="font-numeric-badge text-numeric-badge px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-mono"
+                              >BRO-VPA-01</span
+                            >
+                          </div>
+                          <span
+                            class="font-caption text-caption text-on-surface-variant"
+                            >Curso bíblico interativo</span
+                          >
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3 px-space-md">
+                      <span
+                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded font-caption text-caption bg-surface-container text-on-surface font-medium"
+                      >
+                        <span
+                          class="w-1.5 h-1.5 rounded-full bg-secondary"
+                        ></span>
+                        Espanhol
+                      </span>
+                    </td>
+                    <td
+                      class="py-3 px-space-md text-right font-numeric-table text-numeric-table font-semibold text-on-surface"
+                    >
+                      55
+                      <span
+                        class="text-[11px] font-normal text-on-surface-variant"
+                        >unid.</span
+                      >
+                    </td>
+                    <td
+                      class="py-3 px-space-md text-right font-numeric-table text-numeric-table text-on-surface-variant"
+                    >
+                      18 <span class="text-[11px]">unid./mês</span>
+                    </td>
+                    <td
+                      class="py-3 px-space-md text-right font-numeric-table text-numeric-table font-bold text-primary"
+                    >
+                      3.0
+                      <span
+                        class="text-[11px] font-normal text-on-surface-variant"
+                        >m</span
+                      >
+                    </td>
+                    <td class="py-3 px-space-md text-center">
+                      <span
+                        class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded font-numeric-badge text-numeric-badge bg-secondary-container text-on-secondary-container font-semibold uppercase tracking-wider"
+                      >
+                        <span
+                          class="w-1.5 h-1.5 rounded-full bg-primary"
+                        ></span>
+                        Normal
+                      </span>
+                    </td>
+                  </tr>
+                  <!-- Row 6: Despertai! N.º 2 -->
+                  <tr
+                    class="hover:bg-surface-container transition-colors group cursor-default"
+                  >
+                    <td class="py-3 px-space-md">
+                      <div class="flex items-center gap-space-sm">
+                        <div
+                          class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shrink-0"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >newspaper</span
+                          >
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                          <div class="flex items-center gap-1.5 flex-wrap">
+                            <span
+                              class="font-semibold text-on-surface group-hover:text-primary transition-colors truncate"
+                              >Despertai! N.º 2</span
+                            >
+                            <span
+                              class="font-numeric-badge text-numeric-badge px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-mono"
+                              >REV-DESP-02</span
+                            >
+                          </div>
+                          <span
+                            class="font-caption text-caption text-on-surface-variant"
+                            >Edição bimestral em inglês</span
+                          >
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3 px-space-md">
+                      <span
+                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded font-caption text-caption bg-surface-container text-on-surface font-medium"
+                      >
+                        <span
+                          class="w-1.5 h-1.5 rounded-full bg-secondary"
+                        ></span>
+                        Inglês
+                      </span>
+                    </td>
+                    <td
+                      class="py-3 px-space-md text-right font-numeric-table text-numeric-table font-semibold text-on-surface"
+                    >
+                      48
+                      <span
+                        class="text-[11px] font-normal text-on-surface-variant"
+                        >unid.</span
+                      >
+                    </td>
+                    <td
+                      class="py-3 px-space-md text-right font-numeric-table text-numeric-table text-on-surface-variant"
+                    >
+                      15 <span class="text-[11px]">unid./mês</span>
+                    </td>
+                    <td
+                      class="py-3 px-space-md text-right font-numeric-table text-numeric-table font-bold text-primary"
+                    >
+                      3.2
+                      <span
+                        class="text-[11px] font-normal text-on-surface-variant"
+                        >m</span
+                      >
+                    </td>
+                    <td class="py-3 px-space-md text-center">
+                      <span
+                        class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded font-numeric-badge text-numeric-badge bg-secondary-container text-on-secondary-container font-semibold uppercase tracking-wider"
+                      >
+                        <span
+                          class="w-1.5 h-1.5 rounded-full bg-primary"
+                        ></span>
+                        Normal
+                      </span>
+                    </td>
+                  </tr>
+                  <!-- Row 7: S-28 Cartão de Registo -->
+                  <tr
+                    class="hover:bg-surface-container transition-colors group cursor-default"
+                  >
+                    <td class="py-3 px-space-md">
+                      <div class="flex items-center gap-space-sm">
+                        <div
+                          class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shrink-0"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >badge</span
+                          >
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                          <div class="flex items-center gap-1.5 flex-wrap">
+                            <span
+                              class="font-semibold text-on-surface group-hover:text-primary transition-colors truncate"
+                              >S-28 Cartão de Registo</span
+                            >
+                            <span
+                              class="font-numeric-badge text-numeric-badge px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-mono"
+                              >FORM-S28</span
+                            >
+                          </div>
+                          <span
+                            class="font-caption text-caption text-on-surface-variant"
+                            >Formulário de serviço da congregação</span
+                          >
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3 px-space-md">
+                      <span
+                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded font-caption text-caption bg-surface-container text-on-surface font-medium"
+                      >
+                        <span
+                          class="w-1.5 h-1.5 rounded-full bg-primary"
+                        ></span>
+                        Português
+                      </span>
+                    </td>
+                    <td
+                      class="py-3 px-space-md text-right font-numeric-table text-numeric-table font-semibold text-on-surface"
+                    >
+                      120
+                      <span
+                        class="text-[11px] font-normal text-on-surface-variant"
+                        >unid.</span
+                      >
+                    </td>
+                    <td
+                      class="py-3 px-space-md text-right font-numeric-table text-numeric-table text-on-surface-variant"
+                    >
+                      30 <span class="text-[11px]">unid./mês</span>
+                    </td>
+                    <td
+                      class="py-3 px-space-md text-right font-numeric-table text-numeric-table font-bold text-primary"
+                    >
+                      4.0
+                      <span
+                        class="text-[11px] font-normal text-on-surface-variant"
+                        >m</span
+                      >
+                    </td>
+                    <td class="py-3 px-space-md text-center">
+                      <span
+                        class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded font-numeric-badge text-numeric-badge bg-secondary-container text-on-secondary-container font-semibold uppercase tracking-wider"
+                      >
+                        <span
+                          class="w-1.5 h-1.5 rounded-full bg-primary"
+                        ></span>
+                        Normal
+                      </span>
+                    </td>
+                  </tr>
+                  <!-- Row 8: Diretrizes de Instalações -->
+                  <tr
+                    class="hover:bg-surface-container transition-colors group cursor-default"
+                  >
+                    <td class="py-3 px-space-md">
+                      <div class="flex items-center gap-space-sm">
+                        <div
+                          class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shrink-0"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >folder_special</span
+                          >
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                          <div class="flex items-center gap-1.5 flex-wrap">
+                            <span
+                              class="font-semibold text-on-surface group-hover:text-primary transition-colors truncate"
+                              >Diretrizes de Instalações</span
+                            >
+                            <span
+                              class="font-numeric-badge text-numeric-badge px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-mono"
+                              >DOC-INT-09</span
+                            >
+                          </div>
+                          <span
+                            class="font-caption text-caption text-on-surface-variant"
+                            >Documentação técnica de manutenção</span
+                          >
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-3 px-space-md">
+                      <span
+                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded font-caption text-caption bg-surface-container text-on-surface font-medium"
+                      >
+                        <span
+                          class="w-1.5 h-1.5 rounded-full bg-primary"
+                        ></span>
+                        Português
+                      </span>
+                    </td>
+                    <td
+                      class="py-3 px-space-md text-right font-numeric-table text-numeric-table font-semibold text-on-surface"
+                    >
+                      14
+                      <span
+                        class="text-[11px] font-normal text-on-surface-variant"
+                        >unid.</span
+                      >
+                    </td>
+                    <td
+                      class="py-3 px-space-md text-right font-numeric-table text-numeric-table text-on-surface-variant"
+                    >
+                      4 <span class="text-[11px]">unid./mês</span>
+                    </td>
+                    <td
+                      class="py-3 px-space-md text-right font-numeric-table text-numeric-table font-bold text-primary"
+                    >
+                      3.5
+                      <span
+                        class="text-[11px] font-normal text-on-surface-variant"
+                        >m</span
+                      >
+                    </td>
+                    <td class="py-3 px-space-md text-center">
+                      <span
+                        class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded font-numeric-badge text-numeric-badge bg-secondary-container text-on-secondary-container font-semibold uppercase tracking-wider"
+                      >
+                        <span
+                          class="w-1.5 h-1.5 rounded-full bg-primary"
+                        ></span>
+                        Normal
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- Table Footer with Pagination Controls -->
+            <div
+              class="bg-surface-container-low/50 px-space-md py-3 flex flex-col sm:flex-row items-center justify-between gap-space-sm"
+            >
+              <div class="font-caption text-caption text-on-surface-variant">
+                A mostrar
+                <span class="font-semibold text-on-surface">1-8</span> de
+                <span class="font-semibold text-on-surface">184</span>
+                publicações
+              </div>
+              <div class="flex items-center gap-1">
+                <button
+                  class="w-8 h-8 rounded-lg flex items-center justify-center text-outline disabled:opacity-40 disabled:pointer-events-none hover:bg-surface-container-high transition-colors"
+                  disabled=""
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >chevron_left</span
+                  >
+                </button>
+                <button
+                  class="w-8 h-8 rounded-lg flex items-center justify-center bg-primary text-on-primary font-numeric-badge text-numeric-badge font-semibold shadow-sm"
+                >
+                  1
+                </button>
+                <button
+                  class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high font-numeric-badge text-numeric-badge font-medium transition-colors"
+                >
+                  2
+                </button>
+                <button
+                  class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high font-numeric-badge text-numeric-badge font-medium transition-colors"
+                >
+                  3
+                </button>
+                <span class="px-1 text-outline font-caption text-caption"
+                  >...</span
+                >
+                <button
+                  class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high font-numeric-badge text-numeric-badge font-medium transition-colors"
+                >
+                  23
+                </button>
+                <button
+                  class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >chevron_right</span
+                  >
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Operational Notes & Quick Legend Micro-Panel -->
+          <div
+            class="bg-surface-container-low rounded-xl p-space-md flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md"
+          >
+            <div class="flex items-center gap-space-sm">
+              <div
+                class="w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shrink-0"
+              >
+                <span class="material-symbols-outlined text-[16px]">info</span>
+              </div>
+              <span class="font-body-sm text-body-sm text-on-surface-variant">
+                O cálculo da <strong>cobertura estimada</strong> baseia-se na
+                média móvel das saídas das congregações nos últimos 90 dias.
+              </span>
+            </div>
+            <div class="flex items-center gap-space-md shrink-0 flex-wrap">
+              <div
+                class="flex items-center gap-1.5 font-caption text-caption text-on-surface-variant"
+              >
+                <span class="w-2.5 h-2.5 rounded-full bg-error"></span> &lt; 1
+                mês (Crítico)
+              </div>
+              <div
+                class="flex items-center gap-1.5 font-caption text-caption text-on-surface-variant"
+              >
+                <span class="w-2.5 h-2.5 rounded-full bg-primary"></span> 1 a 6
+                meses (Equilibrado)
+              </div>
+              <div
+                class="flex items-center gap-1.5 font-caption text-caption text-on-surface-variant"
+              >
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span> &gt;
+                6 meses (Revisão recomendada)
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

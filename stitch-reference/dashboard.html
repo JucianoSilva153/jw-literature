@@ -1,0 +1,1254 @@
+<!doctype html>
+
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @layer base {
+        html,
+        body {
+          margin: 0;
+          padding: 0;
+        }
+        body {
+          overscroll-behavior: none;
+        }
+        main > :first-child {
+          margin-top: 0 !important;
+        }
+        main > :last-child {
+          margin-bottom: 0 !important;
+        }
+      }
+      ::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-bright": "#faf8ff",
+              "on-tertiary-container": "#f4fffb",
+              "tertiary-container": "#008376",
+              outline: "#6d7a77",
+              "inverse-primary": "#6bd8cb",
+              "on-secondary-container": "#006f67",
+              "on-primary-fixed": "#00201d",
+              "on-secondary-fixed-variant": "#00504a",
+              "on-secondary-fixed": "#00201d",
+              "outline-variant": "#bcc9c6",
+              "on-primary-container": "#f4fffc",
+              "primary-container": "#008378",
+              "primary-fixed-dim": "#6bd8cb",
+              primary: "#00685f",
+              "inverse-on-surface": "#eef0ff",
+              "secondary-fixed-dim": "#80d5cb",
+              "inverse-surface": "#283044",
+              "on-surface": "#131b2e",
+              "surface-container-lowest": "#ffffff",
+              "surface-tint": "#006a61",
+              "surface-container": "#eaedff",
+              "on-secondary": "#ffffff",
+              error: "#ba1a1a",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "on-background": "#131b2e",
+              secondary: "#006a63",
+              "on-error-container": "#93000a",
+              "surface-variant": "#dae2fd",
+              "surface-container-high": "#e2e7ff",
+              "on-tertiary": "#ffffff",
+              tertiary: "#00685d",
+              "secondary-container": "#99efe5",
+              "on-tertiary-fixed-variant": "#005048",
+              "on-primary-fixed-variant": "#005049",
+              "on-surface-variant": "#3d4947",
+              "tertiary-fixed": "#71f8e4",
+              "surface-container-highest": "#dae2fd",
+              "surface-container-low": "#f2f3ff",
+              "secondary-fixed": "#9cf2e8",
+              surface: "#faf8ff",
+              "on-primary": "#ffffff",
+              "on-tertiary-fixed": "#00201c",
+              "surface-dim": "#d2d9f4",
+              background: "#faf8ff",
+              "primary-fixed": "#89f5e7",
+              "tertiary-fixed-dim": "#4fdbc8",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              "space-xs": "0.25rem",
+              "space-xl": "2rem",
+              "space-sm": "0.5rem",
+              "gutter-compact": "0.75rem",
+              gutter: "1rem",
+              "space-md": "0.75rem",
+              "space-lg": "1.25rem",
+              margin: "1.5rem",
+              "margin-mobile": "1rem",
+            },
+            fontFamily: {
+              caption: ["Inter"],
+              "body-lg": ["Inter"],
+              "headline-xl": ["Inter"],
+              "table-header": ["Inter"],
+              "headline-lg": ["Inter"],
+              "headline-sm": ["Inter"],
+              "body-md": ["Inter"],
+              "numeric-table": ["JetBrains Mono"],
+              "numeric-badge": ["JetBrains Mono"],
+              "headline-md": ["Inter"],
+              "body-sm": ["Inter"],
+            },
+            fontSize: {
+              caption: [
+                "11px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.02em",
+                  fontWeight: "500",
+                },
+              ],
+              "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "headline-xl": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "table-header": [
+                "11px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.04em",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-lg": [
+                "22px",
+                {
+                  lineHeight: "28px",
+                  letterSpacing: "-0.015em",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-sm": [
+                "15px",
+                { lineHeight: "20px", fontWeight: "600" },
+              ],
+              "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "numeric-table": [
+                "13px",
+                {
+                  lineHeight: "18px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "500",
+                },
+              ],
+              "numeric-badge": [
+                "11px",
+                { lineHeight: "14px", fontWeight: "600" },
+              ],
+              "headline-md": [
+                "18px",
+                {
+                  lineHeight: "24px",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "600",
+                },
+              ],
+              "body-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-surface font-body-md text-on-surface antialiased">
+    <aside
+      class="fixed left-0 top-0 h-screen w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between select-none"
+    >
+      <div class="flex flex-col flex-1 overflow-y-auto">
+        <div
+          class="h-14 px-margin flex items-center gap-space-sm bg-surface-container-low"
+        >
+          <div
+            class="w-7 h-7 rounded-lg bg-primary flex items-center justify-center"
+          >
+            <span class="material-symbols-outlined text-on-primary text-[18px]"
+              >menu_book</span
+            >
+          </div>
+          <div class="flex flex-col">
+            <span
+              class="font-headline-sm text-headline-sm text-on-surface leading-tight"
+              >Publicações</span
+            ><span
+              class="font-caption text-caption text-on-surface-variant leading-none"
+              >Gestão de Stock</span
+            >
+          </div>
+        </div>
+        <nav
+          class="flex-1 px-space-sm py-space-md flex flex-col gap-space-xs"
+          data-active-classes="bg-primary-container text-on-primary-container font-medium"
+        >
+          <a
+            aria-current="page"
+            class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg transition-colors bg-primary-container text-on-primary-container font-medium"
+            data-path="dashboard"
+            href="#"
+            ><span class="material-symbols-outlined text-[20px]">grid_view</span
+            ><span class="font-body-md text-body-md">Dashboard</span></a
+          ><a
+            class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            data-path="catalogo"
+            href="#"
+            ><span class="material-symbols-outlined text-[20px]"
+              >auto_stories</span
+            ><span class="font-body-md text-body-md">Catálogo</span></a
+          ><a
+            class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            data-path="congregacoes"
+            href="#"
+            ><span class="material-symbols-outlined text-[20px]">groups</span
+            ><span class="font-body-md text-body-md">Congregações</span></a
+          ><a
+            class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            data-path="movimentos"
+            href="#"
+            ><span class="material-symbols-outlined text-[20px]"
+              >swap_horiz</span
+            ><span class="font-body-md text-body-md">Movimentos</span></a
+          ><a
+            class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            data-path="stock-atual"
+            href="#"
+            ><span class="material-symbols-outlined text-[20px]"
+              >inventory_2</span
+            ><span class="font-body-md text-body-md">Stock Atual</span></a
+          ><a
+            class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            data-path="pedidos-especiais"
+            href="#"
+            ><span class="material-symbols-outlined text-[20px]"
+              >assignment_late</span
+            ><span class="font-body-md text-body-md">Pedidos Especiais</span></a
+          ><a
+            class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            data-path="assinaturas"
+            href="#"
+            ><span class="material-symbols-outlined text-[20px]"
+              >card_membership</span
+            ><span class="font-body-md text-body-md">Assinaturas</span></a
+          ><a
+            class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            data-path="contagem-fisica"
+            href="#"
+            ><span class="material-symbols-outlined text-[20px]">checklist</span
+            ><span class="font-body-md text-body-md">Contagem Física</span></a
+          ><a
+            class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            data-path="relatorio-mensal"
+            href="#"
+            ><span class="material-symbols-outlined text-[20px]">analytics</span
+            ><span class="font-body-md text-body-md">Relatório Mensal</span></a
+          >
+        </nav>
+      </div>
+      <div class="p-space-sm bg-surface-container-low">
+        <a
+          class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors"
+          data-path="login"
+          href="#"
+          ><span class="material-symbols-outlined text-[20px]">logout</span
+          ><span class="font-body-md text-body-md">Sair</span></a
+        >
+      </div>
+    </aside>
+    <div class="pl-64">
+      <header
+        class="fixed top-0 left-64 right-0 h-14 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-margin"
+      >
+        <div
+          class="flex items-center gap-space-sm bg-surface-container-lowest px-space-md py-space-xs rounded-lg shadow-[0_1px_4px_rgba(0,0,0,0.02)]"
+        >
+          <span class="material-symbols-outlined text-outline text-[18px]"
+            >search</span
+          ><input
+            class="bg-transparent font-body-sm text-body-sm text-on-surface placeholder:text-outline outline-none w-72"
+            placeholder="Pesquisar publicações, códigos... (Ctrl+K)"
+            type="text"
+          />
+        </div>
+        <div class="flex items-center gap-space-md">
+          <div class="flex items-center gap-space-xs">
+            <button
+              class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            >
+              <span class="material-symbols-outlined text-[20px]"
+                >sync</span
+              ></button
+            ><button
+              class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            >
+              <span class="material-symbols-outlined text-[20px]"
+                >notifications</span
+              >
+            </button>
+          </div>
+          <div class="h-4 w-[1px] bg-surface-container-highest"></div>
+          <div class="flex items-center gap-space-sm">
+            <div class="text-right hidden sm:block">
+              <div
+                class="font-body-sm text-body-sm font-semibold text-on-surface leading-tight"
+              >
+                Operador Central
+              </div>
+              <div class="font-caption text-caption text-on-surface-variant">
+                Depósito Principal
+              </div>
+            </div>
+            <div
+              class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"
+            >
+              <span
+                class="material-symbols-outlined text-on-primary text-[18px]"
+                >person</span
+              >
+            </div>
+          </div>
+        </div>
+      </header>
+      <main
+        class="relative pt-14 w-full px-margin py-margin bg-surface min-h-screen"
+      >
+        <div class="flex flex-col w-full">
+          <!-- Topbar: Título e Status de Sincronização -->
+          <header
+            class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-lg"
+          >
+            <div>
+              <div class="flex items-center gap-space-sm">
+                <h1
+                  class="font-headline-xl text-headline-xl text-on-surface tracking-tight"
+                >
+                  Dashboard
+                </h1>
+                <span
+                  class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-caption text-caption"
+                >
+                  <span
+                    class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"
+                  ></span>
+                  Depósito Ativo
+                </span>
+              </div>
+              <p
+                class="font-body-sm text-body-sm text-on-surface-variant mt-0.5"
+              >
+                Visão consolidada de inventário, alertas críticos e
+                movimentações
+              </p>
+            </div>
+            <div class="flex items-center gap-space-md self-start sm:self-auto">
+              <div
+                class="flex items-center gap-space-xs px-space-md py-space-xs bg-surface-container-lowest rounded-xl shadow-sm"
+              >
+                <span class="material-symbols-outlined text-outline text-[18px]"
+                  >calendar_today</span
+                >
+                <span
+                  class="font-numeric-table text-numeric-table text-on-surface-variant"
+                  id="live-date"
+                  >24 de Maio, 2024</span
+                >
+                <span class="text-outline-variant text-[12px]">•</span>
+                <span
+                  class="font-caption text-caption text-primary flex items-center gap-0.5"
+                >
+                  <span class="material-symbols-outlined text-[14px]"
+                    >check_circle</span
+                  >
+                  Sincronizado
+                </span>
+              </div>
+            </div>
+          </header>
+          <!-- 4 Cartões KPI -->
+          <section
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter mb-space-xl"
+          >
+            <!-- Total de Publicações -->
+            <div
+              class="relative overflow-hidden bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow"
+            >
+              <div class="flex items-start justify-between">
+                <span
+                  class="font-caption text-caption text-on-surface-variant uppercase tracking-wider font-semibold"
+                  >Total de Publicações</span
+                >
+                <div
+                  class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >menu_book</span
+                  >
+                </div>
+              </div>
+              <div class="mt-space-md flex items-baseline gap-space-xs">
+                <span
+                  class="font-headline-xl text-[32px] font-bold text-on-surface font-numeric-table tracking-tight"
+                  >1,428</span
+                >
+                <span
+                  class="font-caption text-caption text-primary flex items-center"
+                >
+                  <span class="material-symbols-outlined text-[14px]"
+                    >trending_up</span
+                  >
+                  +3.2%
+                </span>
+              </div>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Total de itens catalogados
+              </p>
+              <div
+                class="mt-space-md pt-space-xs flex items-center justify-between text-on-surface-variant font-caption text-caption"
+              >
+                <span>Em circulação: 1,180</span>
+                <span class="text-primary font-medium">94% ativo</span>
+              </div>
+            </div>
+            <!-- Alertas de Stock Baixo -->
+            <div
+              class="relative overflow-hidden bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow"
+            >
+              <div class="absolute left-0 top-0 bottom-0 w-1 bg-error"></div>
+              <div class="flex items-start justify-between">
+                <span
+                  class="font-caption text-caption text-error uppercase tracking-wider font-semibold"
+                  >Alertas de Stock Baixo</span
+                >
+                <div
+                  class="w-8 h-8 rounded-lg bg-error-container/40 flex items-center justify-center text-error"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >warning</span
+                  >
+                </div>
+              </div>
+              <div class="mt-space-md flex items-baseline gap-space-xs">
+                <span
+                  class="font-headline-xl text-[32px] font-bold text-error font-numeric-table tracking-tight"
+                  >7</span
+                >
+                <span class="font-caption text-caption text-error font-medium"
+                  >Requer reposição</span
+                >
+              </div>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Abaixo do nível mínimo estipulado
+              </p>
+              <div
+                class="mt-space-md pt-space-xs flex items-center gap-space-xs text-error font-caption text-caption"
+              >
+                <span class="w-2 h-2 rounded-full bg-error"></span>
+                <span>2 em rutura iminente (&lt; 5 unid.)</span>
+              </div>
+            </div>
+            <!-- Alertas de Excesso -->
+            <div
+              class="relative overflow-hidden bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow"
+            >
+              <div
+                class="absolute left-0 top-0 bottom-0 w-1 bg-amber-500"
+              ></div>
+              <div class="flex items-start justify-between">
+                <span
+                  class="font-caption text-caption text-amber-700 uppercase tracking-wider font-semibold"
+                  >Alertas de Excesso</span
+                >
+                <div
+                  class="w-8 h-8 rounded-lg bg-amber-50 flex items-center justify-center text-amber-600"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >inventory</span
+                  >
+                </div>
+              </div>
+              <div class="mt-space-md flex items-baseline gap-space-xs">
+                <span
+                  class="font-headline-xl text-[32px] font-bold text-amber-900 font-numeric-table tracking-tight"
+                  >12</span
+                >
+                <span
+                  class="font-caption text-caption text-amber-700 font-medium"
+                  >+3 meses</span
+                >
+              </div>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Sem rotação ou movimentação recente
+              </p>
+              <div
+                class="mt-space-md pt-space-xs flex items-center justify-between text-on-surface-variant font-caption text-caption"
+              >
+                <span>860 volumes imobilizados</span>
+                <span class="text-amber-700 font-medium">Revisar</span>
+              </div>
+            </div>
+            <!-- Pedidos Especiais Pendentes -->
+            <div
+              class="relative overflow-hidden bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow"
+            >
+              <div class="flex items-start justify-between">
+                <span
+                  class="font-caption text-caption text-on-surface-variant uppercase tracking-wider font-semibold"
+                  >Pedidos Especiais</span
+                >
+                <div
+                  class="w-8 h-8 rounded-lg bg-secondary-container/40 flex items-center justify-center text-secondary"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >assignment_late</span
+                  >
+                </div>
+              </div>
+              <div class="mt-space-md flex items-baseline gap-space-xs">
+                <span
+                  class="font-headline-xl text-[32px] font-bold text-on-surface font-numeric-table tracking-tight"
+                  >4</span
+                >
+                <span
+                  class="font-caption text-caption text-secondary font-medium"
+                  >Pendentes</span
+                >
+              </div>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                A aguardar expedição ou entrega
+              </p>
+              <div
+                class="mt-space-md pt-space-xs flex items-center justify-between text-on-surface-variant font-caption text-caption"
+              >
+                <span>3 congregações solicitantes</span>
+                <span class="text-primary font-medium">Hoje</span>
+              </div>
+            </div>
+          </section>
+          <!-- Seção de Atenção Prioritária e Resumo Visual -->
+          <section class="flex flex-col lg:flex-row gap-gutter mb-space-xl">
+            <!-- Tabela Principal: Publicações que precisam de atenção -->
+            <div
+              class="flex-1 bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col"
+            >
+              <div
+                class="p-space-lg flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm"
+              >
+                <div>
+                  <div class="flex items-center gap-space-xs">
+                    <span class="w-2 h-2 rounded-full bg-error"></span>
+                    <h2
+                      class="font-headline-md text-headline-md text-on-surface tracking-tight"
+                    >
+                      Publicações que precisam de atenção
+                    </h2>
+                  </div>
+                  <p
+                    class="font-body-sm text-body-sm text-on-surface-variant mt-0.5"
+                  >
+                    Itens com desvios significativos em relação aos limites
+                    ideais de armazenamento
+                  </p>
+                </div>
+                <div class="flex items-center gap-space-xs">
+                  <button
+                    class="px-space-md py-1.5 bg-surface-container-low hover:bg-surface-container text-on-surface-variant rounded-lg font-caption text-caption font-medium transition-colors flex items-center gap-1"
+                  >
+                    <span class="material-symbols-outlined text-[16px]"
+                      >filter_list</span
+                    >
+                    Filtrar Alertas
+                  </button>
+                  <button
+                    class="px-space-md py-1.5 bg-surface-container-low hover:bg-surface-container text-on-surface-variant rounded-lg font-caption text-caption font-medium transition-colors flex items-center gap-1"
+                  >
+                    <span class="material-symbols-outlined text-[16px]"
+                      >file_download</span
+                    >
+                    Exportar
+                  </button>
+                </div>
+              </div>
+              <div class="overflow-x-auto w-full">
+                <table class="w-full text-left">
+                  <thead>
+                    <tr
+                      class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header uppercase tracking-wider"
+                    >
+                      <th class="py-space-md px-space-lg" scope="col">
+                        Nome da Publicação
+                      </th>
+                      <th class="py-space-md px-space-md" scope="col">
+                        Categoria
+                      </th>
+                      <th
+                        class="py-space-md px-space-md text-right"
+                        scope="col"
+                      >
+                        Stock Atual
+                      </th>
+                      <th
+                        class="py-space-md px-space-md text-right"
+                        scope="col"
+                      >
+                        Nível Recomendado
+                      </th>
+                      <th
+                        class="py-space-md px-space-lg text-center"
+                        scope="col"
+                      >
+                        Estado / Alerta
+                      </th>
+                      <th
+                        class="py-space-md px-space-md text-center"
+                        scope="col"
+                      >
+                        Ações
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="font-body-sm text-body-sm text-on-surface">
+                    <!-- Linha 1: Bíblia de Estudo -->
+                    <tr
+                      class="hover:bg-surface-container-low/60 transition-colors"
+                    >
+                      <td
+                        class="py-space-md px-space-lg font-medium text-on-surface flex items-center gap-space-sm"
+                      >
+                        <div
+                          class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >book</span
+                          >
+                        </div>
+                        <div>
+                          <div class="font-semibold text-on-surface">
+                            Bíblia de Estudo
+                          </div>
+                          <div
+                            class="font-caption text-caption text-on-surface-variant font-numeric-table"
+                          >
+                            COD: BIB-EST-01
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-space-md px-space-md">
+                        <span
+                          class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-caption text-caption font-semibold"
+                          >LIVRO</span
+                        >
+                      </td>
+                      <td
+                        class="py-space-md px-space-md text-right font-numeric-table font-semibold text-error text-[14px]"
+                      >
+                        3
+                      </td>
+                      <td
+                        class="py-space-md px-space-md text-right font-numeric-table text-on-surface-variant"
+                      >
+                        25 unid.
+                      </td>
+                      <td class="py-space-md px-space-lg text-center">
+                        <span
+                          class="inline-flex items-center gap-1.5 px-space-md py-1 rounded-full bg-error-container/60 text-error font-caption text-caption font-semibold"
+                        >
+                          <span
+                            class="w-1.5 h-1.5 rounded-full bg-error"
+                          ></span>
+                          Stock Baixo
+                        </span>
+                      </td>
+                      <td class="py-space-md px-space-md text-center">
+                        <button
+                          class="p-1 rounded text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors"
+                          title="Solicitar Reposição"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >add_shopping_cart</span
+                          >
+                        </button>
+                      </td>
+                    </tr>
+                    <!-- Linha 2: A Sentinela (Ed. Estudo) -->
+                    <tr
+                      class="hover:bg-surface-container-low/60 transition-colors"
+                    >
+                      <td
+                        class="py-space-md px-space-lg font-medium text-on-surface flex items-center gap-space-sm"
+                      >
+                        <div
+                          class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >auto_stories</span
+                          >
+                        </div>
+                        <div>
+                          <div class="font-semibold text-on-surface">
+                            A Sentinela (Ed. Estudo)
+                          </div>
+                          <div
+                            class="font-caption text-caption text-on-surface-variant font-numeric-table"
+                          >
+                            COD: REV-AST-2405
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-space-md px-space-md">
+                        <span
+                          class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-caption text-caption font-semibold"
+                          >REVISTA</span
+                        >
+                      </td>
+                      <td
+                        class="py-space-md px-space-md text-right font-numeric-table font-semibold text-error text-[14px]"
+                      >
+                        18
+                      </td>
+                      <td
+                        class="py-space-md px-space-md text-right font-numeric-table text-on-surface-variant"
+                      >
+                        120 unid.
+                      </td>
+                      <td class="py-space-md px-space-lg text-center">
+                        <span
+                          class="inline-flex items-center gap-1.5 px-space-md py-1 rounded-full bg-error-container/60 text-error font-caption text-caption font-semibold"
+                        >
+                          <span
+                            class="w-1.5 h-1.5 rounded-full bg-error"
+                          ></span>
+                          Stock Baixo
+                        </span>
+                      </td>
+                      <td class="py-space-md px-space-md text-center">
+                        <button
+                          class="p-1 rounded text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors"
+                          title="Solicitar Reposição"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >add_shopping_cart</span
+                          >
+                        </button>
+                      </td>
+                    </tr>
+                    <!-- Linha 3: Livro Lições Bíblicas -->
+                    <tr
+                      class="hover:bg-surface-container-low/60 transition-colors"
+                    >
+                      <td
+                        class="py-space-md px-space-lg font-medium text-on-surface flex items-center gap-space-sm"
+                      >
+                        <div
+                          class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >menu_book</span
+                          >
+                        </div>
+                        <div>
+                          <div class="font-semibold text-on-surface">
+                            Livro Lições Bíblicas
+                          </div>
+                          <div
+                            class="font-caption text-caption text-on-surface-variant font-numeric-table"
+                          >
+                            COD: LIV-LCB-02
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-space-md px-space-md">
+                        <span
+                          class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-caption text-caption font-semibold"
+                          >LIVRO</span
+                        >
+                      </td>
+                      <td
+                        class="py-space-md px-space-md text-right font-numeric-table font-semibold text-amber-700 text-[14px]"
+                      >
+                        240
+                      </td>
+                      <td
+                        class="py-space-md px-space-md text-right font-numeric-table text-on-surface-variant"
+                      >
+                        80 unid.
+                      </td>
+                      <td class="py-space-md px-space-lg text-center">
+                        <span
+                          class="inline-flex items-center gap-1.5 px-space-md py-1 rounded-full bg-amber-50 text-amber-800 font-caption text-caption font-semibold"
+                        >
+                          <span
+                            class="w-1.5 h-1.5 rounded-full bg-amber-500"
+                          ></span>
+                          Excesso (+3 meses)
+                        </span>
+                      </td>
+                      <td class="py-space-md px-space-md text-center">
+                        <button
+                          class="p-1 rounded text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors"
+                          title="Ver Distribuição"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >forward</span
+                          >
+                        </button>
+                      </td>
+                    </tr>
+                    <!-- Linha 4: Folheto Esperança Futura -->
+                    <tr
+                      class="hover:bg-surface-container-low/60 transition-colors"
+                    >
+                      <td
+                        class="py-space-md px-space-lg font-medium text-on-surface flex items-center gap-space-sm"
+                      >
+                        <div
+                          class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >description</span
+                          >
+                        </div>
+                        <div>
+                          <div class="font-semibold text-on-surface">
+                            Folheto Esperança Futura
+                          </div>
+                          <div
+                            class="font-caption text-caption text-on-surface-variant font-numeric-table"
+                          >
+                            COD: FOL-ESP-14
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-space-md px-space-md">
+                        <span
+                          class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-caption text-caption font-semibold"
+                          >FOLHETO</span
+                        >
+                      </td>
+                      <td
+                        class="py-space-md px-space-md text-right font-numeric-table font-semibold text-amber-700 text-[14px]"
+                      >
+                        620
+                      </td>
+                      <td
+                        class="py-space-md px-space-md text-right font-numeric-table text-on-surface-variant"
+                      >
+                        200 unid.
+                      </td>
+                      <td class="py-space-md px-space-lg text-center">
+                        <span
+                          class="inline-flex items-center gap-1.5 px-space-md py-1 rounded-full bg-amber-50 text-amber-800 font-caption text-caption font-semibold"
+                        >
+                          <span
+                            class="w-1.5 h-1.5 rounded-full bg-amber-500"
+                          ></span>
+                          Excesso (+3 meses)
+                        </span>
+                      </td>
+                      <td class="py-space-md px-space-md text-center">
+                        <button
+                          class="p-1 rounded text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors"
+                          title="Ver Distribuição"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >forward</span
+                          >
+                        </button>
+                      </td>
+                    </tr>
+                    <!-- Linha 5: Despertai! Nº 2 -->
+                    <tr
+                      class="hover:bg-surface-container-low/60 transition-colors"
+                    >
+                      <td
+                        class="py-space-md px-space-lg font-medium text-on-surface flex items-center gap-space-sm"
+                      >
+                        <div
+                          class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >auto_stories</span
+                          >
+                        </div>
+                        <div>
+                          <div class="font-semibold text-on-surface">
+                            Despertai! Nº 2
+                          </div>
+                          <div
+                            class="font-caption text-caption text-on-surface-variant font-numeric-table"
+                          >
+                            COD: REV-DSP-2402
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-space-md px-space-md">
+                        <span
+                          class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-caption text-caption font-semibold"
+                          >REVISTA</span
+                        >
+                      </td>
+                      <td
+                        class="py-space-md px-space-md text-right font-numeric-table font-semibold text-error text-[14px]"
+                      >
+                        5
+                      </td>
+                      <td
+                        class="py-space-md px-space-md text-right font-numeric-table text-on-surface-variant"
+                      >
+                        60 unid.
+                      </td>
+                      <td class="py-space-md px-space-lg text-center">
+                        <span
+                          class="inline-flex items-center gap-1.5 px-space-md py-1 rounded-full bg-error-container/60 text-error font-caption text-caption font-semibold"
+                        >
+                          <span
+                            class="w-1.5 h-1.5 rounded-full bg-error"
+                          ></span>
+                          Stock Baixo
+                        </span>
+                      </td>
+                      <td class="py-space-md px-space-md text-center">
+                        <button
+                          class="p-1 rounded text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors"
+                          title="Solicitar Reposição"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >add_shopping_cart</span
+                          >
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!-- Rodapé da tabela com paginação simples -->
+              <div
+                class="p-space-md bg-surface-container-lowest flex items-center justify-between font-caption text-caption text-on-surface-variant mt-auto"
+              >
+                <span>A mostrar 5 de 19 publicações sob observação</span>
+                <a
+                  class="text-primary font-medium hover:underline flex items-center gap-0.5"
+                  href="#"
+                >
+                  Ver todas as publicações com alerta
+                  <span class="material-symbols-outlined text-[16px]"
+                    >arrow_forward</span
+                  >
+                </a>
+              </div>
+            </div>
+            <!-- Painel Lateral: Distribuição de Armazém & Atividade Recente -->
+            <div class="w-full lg:w-80 flex flex-col gap-gutter">
+              <!-- Card: Saúde Geral do Inventário -->
+              <div
+                class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between"
+              >
+                <div>
+                  <div class="flex items-center justify-between">
+                    <h3
+                      class="font-headline-sm text-headline-sm text-on-surface"
+                    >
+                      Equilíbrio de Stock
+                    </h3>
+                    <span
+                      class="font-caption text-caption text-primary font-semibold"
+                      >89% Saudável</span
+                    >
+                  </div>
+                  <p
+                    class="font-caption text-caption text-on-surface-variant mt-1"
+                  >
+                    Conformidade com os limites recomendados
+                  </p>
+                </div>
+                <!-- SVG Donut Chart Minimalista -->
+                <div
+                  class="my-space-md flex items-center justify-center relative"
+                >
+                  <svg
+                    class="w-36 h-36 transform -rotate-90"
+                    viewbox="0 0 100 100"
+                  >
+                    <!-- Background circle -->
+                    <circle
+                      class="text-surface-container-high"
+                      cx="50"
+                      cy="50"
+                      fill="transparent"
+                      r="40"
+                      stroke="currentColor"
+                      stroke-width="12"
+                    ></circle>
+                    <!-- Regular: 78% -->
+                    <circle
+                      class="text-primary"
+                      cx="50"
+                      cy="50"
+                      fill="transparent"
+                      r="40"
+                      stroke="currentColor"
+                      stroke-dasharray="251.2"
+                      stroke-dashoffset="52"
+                      stroke-linecap="round"
+                      stroke-width="12"
+                    ></circle>
+                    <!-- Excesso: 14% -->
+                    <circle
+                      class="text-amber-500"
+                      cx="50"
+                      cy="50"
+                      fill="transparent"
+                      r="40"
+                      stroke="currentColor"
+                      stroke-dasharray="251.2"
+                      stroke-dashoffset="216"
+                      stroke-linecap="round"
+                      stroke-width="12"
+                    ></circle>
+                    <!-- Baixo: 8% -->
+                    <circle
+                      class="text-error"
+                      cx="50"
+                      cy="50"
+                      fill="transparent"
+                      r="40"
+                      stroke="currentColor"
+                      stroke-dasharray="251.2"
+                      stroke-dashoffset="238"
+                      stroke-linecap="round"
+                      stroke-width="12"
+                    ></circle>
+                  </svg>
+                  <div
+                    class="absolute flex flex-col items-center justify-center text-center"
+                  >
+                    <span
+                      class="font-numeric-table font-bold text-headline-lg text-on-surface leading-none"
+                      >1,428</span
+                    >
+                    <span
+                      class="font-caption text-[10px] uppercase text-on-surface-variant mt-0.5"
+                      >Total Itens</span
+                    >
+                  </div>
+                </div>
+                <!-- Legenda -->
+                <div class="space-y-space-xs font-caption text-caption">
+                  <div class="flex items-center justify-between">
+                    <span
+                      class="flex items-center gap-1.5 text-on-surface-variant"
+                    >
+                      <span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+                      Stock Regular (Ótimo)
+                    </span>
+                    <span
+                      class="font-numeric-table font-semibold text-on-surface"
+                      >1,274</span
+                    >
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span
+                      class="flex items-center gap-1.5 text-on-surface-variant"
+                    >
+                      <span
+                        class="w-2.5 h-2.5 rounded-full bg-amber-500"
+                      ></span>
+                      Excesso de Stock
+                    </span>
+                    <span
+                      class="font-numeric-table font-semibold text-on-surface"
+                      >12</span
+                    >
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span
+                      class="flex items-center gap-1.5 text-on-surface-variant"
+                    >
+                      <span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+                      Stock Crítico / Baixo
+                    </span>
+                    <span
+                      class="font-numeric-table font-semibold text-on-surface"
+                      >7</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <!-- Card: Atividade Recente -->
+              <div
+                class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm"
+              >
+                <div class="flex items-center justify-between mb-space-sm">
+                  <h3 class="font-headline-sm text-headline-sm text-on-surface">
+                    Últimas Saídas
+                  </h3>
+                  <span
+                    class="font-caption text-caption text-on-surface-variant"
+                    >Hoje</span
+                  >
+                </div>
+                <div class="space-y-space-sm">
+                  <div
+                    class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low"
+                  >
+                    <div class="flex items-center gap-2">
+                      <span
+                        class="material-symbols-outlined text-primary text-[18px]"
+                        >local_shipping</span
+                      >
+                      <div>
+                        <div
+                          class="font-body-sm text-body-sm font-medium text-on-surface"
+                        >
+                          Congregação Central
+                        </div>
+                        <div
+                          class="font-caption text-caption text-on-surface-variant"
+                        >
+                          42 volumes entregues
+                        </div>
+                      </div>
+                    </div>
+                    <span
+                      class="font-numeric-table text-caption text-on-surface-variant"
+                      >10:45</span
+                    >
+                  </div>
+                  <div
+                    class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low"
+                  >
+                    <div class="flex items-center gap-2">
+                      <span
+                        class="material-symbols-outlined text-primary text-[18px]"
+                        >inventory_2</span
+                      >
+                      <div>
+                        <div
+                          class="font-body-sm text-body-sm font-medium text-on-surface"
+                        >
+                          Congregação Norte
+                        </div>
+                        <div
+                          class="font-caption text-caption text-on-surface-variant"
+                        >
+                          18 revistas expedidas
+                        </div>
+                      </div>
+                    </div>
+                    <span
+                      class="font-numeric-table text-caption text-on-surface-variant"
+                      >09:12</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <!-- Secção: Ações Rápidas -->
+          <section
+            class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm mb-space-lg"
+          >
+            <div
+              class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md"
+            >
+              <div>
+                <h2
+                  class="font-headline-md text-headline-md text-on-surface tracking-tight"
+                >
+                  Ações Rápidas
+                </h2>
+                <p
+                  class="font-body-sm text-body-sm text-on-surface-variant mt-0.5"
+                >
+                  Operações logísticas imediatas para agilizar o fluxo de
+                  publicações
+                </p>
+              </div>
+              <!-- 3 Botões Principais -->
+              <div class="flex flex-wrap items-center gap-space-sm">
+                <!-- Registar Movimento (Primário Teal) -->
+                <button
+                  class="inline-flex items-center gap-space-sm px-space-lg py-2.5 bg-primary text-on-primary font-body-md text-body-md font-semibold rounded-lg hover:bg-primary-container shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-primary-fixed focus:ring-offset-2 active:scale-[0.99]"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >swap_horiz</span
+                  >
+                  <span>Registar Movimento</span>
+                </button>
+                <!-- Nova Contagem (Secundário Neutro) -->
+                <button
+                  class="inline-flex items-center gap-space-sm px-space-lg py-2.5 bg-surface-container-lowest text-on-surface font-body-md text-body-md font-semibold rounded-lg hover:bg-surface-container transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-outline-variant focus:ring-offset-2"
+                >
+                  <span
+                    class="material-symbols-outlined text-outline text-[20px]"
+                    >checklist</span
+                  >
+                  <span>Nova Contagem</span>
+                </button>
+                <!-- Novo Pedido Especial (Secundário Neutro) -->
+                <button
+                  class="inline-flex items-center gap-space-sm px-space-lg py-2.5 bg-surface-container-lowest text-on-surface font-body-md text-body-md font-semibold rounded-lg hover:bg-surface-container transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-outline-variant focus:ring-offset-2"
+                >
+                  <span
+                    class="material-symbols-outlined text-outline text-[20px]"
+                    >add_shopping_cart</span
+                  >
+                  <span>Novo Pedido Especial</span>
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+        <script>
+          // Atualização dinâmica da data em português caso o utilizador aceda noutro dia
+          try {
+            const dateEl = document.getElementById("live-date");
+            if (dateEl) {
+              const now = new Date();
+              const options = {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              };
+              dateEl.textContent = now.toLocaleDateString("pt-PT", options);
+            }
+          } catch (e) {}
+        </script>
+      </main>
+    </div>
+  </body>
+</html>

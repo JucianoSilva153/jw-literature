@@ -1,0 +1,1242 @@
+<!doctype html>
+
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @layer base {
+        html,
+        body {
+          margin: 0;
+          padding: 0;
+        }
+        body {
+          overscroll-behavior: none;
+        }
+        main > :first-child {
+          margin-top: 0 !important;
+        }
+        main > :last-child {
+          margin-bottom: 0 !important;
+        }
+      }
+      ::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary-container": "#f4fffb",
+              "secondary-fixed": "#9cf2e8",
+              "tertiary-fixed": "#71f8e4",
+              "surface-container-highest": "#dae2fd",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-fixed-variant": "#00504a",
+              "inverse-primary": "#6bd8cb",
+              "inverse-on-surface": "#eef0ff",
+              "surface-tint": "#006a61",
+              "on-background": "#131b2e",
+              "surface-bright": "#faf8ff",
+              "surface-container": "#eaedff",
+              "outline-variant": "#bcc9c6",
+              "primary-container": "#008378",
+              outline: "#6d7a77",
+              "on-tertiary-fixed": "#00201c",
+              "on-secondary-container": "#006f67",
+              primary: "#00685f",
+              "on-surface-variant": "#3d4947",
+              "on-error": "#ffffff",
+              tertiary: "#00685d",
+              "on-error-container": "#93000a",
+              "secondary-container": "#99efe5",
+              "on-surface": "#131b2e",
+              "on-tertiary": "#ffffff",
+              "surface-dim": "#d2d9f4",
+              "on-tertiary-fixed-variant": "#005048",
+              "on-secondary-fixed": "#00201d",
+              "inverse-surface": "#283044",
+              background: "#faf8ff",
+              "surface-variant": "#dae2fd",
+              "surface-container-high": "#e2e7ff",
+              "secondary-fixed-dim": "#80d5cb",
+              "tertiary-fixed-dim": "#4fdbc8",
+              "primary-fixed": "#89f5e7",
+              "error-container": "#ffdad6",
+              "primary-fixed-dim": "#6bd8cb",
+              "surface-container-low": "#f2f3ff",
+              secondary: "#006a63",
+              error: "#ba1a1a",
+              surface: "#faf8ff",
+              "tertiary-container": "#008376",
+              "on-primary-fixed-variant": "#005049",
+              "on-primary-fixed": "#00201d",
+              "on-primary": "#ffffff",
+              "on-secondary": "#ffffff",
+              "on-primary-container": "#f4fffc",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              "space-md": "0.75rem",
+              gutter: "1rem",
+              "space-sm": "0.5rem",
+              "space-xl": "2rem",
+              "margin-mobile": "1rem",
+              margin: "1.5rem",
+              "space-lg": "1.25rem",
+              "gutter-compact": "0.75rem",
+              "space-xs": "0.25rem",
+            },
+            fontFamily: {
+              "numeric-table": ["JetBrains Mono"],
+              "headline-xl": ["Inter"],
+              "body-lg": ["Inter"],
+              "body-md": ["Inter"],
+              "headline-lg": ["Inter"],
+              "table-header": ["Inter"],
+              caption: ["Inter"],
+              "numeric-badge": ["JetBrains Mono"],
+              "body-sm": ["Inter"],
+              "headline-sm": ["Inter"],
+              "headline-md": ["Inter"],
+            },
+            fontSize: {
+              "numeric-table": [
+                "13px",
+                {
+                  lineHeight: "18px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "500",
+                },
+              ],
+              "headline-xl": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "headline-lg": [
+                "22px",
+                {
+                  lineHeight: "28px",
+                  letterSpacing: "-0.015em",
+                  fontWeight: "600",
+                },
+              ],
+              "table-header": [
+                "11px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.04em",
+                  fontWeight: "600",
+                },
+              ],
+              caption: [
+                "11px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.02em",
+                  fontWeight: "500",
+                },
+              ],
+              "numeric-badge": [
+                "11px",
+                { lineHeight: "14px", fontWeight: "600" },
+              ],
+              "body-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }],
+              "headline-sm": [
+                "15px",
+                { lineHeight: "20px", fontWeight: "600" },
+              ],
+              "headline-md": [
+                "18px",
+                {
+                  lineHeight: "24px",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "600",
+                },
+              ],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-surface font-body-md text-on-surface antialiased">
+    <aside
+      class="fixed left-0 top-0 h-screen w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between select-none"
+    >
+      <div class="flex flex-col flex-1 overflow-y-auto">
+        <div
+          class="h-14 px-margin flex items-center gap-space-sm bg-surface-container-low"
+        >
+          <div
+            class="w-7 h-7 rounded-lg bg-primary flex items-center justify-center"
+          >
+            <span class="material-symbols-outlined text-on-primary text-[18px]"
+              >menu_book</span
+            >
+          </div>
+          <div class="flex flex-col">
+            <span
+              class="font-headline-sm text-headline-sm text-on-surface leading-tight"
+              >Publicações</span
+            ><span
+              class="font-caption text-caption text-on-surface-variant leading-none"
+              >Gestão de Stock</span
+            >
+          </div>
+        </div>
+        <nav
+          class="flex-1 px-space-sm py-space-md flex flex-col gap-space-xs"
+          data-active-classes="bg-primary-container text-on-primary-container font-medium"
+        >
+          <a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="dashboard"
+            href="#"
+            >Dashboard</a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="catalogo"
+            href="#"
+            >Catálogo</a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="congregacoes"
+            href="#"
+            >Congregações</a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="movimentos"
+            href="#"
+            >Movimentos</a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="stock-atual"
+            href="#"
+            >Stock Atual</a
+          ><a
+            aria-current="page"
+            class="flex items-center px-space-md py-space-sm rounded-lg transition-colors bg-primary-container text-on-primary-container font-medium"
+            data-path="pedidos-especiais"
+            href="#"
+            >Pedidos Especiais</a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="assinaturas"
+            href="#"
+            >Assinaturas</a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="contagem-fisica"
+            href="#"
+            >Contagem Física</a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="relatorio-mensal"
+            href="#"
+            >Relatório Mensal</a
+          >
+        </nav>
+      </div>
+      <div class="p-space-sm bg-surface-container-low">
+        <a
+          class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors font-body-md text-body-md"
+          data-path="login"
+          href="#"
+          >Sair</a
+        >
+      </div>
+    </aside>
+    <div class="pl-64">
+      <header
+        class="fixed top-0 left-64 right-0 h-14 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-margin"
+      >
+        <div
+          class="flex items-center gap-space-sm bg-surface-container-lowest px-space-md py-space-xs rounded-lg shadow-[0_1px_4px_rgba(0,0,0,0.02)]"
+        >
+          <span class="material-symbols-outlined text-outline text-[18px]"
+            >search</span
+          ><input
+            class="bg-transparent font-body-sm text-body-sm text-on-surface placeholder:text-outline outline-none w-72"
+            placeholder="Pesquisar publicações, códigos... (Ctrl+K)"
+            type="text"
+          />
+        </div>
+        <div class="flex items-center gap-space-md">
+          <div class="flex items-center gap-space-xs">
+            <button
+              class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+              title="Sincronizar"
+            >
+              <span class="material-symbols-outlined text-[20px]"
+                >sync</span
+              ></button
+            ><button
+              class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+              title="Notificações"
+            >
+              <span class="material-symbols-outlined text-[20px]"
+                >notifications</span
+              >
+            </button>
+          </div>
+          <div class="h-4 w-[1px] bg-surface-container-highest"></div>
+          <div class="flex items-center gap-space-sm">
+            <div class="text-right hidden sm:block">
+              <div
+                class="font-body-sm text-body-sm font-semibold text-on-surface leading-tight"
+              >
+                Operador Central
+              </div>
+              <div class="font-caption text-caption text-on-surface-variant">
+                Depósito Principal
+              </div>
+            </div>
+            <div
+              class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"
+            >
+              <span
+                class="material-symbols-outlined text-on-primary text-[18px]"
+                >person</span
+              >
+            </div>
+          </div>
+        </div>
+      </header>
+      <main
+        class="relative pt-14 w-full px-margin py-margin bg-surface min-h-screen"
+      >
+        <div class="flex flex-col w-full">
+          <!-- Script para ativar o item correspondente no menu da shell global -->
+          <script>
+            (function syncNav() {
+              const navLinks = document.querySelectorAll("aside nav a");
+              navLinks.forEach((link) => {
+                if (link.getAttribute("data-path") === "pedidos-especiais") {
+                  link.className =
+                    "flex items-center px-space-md py-space-sm rounded-lg bg-primary text-on-primary font-medium transition-colors font-body-md text-body-md shadow-sm";
+                } else {
+                  link.className =
+                    "flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md";
+                }
+              });
+            })();
+          </script>
+          <!-- Top Action & Title Bar -->
+          <div
+            class="flex flex-col md:flex-row md:items-center justify-between gap-space-md pb-space-lg"
+          >
+            <div class="flex flex-col">
+              <div class="flex items-center gap-space-sm">
+                <h1
+                  class="font-headline-xl text-headline-xl text-on-surface tracking-tight"
+                >
+                  Pedidos Especiais
+                </h1>
+                <span
+                  class="inline-flex items-center px-space-xs py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-numeric-badge text-numeric-badge"
+                >
+                  6 Ativos
+                </span>
+              </div>
+              <p
+                class="font-body-md text-body-md text-on-surface-variant mt-0.5"
+              >
+                Registo e acompanhamento de encomendas individuais de
+                publicações
+              </p>
+            </div>
+            <!-- Quick Action Button -->
+            <div class="flex items-center gap-space-sm">
+              <button
+                class="flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface shadow-sm transition-all duration-150 font-body-md text-body-md font-medium"
+              >
+                <span class="material-symbols-outlined text-[18px]"
+                  >file_download</span
+                >
+                <span>Exportar</span>
+              </button>
+              <button
+                class="flex items-center gap-space-xs px-space-lg py-space-sm rounded-lg bg-primary text-on-primary hover:bg-primary-container shadow-sm hover:shadow transition-all duration-150 font-body-md text-body-md font-semibold"
+                id="btnNovoPedido"
+              >
+                <span class="material-symbols-outlined text-[20px]">add</span>
+                <span>+ Novo Pedido</span>
+              </button>
+            </div>
+          </div>
+          <!-- KPI / Resumo Rápido Cards -->
+          <div
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md mb-space-lg"
+          >
+            <div
+              class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between"
+            >
+              <div class="flex items-center justify-between">
+                <span
+                  class="font-caption text-caption uppercase tracking-wider text-on-surface-variant font-semibold"
+                  >Total Registado</span
+                >
+                <span class="material-symbols-outlined text-outline text-[20px]"
+                  >inventory_2</span
+                >
+              </div>
+              <div class="mt-space-sm flex items-baseline gap-space-xs">
+                <span
+                  class="font-headline-lg text-headline-lg font-bold text-on-surface font-numeric-table"
+                  >48</span
+                >
+                <span class="font-caption text-caption text-on-surface-variant"
+                  >pedidos ano</span
+                >
+              </div>
+            </div>
+            <div
+              class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between"
+            >
+              <div class="flex items-center justify-between">
+                <span
+                  class="font-caption text-caption uppercase tracking-wider text-on-surface-variant font-semibold"
+                  >Pendentes</span
+                >
+                <span class="w-2.5 h-2.5 rounded-full bg-outline"></span>
+              </div>
+              <div class="mt-space-sm flex items-baseline gap-space-xs">
+                <span
+                  class="font-headline-lg text-headline-lg font-bold text-on-surface font-numeric-table"
+                  >3</span
+                >
+                <span class="font-caption text-caption text-on-surface-variant"
+                  >a aguardar remessa</span
+                >
+              </div>
+            </div>
+            <div
+              class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between"
+            >
+              <div class="flex items-center justify-between">
+                <span
+                  class="font-caption text-caption uppercase tracking-wider text-on-surface-variant font-semibold"
+                  >Chegou ao Balcão</span
+                >
+                <span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+              </div>
+              <div class="mt-space-sm flex items-baseline gap-space-xs">
+                <span
+                  class="font-headline-lg text-headline-lg font-bold text-primary font-numeric-table"
+                  >3</span
+                >
+                <span class="font-caption text-caption text-on-surface-variant"
+                  >prontos para entrega</span
+                >
+              </div>
+            </div>
+            <div
+              class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between"
+            >
+              <div class="flex items-center justify-between">
+                <span
+                  class="font-caption text-caption uppercase tracking-wider text-on-surface-variant font-semibold"
+                  >Entregues este mês</span
+                >
+                <span class="material-symbols-outlined text-primary text-[20px]"
+                  >task_alt</span
+                >
+              </div>
+              <div class="mt-space-sm flex items-baseline gap-space-xs">
+                <span
+                  class="font-headline-lg text-headline-lg font-bold text-on-surface font-numeric-table"
+                  >14</span
+                >
+                <span class="font-caption text-caption text-on-surface-variant"
+                  >concluídos</span
+                >
+              </div>
+            </div>
+          </div>
+          <!-- Main Container: Filtros e Tabela -->
+          <div
+            class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col"
+          >
+            <!-- Toolbar de Filtros -->
+            <div
+              class="p-space-md flex flex-col lg:flex-row lg:items-center justify-between gap-space-sm bg-surface-container-lowest"
+            >
+              <div class="flex flex-wrap items-center gap-space-sm flex-1">
+                <!-- Search Input -->
+                <div class="relative flex-1 min-w-[260px] max-w-md">
+                  <div
+                    class="absolute inset-y-0 left-0 pl-space-sm flex items-center pointer-events-none text-outline"
+                  >
+                    <span class="material-symbols-outlined text-[18px]"
+                      >search</span
+                    >
+                  </div>
+                  <input
+                    class="w-full pl-8 pr- space-md py-1.5 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest focus:shadow-[0_0_0_2px_rgba(0,104,95,0.2)] transition-all"
+                    id="filtroPesquisa"
+                    placeholder="Pesquisar por publicação, código ou publicador..."
+                    type="text"
+                  />
+                </div>
+                <!-- Filtro Estado Dropdown -->
+                <div
+                  class="flex items-center gap-space-xs bg-surface-container-low px-space-sm py-1.5 rounded-lg"
+                >
+                  <span
+                    class="material-symbols-outlined text-outline text-[16px]"
+                    >filter_list</span
+                  >
+                  <label
+                    class="font-caption text-caption text-on-surface-variant font-medium"
+                    for="filtroEstado"
+                    >Estado:</label
+                  >
+                  <select
+                    class="bg-transparent font-body-sm text-body-sm font-medium text-on-surface focus:outline-none cursor-pointer pr-1"
+                    id="filtroEstado"
+                  >
+                    <option value="Todos">Todos os Estados</option>
+                    <option value="Pendente">Pendente</option>
+                    <option value="Chegou">Chegou</option>
+                    <option value="Entregue">Entregue</option>
+                  </select>
+                </div>
+                <!-- Botão Limpar Filtros -->
+                <button
+                  class="text-on-surface-variant hover:text-on-surface px-space-xs py-1 rounded font-body-sm text-body-sm transition-colors"
+                  id="btnResetFiltros"
+                  title="Limpar seleção"
+                >
+                  Limpar
+                </button>
+              </div>
+              <!-- Visible Counter -->
+              <div
+                class="flex items-center gap-space-xs text-on-surface-variant font-caption text-caption self-end lg:self-center"
+              >
+                <span>A mostrar:</span>
+                <span
+                  class="font-numeric-badge text-numeric-badge text-on-surface px-1.5 py-0.5 rounded bg-surface-container-high"
+                  id="contadorVisiveis"
+                  >5</span
+                >
+                <span>pedidos</span>
+              </div>
+            </div>
+            <!-- Tabela de Pedidos Especiais -->
+            <div class="w-full overflow-x-auto">
+              <table
+                class="w-full border-collapse text-left"
+                id="tabelaPedidos"
+              >
+                <thead>
+                  <tr
+                    class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header uppercase"
+                  >
+                    <th
+                      class="py-space-sm px-space-md font-semibold tracking-wider"
+                    >
+                      Publicação / Descrição
+                    </th>
+                    <th
+                      class="py-space-sm px-space-md font-semibold tracking-wider"
+                    >
+                      Publicador Solicitante
+                    </th>
+                    <th
+                      class="py-space-sm px-space-md font-semibold tracking-wider"
+                    >
+                      Data do Pedido
+                    </th>
+                    <th
+                      class="py-space-sm px-space-md font-semibold tracking-wider"
+                    >
+                      Estado Atual
+                    </th>
+                    <th
+                      class="py-space-sm px-space-md font-semibold tracking-wider text-right"
+                    >
+                      Ações Operacionais
+                    </th>
+                  </tr>
+                </thead>
+                <tbody
+                  class="divide-y divide-surface-container font-body-sm text-body-sm"
+                >
+                  <!-- Linha 1 -->
+                  <tr
+                    class="hover:bg-surface-container-low/70 transition-colors group"
+                    data-estado="Pendente"
+                    data-search="bíblia de estudo edição grande bib-est-02 carlos mendes"
+                  >
+                    <td class="py-space-sm px-space-md">
+                      <div class="flex flex-col">
+                        <span
+                          class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors"
+                          >Bíblia de Estudo — Edição Grande</span
+                        >
+                        <div class="flex items-center gap-space-xs mt-0.5">
+                          <span
+                            class="font-numeric-badge text-numeric-badge text-on-surface-variant bg-surface-container px-1 py-0.2 rounded"
+                            >BIB-EST-02</span
+                          >
+                          <span
+                            class="font-caption text-caption text-on-surface-variant"
+                            >Formato Especial • Capa Rígida</span
+                          >
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-space-sm px-space-md">
+                      <div class="flex items-center gap-space-xs">
+                        <div
+                          class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface font-caption text-caption font-bold"
+                        >
+                          CM
+                        </div>
+                        <span
+                          class="font-body-md text-body-md text-on-surface font-medium"
+                          >Carlos Mendes</span
+                        >
+                      </div>
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md font-numeric-table text-numeric-table text-on-surface-variant"
+                    >
+                      18 Set 2026
+                    </td>
+                    <td class="py-space-sm px-space-md">
+                      <span
+                        class="status-badge inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-numeric-badge text-numeric-badge font-semibold"
+                      >
+                        <span
+                          class="w-1.5 h-1.5 rounded-full bg-outline"
+                        ></span>
+                        Pendente
+                      </span>
+                    </td>
+                    <td class="py-space-sm px-space-md text-right">
+                      <button
+                        class="btn-avancar inline-flex items-center gap-1 px-space-sm py-1 rounded bg-surface-container hover:bg-primary hover:text-on-primary text-on-surface font-body-sm text-body-sm font-medium transition-all shadow-sm"
+                        onclick="avancarFluxo(this)"
+                        title="Avançar para 'Chegou'"
+                      >
+                        <span>Avançar Estado</span>
+                        <span class="material-symbols-outlined text-[16px]"
+                          >chevron_right</span
+                        >
+                      </button>
+                    </td>
+                  </tr>
+                  <!-- Linha 2 -->
+                  <tr
+                    class="hover:bg-surface-container-low/70 transition-colors group"
+                    data-estado="Chegou"
+                    data-search="tradução do novo mundo edição de bolso capa preta tnm-bol-pr helena duarte"
+                  >
+                    <td class="py-space-sm px-space-md">
+                      <div class="flex flex-col">
+                        <span
+                          class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors"
+                          >Tradução do Novo Mundo (Edição de Bolso, Capa
+                          Preta)</span
+                        >
+                        <div class="flex items-center gap-space-xs mt-0.5">
+                          <span
+                            class="font-numeric-badge text-numeric-badge text-on-surface-variant bg-surface-container px-1 py-0.2 rounded"
+                            >TNM-BOL-PR</span
+                          >
+                          <span
+                            class="font-caption text-caption text-on-surface-variant"
+                            >Volume de Bolso</span
+                          >
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-space-sm px-space-md">
+                      <div class="flex items-center gap-space-xs">
+                        <div
+                          class="w-6 h-6 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant font-caption text-caption font-bold"
+                        >
+                          HD
+                        </div>
+                        <span
+                          class="font-body-md text-body-md text-on-surface font-medium"
+                          >Helena Duarte</span
+                        >
+                      </div>
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md font-numeric-table text-numeric-table text-on-surface-variant"
+                    >
+                      24 Set 2026
+                    </td>
+                    <td class="py-space-sm px-space-md">
+                      <span
+                        class="status-badge inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-numeric-badge text-numeric-badge font-semibold"
+                      >
+                        <span
+                          class="w-1.5 h-1.5 rounded-full bg-primary"
+                        ></span>
+                        Chegou
+                      </span>
+                    </td>
+                    <td class="py-space-sm px-space-md text-right">
+                      <button
+                        class="btn-avancar inline-flex items-center gap-1 px-space-sm py-1 rounded bg-surface-container hover:bg-primary hover:text-on-primary text-on-surface font-body-sm text-body-sm font-medium transition-all shadow-sm"
+                        onclick="avancarFluxo(this)"
+                        title="Avançar para 'Entregue'"
+                      >
+                        <span>Avançar Estado</span>
+                        <span class="material-symbols-outlined text-[16px]"
+                          >chevron_right</span
+                        >
+                      </button>
+                    </td>
+                  </tr>
+                  <!-- Linha 3 -->
+                  <tr
+                    class="hover:bg-surface-container-low/70 transition-colors group"
+                    data-estado="Pendente"
+                    data-search="índice das publicações da torre de vigia 2025 item fora de catálogo ind-pub-25 tiago ferreira"
+                  >
+                    <td class="py-space-sm px-space-md">
+                      <div class="flex flex-col">
+                        <div class="flex items-center gap-space-xs">
+                          <span
+                            class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors"
+                            >Índice das Publicações da Torre de Vigia 2025</span
+                          >
+                          <span
+                            class="px-1.5 py-0.2 rounded text-[10px] uppercase font-bold bg-surface-container-highest text-on-surface-variant"
+                            >Fora de Catálogo</span
+                          >
+                        </div>
+                        <div class="flex items-center gap-space-xs mt-0.5">
+                          <span
+                            class="font-numeric-badge text-numeric-badge text-on-surface-variant bg-surface-container px-1 py-0.2 rounded"
+                            >IND-PUB-25</span
+                          >
+                          <span
+                            class="font-caption text-caption text-on-surface-variant"
+                            >Edição de Referência Anual</span
+                          >
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-space-sm px-space-md">
+                      <div class="flex items-center gap-space-xs">
+                        <div
+                          class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface font-caption text-caption font-bold"
+                        >
+                          TF
+                        </div>
+                        <span
+                          class="font-body-md text-body-md text-on-surface font-medium"
+                          >Tiago Ferreira</span
+                        >
+                      </div>
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md font-numeric-table text-numeric-table text-on-surface-variant"
+                    >
+                      02 Out 2026
+                    </td>
+                    <td class="py-space-sm px-space-md">
+                      <span
+                        class="status-badge inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-numeric-badge text-numeric-badge font-semibold"
+                      >
+                        <span
+                          class="w-1.5 h-1.5 rounded-full bg-outline"
+                        ></span>
+                        Pendente
+                      </span>
+                    </td>
+                    <td class="py-space-sm px-space-md text-right">
+                      <button
+                        class="btn-avancar inline-flex items-center gap-1 px-space-sm py-1 rounded bg-surface-container hover:bg-primary hover:text-on-primary text-on-surface font-body-sm text-body-sm font-medium transition-all shadow-sm"
+                        onclick="avancarFluxo(this)"
+                        title="Avançar para 'Chegou'"
+                      >
+                        <span>Avançar Estado</span>
+                        <span class="material-symbols-outlined text-[16px]"
+                          >chevron_right</span
+                        >
+                      </button>
+                    </td>
+                  </tr>
+                  <!-- Linha 4 -->
+                  <tr
+                    class="hover:bg-surface-container-low/70 transition-colors group"
+                    data-estado="Chegou"
+                    data-search="cd áudio cânticos do reino aud-cnt-01 ana paula ribeiro"
+                  >
+                    <td class="py-space-sm px-space-md">
+                      <div class="flex flex-col">
+                        <span
+                          class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors"
+                          >CD/Áudio Cânticos do Reino</span
+                        >
+                        <div class="flex items-center gap-space-xs mt-0.5">
+                          <span
+                            class="font-numeric-badge text-numeric-badge text-on-surface-variant bg-surface-container px-1 py-0.2 rounded"
+                            >AUD-CNT-01</span
+                          >
+                          <span
+                            class="font-caption text-caption text-on-surface-variant"
+                            >Mídia Física Especial</span
+                          >
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-space-sm px-space-md">
+                      <div class="flex items-center gap-space-xs">
+                        <div
+                          class="w-6 h-6 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant font-caption text-caption font-bold"
+                        >
+                          AR
+                        </div>
+                        <span
+                          class="font-body-md text-body-md text-on-surface font-medium"
+                          >Ana Paula Ribeiro</span
+                        >
+                      </div>
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md font-numeric-table text-numeric-table text-on-surface-variant"
+                    >
+                      05 Out 2026
+                    </td>
+                    <td class="py-space-sm px-space-md">
+                      <span
+                        class="status-badge inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-numeric-badge text-numeric-badge font-semibold"
+                      >
+                        <span
+                          class="w-1.5 h-1.5 rounded-full bg-primary"
+                        ></span>
+                        Chegou
+                      </span>
+                    </td>
+                    <td class="py-space-sm px-space-md text-right">
+                      <button
+                        class="btn-avancar inline-flex items-center gap-1 px-space-sm py-1 rounded bg-surface-container hover:bg-primary hover:text-on-primary text-on-surface font-body-sm text-body-sm font-medium transition-all shadow-sm"
+                        onclick="avancarFluxo(this)"
+                        title="Avançar para 'Entregue'"
+                      >
+                        <span>Avançar Estado</span>
+                        <span class="material-symbols-outlined text-[16px]"
+                          >chevron_right</span
+                        >
+                      </button>
+                    </td>
+                  </tr>
+                  <!-- Linha 5 -->
+                  <tr
+                    class="hover:bg-surface-container-low/70 transition-colors group"
+                    data-estado="Entregue"
+                    data-search="bíblia em braille volume 3 brl-bib-03 antónio fernandes"
+                  >
+                    <td class="py-space-sm px-space-md">
+                      <div class="flex flex-col">
+                        <span
+                          class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors"
+                          >Bíblia em Braille (Volume 3)</span
+                        >
+                        <div class="flex items-center gap-space-xs mt-0.5">
+                          <span
+                            class="font-numeric-badge text-numeric-badge text-on-surface-variant bg-surface-container px-1 py-0.2 rounded"
+                            >BRL-BIB-03</span
+                          >
+                          <span
+                            class="font-caption text-caption text-on-surface-variant"
+                            >Acessibilidade / Formato Braille</span
+                          >
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-space-sm px-space-md">
+                      <div class="flex items-center gap-space-xs">
+                        <div
+                          class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface font-caption text-caption font-bold"
+                        >
+                          AF
+                        </div>
+                        <span
+                          class="font-body-md text-body-md text-on-surface font-medium"
+                          >António Fernandes</span
+                        >
+                      </div>
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md font-numeric-table text-numeric-table text-on-surface-variant"
+                    >
+                      08 Out 2026
+                    </td>
+                    <td class="py-space-sm px-space-md">
+                      <span
+                        class="status-badge inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-primary-container/20 text-primary font-numeric-badge text-numeric-badge font-semibold"
+                      >
+                        <span
+                          class="w-1.5 h-1.5 rounded-full bg-primary"
+                        ></span>
+                        Entregue
+                      </span>
+                    </td>
+                    <td class="py-space-sm px-space-md text-right">
+                      <span
+                        class="inline-flex items-center gap-1 text-on-surface-variant font-caption text-caption"
+                      >
+                        <span
+                          class="material-symbols-outlined text-[16px] text-primary"
+                          >done_all</span
+                        >
+                        Concluído
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- Paginação e Totalizadores -->
+            <div
+              class="p-space-md bg-surface-container-lowest flex flex-col sm:flex-row items-center justify-between gap-space-sm border-t-0"
+            >
+              <div class="font-caption text-caption text-on-surface-variant">
+                Mostrando <span class="font-semibold text-on-surface">1</span> a
+                <span class="font-semibold text-on-surface" id="rangeFim"
+                  >5</span
+                >
+                de
+                <span class="font-semibold text-on-surface">5</span> encomendas
+                ativas
+              </div>
+              <div class="flex items-center gap-space-xs">
+                <button
+                  class="w-8 h-8 rounded-lg bg-surface-container-low text-outline hover:text-on-surface flex items-center justify-center transition-colors disabled:opacity-40"
+                  disabled=""
+                  title="Página anterior"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >chevron_left</span
+                  >
+                </button>
+                <button
+                  class="w-8 h-8 rounded-lg bg-primary text-on-primary font-numeric-badge text-numeric-badge flex items-center justify-center font-bold"
+                >
+                  1
+                </button>
+                <button
+                  class="w-8 h-8 rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-numeric-badge text-numeric-badge flex items-center justify-center transition-colors"
+                  title="Próxima página"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >chevron_right</span
+                  >
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Modal Interativo Simples para "Novo Pedido" -->
+          <div
+            class="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-sm hidden items-center justify-center p-space-md"
+            id="modalNovoPedido"
+          >
+            <div
+              class="bg-surface-container-lowest rounded-xl shadow-xl max-w-lg w-full p-space-lg flex flex-col gap-space-md"
+            >
+              <div
+                class="flex items-center justify-between pb-space-xs border-b border-surface-container"
+              >
+                <div class="flex items-center gap-space-xs">
+                  <div
+                    class="w-7 h-7 rounded-lg bg-primary/10 text-primary flex items-center justify-center"
+                  >
+                    <span class="material-symbols-outlined text-[18px]"
+                      >add_circle</span
+                    >
+                  </div>
+                  <h2 class="font-headline-md text-headline-md text-on-surface">
+                    Novo Pedido Especial
+                  </h2>
+                </div>
+                <button
+                  class="text-on-surface-variant hover:text-on-surface p-1 rounded-lg"
+                  id="fecharModal"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >close</span
+                  >
+                </button>
+              </div>
+              <form
+                class="flex flex-col gap-space-md"
+                id="formNovoPedido"
+                onsubmit="
+                  event.preventDefault();
+                  criarPedido();
+                "
+              >
+                <div class="flex flex-col gap-1">
+                  <label
+                    class="font-caption text-caption font-semibold text-on-surface uppercase"
+                    >Nome da Publicação / Descrição</label
+                  >
+                  <input
+                    class="px-space-md py-1.5 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    id="inputTitulo"
+                    placeholder="Ex: Bíblia de Referência — Capa Vinil"
+                    required=""
+                    type="text"
+                  />
+                </div>
+                <div class="grid grid-cols-2 gap-space-sm">
+                  <div class="flex flex-col gap-1">
+                    <label
+                      class="font-caption text-caption font-semibold text-on-surface uppercase"
+                      >Código Identificador</label
+                    >
+                    <input
+                      class="px-space-md py-1.5 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20"
+                      id="inputCodigo"
+                      placeholder="Ex: BIB-REF-01"
+                      required=""
+                      type="text"
+                    />
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <label
+                      class="font-caption text-caption font-semibold text-on-surface uppercase"
+                      >Publicador</label
+                    >
+                    <input
+                      class="px-space-md py-1.5 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20"
+                      id="inputPublicador"
+                      placeholder="Ex: Maria Santos"
+                      required=""
+                      type="text"
+                    />
+                  </div>
+                </div>
+                <div
+                  class="flex items-center justify-end gap-space-sm pt-space-xs mt-space-sm"
+                >
+                  <button
+                    class="px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container font-body-md text-body-md font-medium"
+                    id="cancelarModal"
+                    type="button"
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    class="px-space-lg py-space-sm rounded-lg bg-primary text-on-primary hover:bg-primary-container font-body-md text-body-md font-semibold shadow-sm"
+                    type="submit"
+                  >
+                    Guardar Pedido
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <!-- Micro-interações em JavaScript puro -->
+          <script>
+            const searchInput = document.getElementById("filtroPesquisa");
+            const estadoSelect = document.getElementById("filtroEstado");
+            const resetBtn = document.getElementById("btnResetFiltros");
+            const contador = document.getElementById("contadorVisiveis");
+            const rangeFim = document.getElementById("rangeFim");
+            const rows = document.querySelectorAll("#tabelaPedidos tbody tr");
+
+            function filtrarTabela() {
+              const termo = searchInput.value.toLowerCase().trim();
+              const estadoFiltro = estadoSelect.value;
+              let count = 0;
+
+              rows.forEach((row) => {
+                const textRow = (
+                  row.getAttribute("data-search") || ""
+                ).toLowerCase();
+                const estadoRow = row.getAttribute("data-estado");
+
+                const correspondeTexto = !termo || textRow.includes(termo);
+                const correspondeEstado =
+                  estadoFiltro === "Todos" || estadoRow === estadoFiltro;
+
+                if (correspondeTexto && correspondeEstado) {
+                  row.style.display = "";
+                  count++;
+                } else {
+                  row.style.display = "none";
+                }
+              });
+
+              contador.textContent = count;
+              if (rangeFim) rangeFim.textContent = count;
+            }
+
+            searchInput.addEventListener("input", filtrarTabela);
+            estadoSelect.addEventListener("change", filtrarTabela);
+            resetBtn.addEventListener("click", () => {
+              searchInput.value = "";
+              estadoSelect.value = "Todos";
+              filtrarTabela();
+            });
+
+            // Função de transição rápida de fluxo (Pendente -> Chegou -> Entregue)
+            window.avancarFluxo = function (btn) {
+              const row = btn.closest("tr");
+              const estadoAtual = row.getAttribute("data-estado");
+              const badgeTd = row.children[3];
+              const acaoTd = row.children[4];
+
+              if (estadoAtual === "Pendente") {
+                row.setAttribute("data-estado", "Chegou");
+                badgeTd.innerHTML = `
+          <span class="status-badge inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-numeric-badge text-numeric-badge font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+            Chegou
+          </span>
+        `;
+                btn.setAttribute("title", "Avançar para 'Entregue'");
+              } else if (estadoAtual === "Chegou") {
+                row.setAttribute("data-estado", "Entregue");
+                badgeTd.innerHTML = `
+          <span class="status-badge inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-primary-container/20 text-primary font-numeric-badge text-numeric-badge font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+            Entregue
+          </span>
+        `;
+                acaoTd.innerHTML = `
+          <span class="inline-flex items-center gap-1 text-on-surface-variant font-caption text-caption">
+            <span class="material-symbols-outlined text-[16px] text-primary">done_all</span>
+            Concluído
+          </span>
+        `;
+              }
+              filtrarTabela();
+            };
+
+            // Modal Control
+            const modal = document.getElementById("modalNovoPedido");
+            const btnNovo = document.getElementById("btnNovoPedido");
+            const btnFechar = document.getElementById("fecharModal");
+            const btnCancelar = document.getElementById("cancelarModal");
+
+            const toggleModal = (show) => {
+              if (show) {
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+                document.getElementById("inputTitulo").focus();
+              } else {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+                document.getElementById("formNovoPedido").reset();
+              }
+            };
+
+            btnNovo.addEventListener("click", () => toggleModal(true));
+            btnFechar.addEventListener("click", () => toggleModal(false));
+            btnCancelar.addEventListener("click", () => toggleModal(false));
+
+            window.criarPedido = function () {
+              const titulo = document.getElementById("inputTitulo").value;
+              const cod = document.getElementById("inputCodigo").value;
+              const pub = document.getElementById("inputPublicador").value;
+              const initials = pub
+                .split(" ")
+                .map((n) => n[0])
+                .slice(0, 2)
+                .join("")
+                .toUpperCase();
+
+              const tbody = document.querySelector("#tabelaPedidos tbody");
+              const tr = document.createElement("tr");
+              tr.className =
+                "hover:bg-surface-container-low/70 transition-colors group";
+              tr.setAttribute("data-estado", "Pendente");
+              tr.setAttribute(
+                "data-search",
+                `${titulo} ${cod} ${pub}`.toLowerCase(),
+              );
+
+              const hoje = new Date().toLocaleDateString("pt-PT", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+              });
+
+              tr.innerHTML = `
+        <td class="py-space-sm px-space-md">
+          <div class="flex flex-col">
+            <span class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">${titulo}</span>
+            <div class="flex items-center gap-space-xs mt-0.5">
+              <span class="font-numeric-badge text-numeric-badge text-on-surface-variant bg-surface-container px-1 py-0.2 rounded">${cod}</span>
+              <span class="font-caption text-caption text-on-surface-variant">Pedido Adicionado Manualmente</span>
+            </div>
+          </div>
+        </td>
+        <td class="py-space-sm px-space-md">
+          <div class="flex items-center gap-space-xs">
+            <div class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface font-caption text-caption font-bold">${initials}</div>
+            <span class="font-body-md text-body-md text-on-surface font-medium">${pub}</span>
+          </div>
+        </td>
+        <td class="py-space-sm px-space-md font-numeric-table text-numeric-table text-on-surface-variant">
+          ${hoje}
+        </td>
+        <td class="py-space-sm px-space-md">
+          <span class="status-badge inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-numeric-badge text-numeric-badge font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+            Pendente
+          </span>
+        </td>
+        <td class="py-space-sm px-space-md text-right">
+          <button 
+            onclick="avancarFluxo(this)" 
+            class="btn-avancar inline-flex items-center gap-1 px-space-sm py-1 rounded bg-surface-container hover:bg-primary hover:text-on-primary text-on-surface font-body-sm text-body-sm font-medium transition-all shadow-sm"
+            title="Avançar para 'Chegou'"
+          >
+            <span>Avançar Estado</span>
+            <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+          </button>
+        </td>
+      `;
+
+              tbody.prepend(tr);
+              toggleModal(false);
+              filtrarTabela();
+            };
+          </script>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

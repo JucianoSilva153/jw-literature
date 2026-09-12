@@ -1,0 +1,1408 @@
+<!doctype html>
+
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @layer base {
+        html,
+        body {
+          margin: 0;
+          padding: 0;
+        }
+        body {
+          overscroll-behavior: none;
+        }
+        main > :first-child {
+          margin-top: 0 !important;
+        }
+        main > :last-child {
+          margin-bottom: 0 !important;
+        }
+      }
+      ::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-primary": "#6bd8cb",
+              "on-primary-fixed-variant": "#005049",
+              "outline-variant": "#bcc9c6",
+              "on-error-container": "#93000a",
+              "on-tertiary-fixed": "#00201c",
+              "on-tertiary-fixed-variant": "#005048",
+              primary: "#00685f",
+              "on-tertiary-container": "#f4fffb",
+              "on-error": "#ffffff",
+              "surface-bright": "#faf8ff",
+              "on-surface": "#131b2e",
+              "surface-container-highest": "#dae2fd",
+              "surface-tint": "#006a61",
+              "on-secondary": "#ffffff",
+              "on-secondary-container": "#006f67",
+              "surface-container": "#eaedff",
+              "on-surface-variant": "#3d4947",
+              "inverse-surface": "#283044",
+              outline: "#6d7a77",
+              tertiary: "#00685d",
+              "tertiary-fixed-dim": "#4fdbc8",
+              "secondary-fixed-dim": "#80d5cb",
+              "tertiary-container": "#008376",
+              "primary-fixed-dim": "#6bd8cb",
+              "error-container": "#ffdad6",
+              "primary-fixed": "#89f5e7",
+              "on-primary-fixed": "#00201d",
+              surface: "#faf8ff",
+              "primary-container": "#008378",
+              "on-primary": "#ffffff",
+              "surface-variant": "#dae2fd",
+              "surface-dim": "#d2d9f4",
+              "on-primary-container": "#f4fffc",
+              "on-secondary-fixed": "#00201d",
+              background: "#faf8ff",
+              "surface-container-lowest": "#ffffff",
+              secondary: "#006a63",
+              "surface-container-low": "#f2f3ff",
+              "secondary-container": "#99efe5",
+              "surface-container-high": "#e2e7ff",
+              error: "#ba1a1a",
+              "on-secondary-fixed-variant": "#00504a",
+              "inverse-on-surface": "#eef0ff",
+              "tertiary-fixed": "#71f8e4",
+              "on-tertiary": "#ffffff",
+              "secondary-fixed": "#9cf2e8",
+              "on-background": "#131b2e",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              "gutter-compact": "0.75rem",
+              "space-lg": "1.25rem",
+              margin: "1.5rem",
+              "space-md": "0.75rem",
+              gutter: "1rem",
+              "margin-mobile": "1rem",
+              "space-sm": "0.5rem",
+              "space-xs": "0.25rem",
+              "space-xl": "2rem",
+            },
+            fontFamily: {
+              caption: ["Inter"],
+              "numeric-badge": ["JetBrains Mono"],
+              "numeric-table": ["JetBrains Mono"],
+              "body-lg": ["Inter"],
+              "headline-sm": ["Inter"],
+              "headline-md": ["Inter"],
+              "table-header": ["Inter"],
+              "body-md": ["Inter"],
+              "headline-lg": ["Inter"],
+              "headline-xl": ["Inter"],
+              "body-sm": ["Inter"],
+            },
+            fontSize: {
+              caption: [
+                "11px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.02em",
+                  fontWeight: "500",
+                },
+              ],
+              "numeric-badge": [
+                "11px",
+                { lineHeight: "14px", fontWeight: "600" },
+              ],
+              "numeric-table": [
+                "13px",
+                {
+                  lineHeight: "18px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "500",
+                },
+              ],
+              "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "headline-sm": [
+                "15px",
+                { lineHeight: "20px", fontWeight: "600" },
+              ],
+              "headline-md": [
+                "18px",
+                {
+                  lineHeight: "24px",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "600",
+                },
+              ],
+              "table-header": [
+                "11px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.04em",
+                  fontWeight: "600",
+                },
+              ],
+              "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "headline-lg": [
+                "22px",
+                {
+                  lineHeight: "28px",
+                  letterSpacing: "-0.015em",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-xl": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "body-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-surface font-body-md text-on-surface antialiased">
+    <aside
+      class="fixed left-0 top-0 h-screen w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between select-none"
+    >
+      <div class="flex flex-col flex-1 overflow-y-auto">
+        <div
+          class="h-14 px-margin flex items-center gap-space-sm bg-surface-container-low"
+        >
+          <div
+            class="w-7 h-7 rounded-lg bg-primary flex items-center justify-center"
+          >
+            <span class="material-symbols-outlined text-on-primary text-[18px]"
+              >menu_book</span
+            >
+          </div>
+          <div class="flex flex-col">
+            <span
+              class="font-headline-sm text-headline-sm text-on-surface leading-tight"
+              >Publicações</span
+            ><span
+              class="font-caption text-caption text-on-surface-variant leading-none"
+              >Gestão de Stock</span
+            >
+          </div>
+        </div>
+        <nav
+          class="flex-1 px-space-sm py-space-md flex flex-col gap-space-xs"
+          data-active-classes="bg-primary-container text-on-primary-container font-medium"
+        >
+          <a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            data-path="dashboard"
+            href="#"
+            ><span class="font-body-md text-body-md">Dashboard</span></a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            data-path="catalogo"
+            href="#"
+            ><span class="font-body-md text-body-md">Catálogo</span></a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            data-path="congregacoes"
+            href="#"
+            ><span class="font-body-md text-body-md">Congregações</span></a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            data-path="movimentos"
+            href="#"
+            ><span class="font-body-md text-body-md">Movimentos</span></a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            data-path="stock-atual"
+            href="#"
+            ><span class="font-body-md text-body-md">Stock Atual</span></a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            data-path="pedidos-especiais"
+            href="#"
+            ><span class="font-body-md text-body-md">Pedidos Especiais</span></a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            data-path="assinaturas"
+            href="#"
+            ><span class="font-body-md text-body-md">Assinaturas</span></a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            data-path="contagem-fisica"
+            href="#"
+            ><span class="font-body-md text-body-md">Contagem Física</span></a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            data-path="relatorio-mensal"
+            href="#"
+            ><span class="font-body-md text-body-md">Relatório Mensal</span></a
+          >
+        </nav>
+      </div>
+      <div class="p-space-sm bg-surface-container-low">
+        <a
+          class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors"
+          data-path="login"
+          href="#"
+          ><span class="font-body-md text-body-md">Sair</span></a
+        >
+      </div>
+    </aside>
+    <div class="pl-64">
+      <header
+        class="fixed top-0 left-64 right-0 h-14 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-margin"
+      >
+        <div
+          class="flex items-center gap-space-sm bg-surface-container-lowest px-space-md py-space-xs rounded-lg shadow-[0_1px_4px_rgba(0,0,0,0.02)]"
+        >
+          <span class="material-symbols-outlined text-outline text-[18px]"
+            >search</span
+          ><input
+            class="bg-transparent font-body-sm text-body-sm text-on-surface placeholder:text-outline outline-none w-72"
+            placeholder="Pesquisar publicações, códigos... (Ctrl+K)"
+            type="text"
+          />
+        </div>
+        <div class="flex items-center gap-space-md">
+          <div class="flex items-center gap-space-xs">
+            <button
+              class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            >
+              <span class="material-symbols-outlined text-[20px]"
+                >sync</span
+              ></button
+            ><button
+              class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+            >
+              <span class="material-symbols-outlined text-[20px]"
+                >notifications</span
+              >
+            </button>
+          </div>
+          <div class="h-4 w-[1px] bg-surface-container-highest"></div>
+          <div class="flex items-center gap-space-sm">
+            <div class="text-right hidden sm:block">
+              <div
+                class="font-body-sm text-body-sm font-semibold text-on-surface leading-tight"
+              >
+                Operador Central
+              </div>
+              <div class="font-caption text-caption text-on-surface-variant">
+                Depósito Principal
+              </div>
+            </div>
+            <div
+              class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"
+            >
+              <span
+                class="material-symbols-outlined text-on-primary text-[18px]"
+                >person</span
+              >
+            </div>
+          </div>
+        </div>
+      </header>
+      <main
+        class="relative pt-14 w-full px-margin py-margin bg-surface min-h-screen"
+      >
+        <div class="flex flex-col w-full gap-space-lg">
+          <script>
+            (function () {
+              const activeLink = document.querySelector(
+                'aside nav a[data-path="relatorio-mensal"]',
+              );
+              if (activeLink) {
+                document.querySelectorAll("aside nav a").forEach((a) => {
+                  a.className =
+                    "flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors";
+                });
+                activeLink.className =
+                  "flex items-center px-space-md py-space-sm rounded-lg bg-primary-container text-on-primary-container font-medium shadow-sm transition-colors";
+              }
+            })();
+          </script>
+          <div
+            class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm"
+          >
+            <div class="flex flex-col">
+              <div
+                class="flex items-center gap-space-xs text-on-surface-variant font-caption text-caption mb-space-xs"
+              >
+                <span>Gestão de Inventário</span>
+                <span class="material-symbols-outlined text-[14px]"
+                  >chevron_right</span
+                >
+                <span>Relatórios Operacionais</span>
+                <span class="material-symbols-outlined text-[14px]"
+                  >chevron_right</span
+                >
+                <span class="text-primary font-semibold">Balanço Mensal</span>
+              </div>
+              <h1
+                class="font-headline-xl text-headline-xl text-on-surface tracking-tight"
+              >
+                Relatório Mensal
+              </h1>
+              <p
+                class="font-body-md text-body-md text-on-surface-variant mt-0.5"
+              >
+                Demonstrativo consolidado de balanço de inventário: stocks
+                iniciais, fluxos de movimentação e fecho
+              </p>
+            </div>
+            <div
+              class="flex items-center gap-space-xs bg-surface-container-lowest px-space-md py-space-xs rounded-xl shadow-sm self-start md:self-auto"
+            >
+              <div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+              <span class="font-caption text-caption text-on-surface-variant"
+                >Última reconciliação:
+                <span class="text-on-surface font-semibold"
+                  >Hoje, 08:30</span
+                ></span
+              >
+            </div>
+          </div>
+          <div
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md"
+          >
+            <div
+              class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between"
+            >
+              <div class="flex items-center justify-between">
+                <span
+                  class="font-caption text-caption text-on-surface-variant uppercase tracking-wider"
+                  >Abertura de Mês</span
+                >
+                <div
+                  class="w-7 h-7 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >inventory_2</span
+                  >
+                </div>
+              </div>
+              <div class="mt-space-sm">
+                <div
+                  class="font-headline-lg text-headline-lg text-on-surface font-numeric-table"
+                >
+                  762
+                  <span
+                    class="font-caption text-caption text-on-surface-variant font-normal"
+                    >unid.</span
+                  >
+                </div>
+                <div
+                  class="font-caption text-caption text-on-surface-variant mt-1 flex items-center gap-1"
+                >
+                  <span class="text-on-surface font-medium">8 categorias</span>
+                  ativas
+                </div>
+              </div>
+            </div>
+            <div
+              class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between"
+            >
+              <div class="flex items-center justify-between">
+                <span
+                  class="font-caption text-caption text-on-surface-variant uppercase tracking-wider"
+                  >Remessas / Entradas</span
+                >
+                <div
+                  class="w-7 h-7 rounded-lg bg-secondary-container/40 flex items-center justify-center text-primary"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >arrow_downward</span
+                  >
+                </div>
+              </div>
+              <div class="mt-space-sm">
+                <div
+                  class="font-headline-lg text-headline-lg text-primary font-numeric-table"
+                >
+                  +985
+                  <span
+                    class="font-caption text-caption text-on-surface-variant font-normal"
+                    >unid.</span
+                  >
+                </div>
+                <div
+                  class="font-caption text-caption text-primary mt-1 font-medium flex items-center gap-0.5"
+                >
+                  <span class="material-symbols-outlined text-[14px]"
+                    >south</span
+                  >
+                  +29.4% vs. mês anterior
+                </div>
+              </div>
+            </div>
+            <div
+              class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between"
+            >
+              <div class="flex items-center justify-between">
+                <span
+                  class="font-caption text-caption text-on-surface-variant uppercase tracking-wider"
+                  >Distribuições / Saídas</span
+                >
+                <div
+                  class="w-7 h-7 rounded-lg bg-error-container/40 flex items-center justify-center text-error"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >arrow_upward</span
+                  >
+                </div>
+              </div>
+              <div class="mt-space-sm">
+                <div
+                  class="font-headline-lg text-headline-lg text-error font-numeric-table"
+                >
+                  -608
+                  <span
+                    class="font-caption text-caption text-on-surface-variant font-normal"
+                    >unid.</span
+                  >
+                </div>
+                <div
+                  class="font-caption text-caption text-on-surface-variant mt-1 flex items-center gap-1"
+                >
+                  Taxa de vazão:
+                  <span class="font-medium text-on-surface">61.7%</span>
+                </div>
+              </div>
+            </div>
+            <div
+              class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between"
+            >
+              <div class="flex items-center justify-between">
+                <span
+                  class="font-caption text-caption text-on-surface-variant uppercase tracking-wider"
+                  >Balanço Atual em Depósito</span
+                >
+                <div
+                  class="w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >account_balance</span
+                  >
+                </div>
+              </div>
+              <div class="mt-space-sm">
+                <div
+                  class="font-headline-lg text-headline-lg text-on-surface font-numeric-table"
+                >
+                  1.139
+                  <span
+                    class="font-caption text-caption text-on-surface-variant font-normal"
+                    >unid.</span
+                  >
+                </div>
+                <div
+                  class="font-caption text-caption text-on-surface-variant mt-1 flex items-center gap-1"
+                >
+                  Variação líquida:
+                  <span class="text-primary font-medium">+377 unid.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md"
+          >
+            <div
+              class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md"
+            >
+              <form
+                class="flex flex-wrap items-center gap-space-md"
+                id="filter-form"
+                onsubmit="event.preventDefault()"
+              >
+                <div class="flex flex-col gap-space-xs">
+                  <label
+                    class="font-caption text-caption font-semibold text-on-surface-variant"
+                    for="select-month"
+                    >Mês de Referência</label
+                  >
+                  <div class="relative min-w-[170px]">
+                    <select
+                      class="w-full bg-surface-container-low text-on-surface font-body-sm text-body-sm h-9 px-space-md pr-8 rounded-lg appearance-none cursor-pointer focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20"
+                      id="select-month"
+                    >
+                      <option value="01">Janeiro</option>
+                      <option value="02">Fevereiro</option>
+                      <option value="03">Março</option>
+                      <option value="04">Abril</option>
+                      <option value="05">Maio</option>
+                      <option value="06">Junho</option>
+                      <option value="07">Julho</option>
+                      <option value="08">Agosto</option>
+                      <option selected="" value="09">Setembro</option>
+                      <option value="10">Outubro</option>
+                      <option value="11">Novembro</option>
+                      <option value="12">Dezembro</option>
+                    </select>
+                    <span
+                      class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant text-[18px]"
+                      >arrow_drop_down</span
+                    >
+                  </div>
+                </div>
+                <div class="flex flex-col gap-space-xs">
+                  <label
+                    class="font-caption text-caption font-semibold text-on-surface-variant"
+                    for="select-year"
+                    >Ano Fiscal</label
+                  >
+                  <div class="relative min-w-[130px]">
+                    <select
+                      class="w-full bg-surface-container-low text-on-surface font-body-sm text-body-sm h-9 px-space-md pr-8 rounded-lg appearance-none cursor-pointer focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20"
+                      id="select-year"
+                    >
+                      <option value="2027">2027</option>
+                      <option selected="" value="2026">2026</option>
+                      <option value="2025">2025</option>
+                      <option value="2024">2024</option>
+                    </select>
+                    <span
+                      class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant text-[18px]"
+                      >arrow_drop_down</span
+                    >
+                  </div>
+                </div>
+                <div class="flex flex-col gap-space-xs self-end">
+                  <label class="invisible font-caption text-caption select-none"
+                    >Ação</label
+                  >
+                  <button
+                    class="h-9 px-space-lg bg-primary hover:bg-tertiary text-on-primary font-headline-sm text-body-sm font-semibold rounded-lg shadow-sm transition-all flex items-center gap-space-xs active:scale-[0.98]"
+                    id="btn-generate"
+                    type="button"
+                  >
+                    <span class="material-symbols-outlined text-[18px]"
+                      >table_chart_view</span
+                    >
+                    <span>Gerar Relatório</span>
+                  </button>
+                </div>
+              </form>
+              <div
+                class="flex items-center gap-space-sm bg-surface-container-low px-space-md py-space-sm rounded-lg self-stretch lg:self-end"
+              >
+                <span class="material-symbols-outlined text-primary text-[20px]"
+                  >verified</span
+                >
+                <div class="flex flex-col">
+                  <span
+                    class="font-caption text-caption text-on-surface font-semibold tracking-tight"
+                    >Período: 01/09/2026 a 30/09/2026</span
+                  >
+                  <div
+                    class="flex items-center gap-space-xs font-caption text-[10px] text-on-surface-variant"
+                  >
+                    <span>Depósito Principal</span>
+                    <span>•</span>
+                    <span
+                      class="inline-flex items-center text-primary font-medium"
+                      >Balanço Consolidado</span
+                    >
+                    <span>•</span>
+                    <span>Auditado</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col"
+          >
+            <div
+              class="px-space-lg py-space-md bg-surface-container-lowest flex flex-wrap items-center justify-between gap-space-md"
+            >
+              <div class="flex items-center gap-space-sm">
+                <div class="w-2.5 h-5 rounded bg-primary"></div>
+                <div class="flex flex-col">
+                  <h2 class="font-headline-md text-headline-md text-on-surface">
+                    Resumo de Movimentação por Publicação
+                  </h2>
+                  <span
+                    class="font-caption text-caption text-on-surface-variant"
+                    >Detalhamento individual de rotações, ingressos e saldo de
+                    encerramento mensal</span
+                  >
+                </div>
+              </div>
+              <div class="relative" id="export-dropdown-container">
+                <button
+                  class="h-9 px-space-md bg-surface-container-low hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm font-medium rounded-lg transition-colors flex items-center gap-space-xs"
+                  id="export-toggle-btn"
+                  type="button"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >download</span
+                  >
+                  <span>Exportar</span>
+                  <span class="material-symbols-outlined text-[16px]"
+                    >expand_more</span
+                  >
+                </button>
+                <div
+                  class="hidden absolute right-0 mt-1 w-44 bg-surface-container-lowest rounded-lg shadow-xl p-1 z-30 flex flex-col gap-0.5"
+                  id="export-menu"
+                >
+                  <button
+                    class="flex items-center gap-space-sm px-space-md py-space-xs rounded font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low text-left w-full transition-colors"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-error text-[18px]"
+                      >picture_as_pdf</span
+                    >
+                    <span>Exportar PDF</span>
+                  </button>
+                  <button
+                    class="flex items-center gap-space-sm px-space-md py-space-xs rounded font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low text-left w-full transition-colors"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-primary text-[18px]"
+                      >table_rows</span
+                    >
+                    <span>Exportar CSV</span>
+                  </button>
+                  <button
+                    class="flex items-center gap-space-sm px-space-md py-space-xs rounded font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low text-left w-full transition-colors"
+                    type="button"
+                  >
+                    <span
+                      class="material-symbols-outlined text-tertiary text-[18px]"
+                      >print</span
+                    >
+                    <span>Imprimir Tabela</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="w-full overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr
+                    class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header uppercase tracking-wider"
+                  >
+                    <th class="py-space-sm px-space-lg font-semibold w-2/5">
+                      Publicação
+                    </th>
+                    <th class="py-space-sm px-space-md font-semibold">
+                      Idioma
+                    </th>
+                    <th
+                      class="py-space-sm px-space-md font-semibold text-right"
+                    >
+                      Stock Inicial
+                    </th>
+                    <th
+                      class="py-space-sm px-space-md font-semibold text-right"
+                    >
+                      Entradas
+                    </th>
+                    <th
+                      class="py-space-sm px-space-md font-semibold text-right"
+                    >
+                      Saídas
+                    </th>
+                    <th
+                      class="py-space-sm px-space-lg font-semibold text-right"
+                    >
+                      Stock Final
+                    </th>
+                  </tr>
+                </thead>
+                <tbody
+                  class="divide-y divide-transparent font-body-md text-body-md text-on-surface"
+                >
+                  <tr
+                    class="hover:bg-surface-container-low/60 transition-colors group"
+                  >
+                    <td class="py-space-sm px-space-lg">
+                      <div class="flex items-center gap-space-sm">
+                        <div
+                          class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors shrink-0"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >menu_book</span
+                          >
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                          <div class="flex items-center gap-space-xs">
+                            <span
+                              class="font-numeric-badge text-caption px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-semibold"
+                              >BIB-01</span
+                            >
+                            <span
+                              class="font-headline-sm text-body-md text-on-surface truncate"
+                              >Bíblia Sagrada</span
+                            >
+                          </div>
+                          <span
+                            class="font-caption text-caption text-on-surface-variant"
+                            >Tradução do Novo Mundo (nwt)</span
+                          >
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-space-sm px-space-md">
+                      <span
+                        class="inline-flex items-center px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface font-caption text-caption font-medium"
+                        >Português</span
+                      >
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-on-surface-variant"
+                    >
+                      15 unid.
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-primary font-semibold"
+                    >
+                      +15 unid.
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-error font-medium"
+                    >
+                      -6 unid.
+                    </td>
+                    <td
+                      class="py-space-sm px-space-lg text-right font-numeric-table text-numeric-table text-on-surface font-bold"
+                    >
+                      24 unid.
+                    </td>
+                  </tr>
+                  <tr
+                    class="bg-surface-container-low/20 hover:bg-surface-container-low/60 transition-colors group"
+                  >
+                    <td class="py-space-sm px-space-lg">
+                      <div class="flex items-center gap-space-sm">
+                        <div
+                          class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors shrink-0"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >auto_stories</span
+                          >
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                          <div class="flex items-center gap-space-xs">
+                            <span
+                              class="font-numeric-badge text-caption px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-semibold"
+                              >REV-2026-01</span
+                            >
+                            <span
+                              class="font-headline-sm text-body-md text-on-surface truncate"
+                              >A Sentinela N.º 1 2026</span
+                            >
+                          </div>
+                          <span
+                            class="font-caption text-caption text-on-surface-variant"
+                            >Edição para o Público (w26.1)</span
+                          >
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-space-sm px-space-md">
+                      <span
+                        class="inline-flex items-center px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface font-caption text-caption font-medium"
+                        >Português</span
+                      >
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-on-surface-variant"
+                    >
+                      40 unid.
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-primary font-semibold"
+                    >
+                      +120 unid.
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-error font-medium"
+                    >
+                      -142 unid.
+                    </td>
+                    <td
+                      class="py-space-sm px-space-lg text-right font-numeric-table text-numeric-table text-on-surface font-bold"
+                    >
+                      18 unid.
+                    </td>
+                  </tr>
+                  <tr
+                    class="hover:bg-surface-container-low/60 transition-colors group"
+                  >
+                    <td class="py-space-sm px-space-lg">
+                      <div class="flex items-center gap-space-sm">
+                        <div
+                          class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors shrink-0"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >book</span
+                          >
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                          <div class="flex items-center gap-space-xs">
+                            <span
+                              class="font-numeric-badge text-caption px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-semibold"
+                              >LIV-LCB-02</span
+                            >
+                            <span
+                              class="font-headline-sm text-body-md text-on-surface truncate"
+                              >Lições Que Aprendo da Bíblia</span
+                            >
+                          </div>
+                          <span
+                            class="font-caption text-caption text-on-surface-variant"
+                            >Ilustrado Infantil capa dura (lfb)</span
+                          >
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-space-sm px-space-md">
+                      <span
+                        class="inline-flex items-center px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface font-caption text-caption font-medium"
+                        >Português</span
+                      >
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-on-surface-variant"
+                    >
+                      210 unid.
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-primary font-semibold"
+                    >
+                      +50 unid.
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-error font-medium"
+                    >
+                      -20 unid.
+                    </td>
+                    <td
+                      class="py-space-sm px-space-lg text-right font-numeric-table text-numeric-table text-on-surface font-bold"
+                    >
+                      240 unid.
+                    </td>
+                  </tr>
+                  <tr
+                    class="bg-surface-container-low/20 hover:bg-surface-container-low/60 transition-colors group"
+                  >
+                    <td class="py-space-sm px-space-lg">
+                      <div class="flex items-center gap-space-sm">
+                        <div
+                          class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors shrink-0"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >description</span
+                          >
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                          <div class="flex items-center gap-space-xs">
+                            <span
+                              class="font-numeric-badge text-caption px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-semibold"
+                              >FOL-14</span
+                            >
+                            <span
+                              class="font-headline-sm text-body-md text-on-surface truncate"
+                              >Como Encarar o Futuro com Confiança?</span
+                            >
+                          </div>
+                          <span
+                            class="font-caption text-caption text-on-surface-variant"
+                            >Folheto de Campanha (T-34)</span
+                          >
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-space-sm px-space-md">
+                      <span
+                        class="inline-flex items-center px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface font-caption text-caption font-medium"
+                        >Português</span
+                      >
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-on-surface-variant"
+                    >
+                      250 unid.
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-primary font-semibold"
+                    >
+                      +500 unid.
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-error font-medium"
+                    >
+                      -130 unid.
+                    </td>
+                    <td
+                      class="py-space-sm px-space-lg text-right font-numeric-table text-numeric-table text-on-surface font-bold"
+                    >
+                      620 unid.
+                    </td>
+                  </tr>
+                  <tr
+                    class="hover:bg-surface-container-low/60 transition-colors group"
+                  >
+                    <td class="py-space-sm px-space-lg">
+                      <div class="flex items-center gap-space-sm">
+                        <div
+                          class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors shrink-0"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >collections_bookmark</span
+                          >
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                          <div class="flex items-center gap-space-xs">
+                            <span
+                              class="font-numeric-badge text-caption px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-semibold"
+                              >BRO-VPA-01</span
+                            >
+                            <span
+                              class="font-headline-sm text-body-md text-on-surface truncate"
+                              >Viva Feliz Para Sempre!</span
+                            >
+                          </div>
+                          <span
+                            class="font-caption text-caption text-on-surface-variant"
+                            >Brochura Introdutória (lffi)</span
+                          >
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-space-sm px-space-md">
+                      <span
+                        class="inline-flex items-center px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface font-caption text-caption font-medium"
+                        >Espanhol</span
+                      >
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-on-surface-variant"
+                    >
+                      80 unid.
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-on-surface-variant font-semibold"
+                    >
+                      0 unid.
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-error font-medium"
+                    >
+                      -25 unid.
+                    </td>
+                    <td
+                      class="py-space-sm px-space-lg text-right font-numeric-table text-numeric-table text-on-surface font-bold"
+                    >
+                      55 unid.
+                    </td>
+                  </tr>
+                  <tr
+                    class="bg-surface-container-low/20 hover:bg-surface-container-low/60 transition-colors group"
+                  >
+                    <td class="py-space-sm px-space-lg">
+                      <div class="flex items-center gap-space-sm">
+                        <div
+                          class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors shrink-0"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >newspaper</span
+                          >
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                          <div class="flex items-center gap-space-xs">
+                            <span
+                              class="font-numeric-badge text-caption px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-semibold"
+                              >REV-DESP-02</span
+                            >
+                            <span
+                              class="font-headline-sm text-body-md text-on-surface truncate"
+                              >Despertai! N.º 2 2026</span
+                            >
+                          </div>
+                          <span
+                            class="font-caption text-caption text-on-surface-variant"
+                            >Edição Geral (g26.2)</span
+                          >
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-space-sm px-space-md">
+                      <span
+                        class="inline-flex items-center px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface font-caption text-caption font-medium"
+                        >Inglês</span
+                      >
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-on-surface-variant"
+                    >
+                      18 unid.
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-primary font-semibold"
+                    >
+                      +300 unid.
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-error font-medium"
+                    >
+                      -270 unid.
+                    </td>
+                    <td
+                      class="py-space-sm px-space-lg text-right font-numeric-table text-numeric-table text-on-surface font-bold"
+                    >
+                      48 unid.
+                    </td>
+                  </tr>
+                  <tr
+                    class="hover:bg-surface-container-low/60 transition-colors group"
+                  >
+                    <td class="py-space-sm px-space-lg">
+                      <div class="flex items-center gap-space-sm">
+                        <div
+                          class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors shrink-0"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >badge</span
+                          >
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                          <div class="flex items-center gap-space-xs">
+                            <span
+                              class="font-numeric-badge text-caption px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-semibold"
+                              >FORM-S28</span
+                            >
+                            <span
+                              class="font-headline-sm text-body-md text-on-surface truncate"
+                              >S-28 Cartão de Registo</span
+                            >
+                          </div>
+                          <span
+                            class="font-caption text-caption text-on-surface-variant"
+                            >Formulário de Arquivo Contínuo</span
+                          >
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-space-sm px-space-md">
+                      <span
+                        class="inline-flex items-center px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface font-caption text-caption font-medium"
+                        >Português</span
+                      >
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-on-surface-variant"
+                    >
+                      135 unid.
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-on-surface-variant font-semibold"
+                    >
+                      0 unid.
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-error font-medium"
+                    >
+                      -15 unid.
+                    </td>
+                    <td
+                      class="py-space-sm px-space-lg text-right font-numeric-table text-numeric-table text-on-surface font-bold"
+                    >
+                      120 unid.
+                    </td>
+                  </tr>
+                  <tr
+                    class="bg-surface-container-low/20 hover:bg-surface-container-low/60 transition-colors group"
+                  >
+                    <td class="py-space-sm px-space-lg">
+                      <div class="flex items-center gap-space-sm">
+                        <div
+                          class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors shrink-0"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >rule_folder</span
+                          >
+                        </div>
+                        <div class="flex flex-col min-w-0">
+                          <div class="flex items-center gap-space-xs">
+                            <span
+                              class="font-numeric-badge text-caption px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-semibold"
+                              >DOC-INT-09</span
+                            >
+                            <span
+                              class="font-headline-sm text-body-md text-on-surface truncate"
+                              >Diretrizes de Manutenção</span
+                            >
+                          </div>
+                          <span
+                            class="font-caption text-caption text-on-surface-variant"
+                            >Documento Organizacional Oficial</span
+                          >
+                        </div>
+                      </div>
+                    </td>
+                    <td class="py-space-sm px-space-md">
+                      <span
+                        class="inline-flex items-center px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface font-caption text-caption font-medium"
+                        >Português</span
+                      >
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-on-surface-variant"
+                    >
+                      14 unid.
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-on-surface-variant font-semibold"
+                    >
+                      0 unid.
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-on-surface-variant font-medium"
+                    >
+                      0 unid.
+                    </td>
+                    <td
+                      class="py-space-sm px-space-lg text-right font-numeric-table text-numeric-table text-on-surface font-bold"
+                    >
+                      14 unid.
+                    </td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr
+                    class="bg-surface-container-high font-headline-sm text-body-md text-on-surface"
+                  >
+                    <td class="py-space-md px-space-lg" colspan="2">
+                      <div class="flex items-center gap-space-xs">
+                        <span
+                          class="material-symbols-outlined text-primary text-[20px]"
+                          >functions</span
+                        >
+                        <span
+                          class="font-semibold uppercase tracking-wider text-caption text-on-surface-variant"
+                          >Total Geral de Fecho</span
+                        >
+                      </div>
+                    </td>
+                    <td
+                      class="py-space-md px-space-md text-right font-numeric-table text-numeric-table font-bold text-on-surface"
+                    >
+                      762 unid.
+                    </td>
+                    <td
+                      class="py-space-md px-space-md text-right font-numeric-table text-numeric-table font-bold text-primary"
+                    >
+                      +985 unid.
+                    </td>
+                    <td
+                      class="py-space-md px-space-md text-right font-numeric-table text-numeric-table font-bold text-error"
+                    >
+                      -608 unid.
+                    </td>
+                    <td
+                      class="py-space-md px-space-lg text-right font-numeric-table text-numeric-table font-extrabold text-on-surface bg-surface-container-highest/60"
+                    >
+                      1.139 unid.
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            <div
+              class="px-space-lg py-space-md bg-surface-container-lowest flex flex-col sm:flex-row items-center justify-between gap-space-sm"
+            >
+              <div class="font-caption text-caption text-on-surface-variant">
+                Mostrando
+                <span class="font-semibold text-on-surface font-numeric-badge"
+                  >1-8</span
+                >
+                de
+                <span class="font-semibold text-on-surface font-numeric-badge"
+                  >8</span
+                >
+                itens auditados neste ciclo
+              </div>
+              <div class="flex items-center gap-space-xs">
+                <button
+                  class="w-8 h-8 rounded-lg flex items-center justify-center text-outline-variant bg-surface-container-low cursor-not-allowed"
+                  disabled=""
+                  type="button"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >first_page</span
+                  >
+                </button>
+                <button
+                  class="w-8 h-8 rounded-lg flex items-center justify-center text-outline-variant bg-surface-container-low cursor-not-allowed"
+                  disabled=""
+                  type="button"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >chevron_left</span
+                  >
+                </button>
+                <div class="flex items-center gap-1 px-space-xs">
+                  <button
+                    class="w-8 h-8 rounded-lg flex items-center justify-center bg-primary text-on-primary font-numeric-badge text-caption font-semibold shadow-sm"
+                    type="button"
+                  >
+                    1
+                  </button>
+                </div>
+                <button
+                  class="w-8 h-8 rounded-lg flex items-center justify-center text-outline-variant bg-surface-container-low cursor-not-allowed"
+                  disabled=""
+                  type="button"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >chevron_right</span
+                  >
+                </button>
+                <button
+                  class="w-8 h-8 rounded-lg flex items-center justify-center text-outline-variant bg-surface-container-low cursor-not-allowed"
+                  disabled=""
+                  type="button"
+                >
+                  <span class="material-symbols-outlined text-[18px]"
+                    >last_page</span
+                  >
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+            <div
+              class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-start gap-space-md"
+            >
+              <div
+                class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0"
+              >
+                <span class="material-symbols-outlined text-[22px]"
+                  >assignment_turned_in</span
+                >
+              </div>
+              <div class="flex flex-col">
+                <span class="font-headline-sm text-body-md text-on-surface"
+                  >Auditoria de Equilíbrio</span
+                >
+                <p
+                  class="font-caption text-caption text-on-surface-variant mt-0.5"
+                >
+                  Saldo inicial + entradas líquidas conferem 100% com o total
+                  físico apurado.
+                </p>
+              </div>
+            </div>
+            <div
+              class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-start gap-space-md"
+            >
+              <div
+                class="w-10 h-10 rounded-lg bg-secondary-container/40 flex items-center justify-center text-secondary shrink-0"
+              >
+                <span class="material-symbols-outlined text-[22px]"
+                  >local_shipping</span
+                >
+              </div>
+              <div class="flex flex-col">
+                <span class="font-headline-sm text-body-md text-on-surface"
+                  >Maior Rotação</span
+                >
+                <p
+                  class="font-caption text-caption text-on-surface-variant mt-0.5"
+                >
+                  <span class="font-semibold text-on-surface">REV-DESP-02</span>
+                  obteve maior saída percentual (90% do volume recebido).
+                </p>
+              </div>
+            </div>
+            <div
+              class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-start gap-space-md"
+            >
+              <div
+                class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant shrink-0"
+              >
+                <span class="material-symbols-outlined text-[22px]"
+                  >lock_clock</span
+                >
+              </div>
+              <div class="flex flex-col">
+                <span class="font-headline-sm text-body-md text-on-surface"
+                  >Fecho Contábil</span
+                >
+                <p
+                  class="font-caption text-caption text-on-surface-variant mt-0.5"
+                >
+                  O relatório foi homologado pelo servo de publicações e está
+                  pronto para arquivamento.
+                </p>
+              </div>
+            </div>
+          </div>
+          <script>
+            (function () {
+              const toggleBtn = document.getElementById("export-toggle-btn");
+              const exportMenu = document.getElementById("export-menu");
+
+              if (toggleBtn && exportMenu) {
+                toggleBtn.addEventListener("click", (e) => {
+                  e.stopPropagation();
+                  exportMenu.classList.toggle("hidden");
+                });
+
+                document.addEventListener("click", () => {
+                  if (!exportMenu.classList.contains("hidden")) {
+                    exportMenu.classList.add("hidden");
+                  }
+                });
+              }
+
+              const btnGen = document.getElementById("btn-generate");
+              if (btnGen) {
+                btnGen.addEventListener("click", function () {
+                  const originalHTML = this.innerHTML;
+                  this.innerHTML =
+                    '<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span><span>Atualizando...</span>';
+                  setTimeout(() => {
+                    this.innerHTML = originalHTML;
+                  }, 450);
+                });
+              }
+            })();
+          </script>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

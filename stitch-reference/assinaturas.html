@@ -1,0 +1,1104 @@
+<!doctype html>
+
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @layer base {
+        html,
+        body {
+          margin: 0;
+          padding: 0;
+        }
+        body {
+          overscroll-behavior: none;
+        }
+        main > :first-child {
+          margin-top: 0 !important;
+        }
+        main > :last-child {
+          margin-bottom: 0 !important;
+        }
+      }
+      ::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary-container": "#f4fffb",
+              "secondary-fixed": "#9cf2e8",
+              "tertiary-fixed": "#71f8e4",
+              "surface-container-highest": "#dae2fd",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-fixed-variant": "#00504a",
+              "inverse-primary": "#6bd8cb",
+              "inverse-on-surface": "#eef0ff",
+              "surface-tint": "#006a61",
+              "on-background": "#131b2e",
+              "surface-bright": "#faf8ff",
+              "surface-container": "#eaedff",
+              "outline-variant": "#bcc9c6",
+              "primary-container": "#008378",
+              outline: "#6d7a77",
+              "on-tertiary-fixed": "#00201c",
+              "on-secondary-container": "#006f67",
+              primary: "#00685f",
+              "on-surface-variant": "#3d4947",
+              "on-error": "#ffffff",
+              tertiary: "#00685d",
+              "on-error-container": "#93000a",
+              "secondary-container": "#99efe5",
+              "on-surface": "#131b2e",
+              "on-tertiary": "#ffffff",
+              "surface-dim": "#d2d9f4",
+              "on-tertiary-fixed-variant": "#005048",
+              "on-secondary-fixed": "#00201d",
+              "inverse-surface": "#283044",
+              background: "#faf8ff",
+              "surface-variant": "#dae2fd",
+              "surface-container-high": "#e2e7ff",
+              "secondary-fixed-dim": "#80d5cb",
+              "tertiary-fixed-dim": "#4fdbc8",
+              "primary-fixed": "#89f5e7",
+              "error-container": "#ffdad6",
+              "primary-fixed-dim": "#6bd8cb",
+              "surface-container-low": "#f2f3ff",
+              secondary: "#006a63",
+              error: "#ba1a1a",
+              surface: "#faf8ff",
+              "tertiary-container": "#008376",
+              "on-primary-fixed-variant": "#005049",
+              "on-primary-fixed": "#00201d",
+              "on-primary": "#ffffff",
+              "on-secondary": "#ffffff",
+              "on-primary-container": "#f4fffc",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              "space-md": "0.75rem",
+              gutter: "1rem",
+              "space-sm": "0.5rem",
+              "space-xl": "2rem",
+              "margin-mobile": "1rem",
+              margin: "1.5rem",
+              "space-lg": "1.25rem",
+              "gutter-compact": "0.75rem",
+              "space-xs": "0.25rem",
+            },
+            fontFamily: {
+              "numeric-table": ["JetBrains Mono"],
+              "headline-xl": ["Inter"],
+              "body-lg": ["Inter"],
+              "body-md": ["Inter"],
+              "headline-lg": ["Inter"],
+              "table-header": ["Inter"],
+              caption: ["Inter"],
+              "numeric-badge": ["JetBrains Mono"],
+              "body-sm": ["Inter"],
+              "headline-sm": ["Inter"],
+              "headline-md": ["Inter"],
+            },
+            fontSize: {
+              "numeric-table": [
+                "13px",
+                {
+                  lineHeight: "18px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "500",
+                },
+              ],
+              "headline-xl": [
+                "28px",
+                {
+                  lineHeight: "36px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+              "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+              "headline-lg": [
+                "22px",
+                {
+                  lineHeight: "28px",
+                  letterSpacing: "-0.015em",
+                  fontWeight: "600",
+                },
+              ],
+              "table-header": [
+                "11px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.04em",
+                  fontWeight: "600",
+                },
+              ],
+              caption: [
+                "11px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.02em",
+                  fontWeight: "500",
+                },
+              ],
+              "numeric-badge": [
+                "11px",
+                { lineHeight: "14px", fontWeight: "600" },
+              ],
+              "body-sm": ["13px", { lineHeight: "18px", fontWeight: "400" }],
+              "headline-sm": [
+                "15px",
+                { lineHeight: "20px", fontWeight: "600" },
+              ],
+              "headline-md": [
+                "18px",
+                {
+                  lineHeight: "24px",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "600",
+                },
+              ],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-surface font-body-md text-on-surface antialiased">
+    <aside
+      class="fixed left-0 top-0 h-screen w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between select-none"
+    >
+      <div class="flex flex-col flex-1 overflow-y-auto">
+        <div
+          class="h-14 px-margin flex items-center gap-space-sm bg-surface-container-low"
+        >
+          <div
+            class="w-7 h-7 rounded-lg bg-primary flex items-center justify-center"
+          >
+            <span class="material-symbols-outlined text-on-primary text-[18px]"
+              >menu_book</span
+            >
+          </div>
+          <div class="flex flex-col">
+            <span
+              class="font-headline-sm text-headline-sm text-on-surface leading-tight"
+              >Publicações</span
+            ><span
+              class="font-caption text-caption text-on-surface-variant leading-none"
+              >Gestão de Stock</span
+            >
+          </div>
+        </div>
+        <nav
+          class="flex-1 px-space-sm py-space-md flex flex-col gap-space-xs"
+          data-active-classes="bg-primary-container text-on-primary-container font-medium"
+        >
+          <a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="dashboard"
+            href="#"
+            >Dashboard</a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="catalogo"
+            href="#"
+            >Catálogo</a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="congregacoes"
+            href="#"
+            >Congregações</a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="movimentos"
+            href="#"
+            >Movimentos</a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="stock-atual"
+            href="#"
+            >Stock Atual</a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="pedidos-especiais"
+            href="#"
+            >Pedidos Especiais</a
+          ><a
+            aria-current="page"
+            class="flex items-center px-space-md py-space-sm rounded-lg transition-colors bg-primary-container text-on-primary-container font-medium"
+            data-path="assinaturas"
+            href="#"
+            >Assinaturas</a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="contagem-fisica"
+            href="#"
+            >Contagem Física</a
+          ><a
+            class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md"
+            data-path="relatorio-mensal"
+            href="#"
+            >Relatório Mensal</a
+          >
+        </nav>
+      </div>
+      <div class="p-space-sm bg-surface-container-low">
+        <a
+          class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors font-body-md text-body-md"
+          data-path="login"
+          href="#"
+          >Sair</a
+        >
+      </div>
+    </aside>
+    <div class="pl-64">
+      <header
+        class="fixed top-0 left-64 right-0 h-14 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-margin"
+      >
+        <div
+          class="flex items-center gap-space-sm bg-surface-container-lowest px-space-md py-space-xs rounded-lg shadow-[0_1px_4px_rgba(0,0,0,0.02)]"
+        >
+          <span class="material-symbols-outlined text-outline text-[18px]"
+            >search</span
+          ><input
+            class="bg-transparent font-body-sm text-body-sm text-on-surface placeholder:text-outline outline-none w-72"
+            placeholder="Pesquisar publicações, códigos... (Ctrl+K)"
+            type="text"
+          />
+        </div>
+        <div class="flex items-center gap-space-md">
+          <div class="flex items-center gap-space-xs">
+            <button
+              class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+              title="Sincronizar"
+            >
+              <span class="material-symbols-outlined text-[20px]"
+                >sync</span
+              ></button
+            ><button
+              class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+              title="Notificações"
+            >
+              <span class="material-symbols-outlined text-[20px]"
+                >notifications</span
+              >
+            </button>
+          </div>
+          <div class="h-4 w-[1px] bg-surface-container-highest"></div>
+          <div class="flex items-center gap-space-sm">
+            <div class="text-right hidden sm:block">
+              <div
+                class="font-body-sm text-body-sm font-semibold text-on-surface leading-tight"
+              >
+                Operador Central
+              </div>
+              <div class="font-caption text-caption text-on-surface-variant">
+                Depósito Principal
+              </div>
+            </div>
+            <div
+              class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"
+            >
+              <span
+                class="material-symbols-outlined text-on-primary text-[18px]"
+                >person</span
+              >
+            </div>
+          </div>
+        </div>
+      </header>
+      <main
+        class="relative pt-14 w-full px-margin py-margin bg-surface min-h-screen"
+      >
+        <div class="flex flex-col w-full">
+          <div
+            class="flex flex-col md:flex-row md:items-center justify-between gap-space-md mb-space-lg"
+          >
+            <div class="flex flex-col">
+              <h1
+                class="font-headline-xl text-headline-xl text-on-surface tracking-tight"
+              >
+                Assinaturas
+              </h1>
+              <p class="font-body-md text-body-md text-on-surface-variant">
+                Gestão de subscrições recorrentes de periódicos e remessas
+                programadas
+              </p>
+            </div>
+            <div class="flex items-center gap-space-sm">
+              <button
+                class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-lowest text-on-surface font-body-sm text-body-sm font-semibold shadow-sm hover:bg-surface-container-high transition-colors"
+                type="button"
+              >
+                <span
+                  class="material-symbols-outlined text-[18px] text-on-surface-variant"
+                  >tune</span
+                >
+                <span>Colunas</span>
+              </button>
+              <button
+                class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-lowest text-on-surface font-body-sm text-body-sm font-semibold shadow-sm hover:bg-surface-container-high transition-colors"
+                type="button"
+              >
+                <span
+                  class="material-symbols-outlined text-[18px] text-on-surface-variant"
+                  >download</span
+                >
+                <span>Exportar</span>
+              </button>
+              <button
+                class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-primary-container text-on-primary-container font-body-sm text-body-sm font-semibold shadow-sm hover:bg-primary hover:text-on-primary transition-all"
+                type="button"
+              >
+                <span class="material-symbols-outlined text-[18px]">add</span>
+                <span>+ Nova Assinatura</span>
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-space-md mb-space-lg">
+            <div
+              class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center justify-between"
+            >
+              <div class="flex flex-col">
+                <span
+                  class="font-caption text-caption text-on-surface-variant uppercase font-medium"
+                  >Total Ativo</span
+                >
+                <span
+                  class="font-headline-lg text-headline-lg text-on-surface mt-space-xs"
+                  >142</span
+                >
+                <span
+                  class="font-numeric-badge text-numeric-badge text-primary mt-space-xs"
+                  >+8 este mês</span
+                >
+              </div>
+              <div
+                class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary"
+              >
+                <span class="material-symbols-outlined text-[22px]"
+                  >auto_stories</span
+                >
+              </div>
+            </div>
+            <div
+              class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center justify-between"
+            >
+              <div class="flex flex-col">
+                <span
+                  class="font-caption text-caption text-on-surface-variant uppercase font-medium"
+                  >A Sentinela (Estudo)</span
+                >
+                <span
+                  class="font-headline-lg text-headline-lg text-on-surface mt-space-xs"
+                  >86</span
+                >
+                <span
+                  class="font-numeric-badge text-numeric-badge text-on-surface-variant mt-space-xs"
+                  >60.5% das cotas</span
+                >
+              </div>
+              <div
+                class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary"
+              >
+                <span class="material-symbols-outlined text-[22px]"
+                  >menu_book</span
+                >
+              </div>
+            </div>
+            <div
+              class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center justify-between"
+            >
+              <div class="flex flex-col">
+                <span
+                  class="font-caption text-caption text-on-surface-variant uppercase font-medium"
+                  >Despertai!</span
+                >
+                <span
+                  class="font-headline-lg text-headline-lg text-on-surface mt-space-xs"
+                  >43</span
+                >
+                <span
+                  class="font-numeric-badge text-numeric-badge text-on-surface-variant mt-space-xs"
+                  >30.2% das cotas</span
+                >
+              </div>
+              <div
+                class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary"
+              >
+                <span class="material-symbols-outlined text-[22px]"
+                  >import_contacts</span
+                >
+              </div>
+            </div>
+            <div
+              class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center justify-between"
+            >
+              <div class="flex flex-col">
+                <span
+                  class="font-caption text-caption text-on-surface-variant uppercase font-medium"
+                  >Edições Especiais</span
+                >
+                <span
+                  class="font-headline-lg text-headline-lg text-on-surface mt-space-xs"
+                  >13</span
+                >
+                <span
+                  class="font-numeric-badge text-numeric-badge text-tertiary mt-space-xs"
+                  >Letra Grande / Idiomas</span
+                >
+              </div>
+              <div
+                class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-tertiary"
+              >
+                <span class="material-symbols-outlined text-[22px]"
+                  >translate</span
+                >
+              </div>
+            </div>
+          </div>
+          <div
+            class="bg-surface-container-lowest rounded-xl shadow-sm mb-space-md p-space-sm flex flex-col md:flex-row items-center justify-between gap-space-sm"
+          >
+            <div class="flex items-center gap-space-sm w-full md:w-auto">
+              <div
+                class="flex items-center gap-space-xs bg-surface-container-low px-space-md py-space-xs rounded-lg w-full md:w-80"
+              >
+                <span class="material-symbols-outlined text-outline text-[18px]"
+                  >search</span
+                >
+                <input
+                  class="bg-transparent font-body-sm text-body-sm text-on-surface placeholder:text-outline outline-none w-full"
+                  placeholder="Filtrar por publicador ou periódico..."
+                  type="text"
+                />
+              </div>
+              <div
+                class="flex items-center gap-space-xs bg-surface-container-low px-space-md py-space-xs rounded-lg"
+              >
+                <span class="material-symbols-outlined text-outline text-[18px]"
+                  >filter_list</span
+                >
+                <select
+                  class="bg-transparent font-body-sm text-body-sm text-on-surface outline-none cursor-pointer"
+                >
+                  <option>Todos os Periódicos</option>
+                  <option>A Sentinela (Edição de Estudo)</option>
+                  <option>Despertai!</option>
+                  <option>A Sentinela (Letra Grande)</option>
+                  <option>A Sentinela em Espanhol</option>
+                </select>
+              </div>
+            </div>
+            <div
+              class="flex items-center gap-space-xs text-on-surface-variant font-caption text-caption"
+            >
+              <span
+                >A mostrar
+                <strong class="text-on-surface font-semibold">1-7</strong> de
+                142 registos</span
+              >
+            </div>
+          </div>
+          <div
+            class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden mb-space-xl"
+          >
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surface-container-low">
+                    <th
+                      class="py-space-sm px-space-md font-table-header text-table-header text-on-surface-variant uppercase tracking-wider"
+                    >
+                      Publicação
+                    </th>
+                    <th
+                      class="py-space-sm px-space-md font-table-header text-table-header text-on-surface-variant uppercase tracking-wider"
+                    >
+                      Publicador
+                    </th>
+                    <th
+                      class="py-space-sm px-space-md font-table-header text-table-header text-on-surface-variant uppercase tracking-wider text-right"
+                    >
+                      Quantidade
+                    </th>
+                    <th
+                      class="py-space-sm px-space-md font-table-header text-table-header text-on-surface-variant uppercase tracking-wider"
+                    >
+                      Data de Adesão
+                    </th>
+                    <th
+                      class="py-space-sm px-space-md font-table-header text-table-header text-on-surface-variant uppercase tracking-wider text-right"
+                    >
+                      Ações
+                    </th>
+                  </tr>
+                </thead>
+                <tbody
+                  class="divide-y divide-surface-container-low font-body-sm text-body-sm"
+                >
+                  <tr class="hover:bg-surface-container transition-colors">
+                    <td
+                      class="py-space-sm px-space-md text-on-surface font-medium"
+                    >
+                      <div class="flex items-center gap-space-sm">
+                        <span class="w-2 h-2 rounded-full bg-primary"></span>
+                        <span>A Sentinela (Edição de Estudo)</span>
+                      </div>
+                    </td>
+                    <td class="py-space-sm px-space-md text-on-surface">
+                      Manuel Antunes
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md font-numeric-table text-numeric-table text-on-surface text-right"
+                    >
+                      1 exemplar
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-on-surface-variant font-numeric-table text-numeric-table"
+                    >
+                      15 Jan 2025
+                    </td>
+                    <td class="py-space-sm px-space-md text-right">
+                      <div
+                        class="inline-flex items-center justify-end gap-space-xs"
+                      >
+                        <button
+                          class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+                          title="Editar"
+                          type="button"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >edit</span
+                          >
+                        </button>
+                        <button
+                          class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-error-container hover:text-error transition-colors"
+                          title="Apagar"
+                          type="button"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >delete</span
+                          >
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-container transition-colors">
+                    <td
+                      class="py-space-sm px-space-md text-on-surface font-medium"
+                    >
+                      <div class="flex items-center gap-space-sm">
+                        <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                        <span>Despertai!</span>
+                      </div>
+                    </td>
+                    <td class="py-space-sm px-space-md text-on-surface">
+                      Maria João Santos
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md font-numeric-table text-numeric-table text-on-surface text-right"
+                    >
+                      2 exemplares
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-on-surface-variant font-numeric-table text-numeric-table"
+                    >
+                      03 Mar 2025
+                    </td>
+                    <td class="py-space-sm px-space-md text-right">
+                      <div
+                        class="inline-flex items-center justify-end gap-space-xs"
+                      >
+                        <button
+                          class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+                          title="Editar"
+                          type="button"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >edit</span
+                          >
+                        </button>
+                        <button
+                          class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-error-container hover:text-error transition-colors"
+                          title="Apagar"
+                          type="button"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >delete</span
+                          >
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-container transition-colors">
+                    <td
+                      class="py-space-sm px-space-md text-on-surface font-medium"
+                    >
+                      <div class="flex items-center gap-space-sm">
+                        <span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                        <span>A Sentinela (Letra Grande)</span>
+                      </div>
+                    </td>
+                    <td class="py-space-sm px-space-md text-on-surface">
+                      Fernando Rocha
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md font-numeric-table text-numeric-table text-on-surface text-right"
+                    >
+                      1 exemplar
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-on-surface-variant font-numeric-table text-numeric-table"
+                    >
+                      20 Set 2025
+                    </td>
+                    <td class="py-space-sm px-space-md text-right">
+                      <div
+                        class="inline-flex items-center justify-end gap-space-xs"
+                      >
+                        <button
+                          class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+                          title="Editar"
+                          type="button"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >edit</span
+                          >
+                        </button>
+                        <button
+                          class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-error-container hover:text-error transition-colors"
+                          title="Apagar"
+                          type="button"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >delete</span
+                          >
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-container transition-colors">
+                    <td
+                      class="py-space-sm px-space-md text-on-surface font-medium"
+                    >
+                      <div class="flex items-center gap-space-sm">
+                        <span class="w-2 h-2 rounded-full bg-outline"></span>
+                        <span>A Sentinela em Espanhol</span>
+                      </div>
+                    </td>
+                    <td class="py-space-sm px-space-md text-on-surface">
+                      Beatriz Costa
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md font-numeric-table text-numeric-table text-on-surface text-right"
+                    >
+                      1 exemplar
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-on-surface-variant font-numeric-table text-numeric-table"
+                    >
+                      12 Jan 2026
+                    </td>
+                    <td class="py-space-sm px-space-md text-right">
+                      <div
+                        class="inline-flex items-center justify-end gap-space-xs"
+                      >
+                        <button
+                          class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+                          title="Editar"
+                          type="button"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >edit</span
+                          >
+                        </button>
+                        <button
+                          class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-error-container hover:text-error transition-colors"
+                          title="Apagar"
+                          type="button"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >delete</span
+                          >
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-container transition-colors">
+                    <td
+                      class="py-space-sm px-space-md text-on-surface font-medium"
+                    >
+                      <div class="flex items-center gap-space-sm">
+                        <span class="w-2 h-2 rounded-full bg-primary"></span>
+                        <span>A Sentinela (Edição de Estudo)</span>
+                      </div>
+                    </td>
+                    <td class="py-space-sm px-space-md text-on-surface">
+                      David Silva
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md font-numeric-table text-numeric-table text-on-surface text-right"
+                    >
+                      1 exemplar
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-on-surface-variant font-numeric-table text-numeric-table"
+                    >
+                      04 Fev 2026
+                    </td>
+                    <td class="py-space-sm px-space-md text-right">
+                      <div
+                        class="inline-flex items-center justify-end gap-space-xs"
+                      >
+                        <button
+                          class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+                          title="Editar"
+                          type="button"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >edit</span
+                          >
+                        </button>
+                        <button
+                          class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-error-container hover:text-error transition-colors"
+                          title="Apagar"
+                          type="button"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >delete</span
+                          >
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-surface-container transition-colors">
+                    <td
+                      class="py-space-sm px-space-md text-on-surface font-medium"
+                    >
+                      <div class="flex items-center gap-space-sm">
+                        <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                        <span>Despertai!</span>
+                      </div>
+                    </td>
+                    <td class="py-space-sm px-space-md text-on-surface">
+                      Helena Ramos
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md font-numeric-table text-numeric-table text-on-surface text-right"
+                    >
+                      3 exemplares
+                    </td>
+                    <td
+                      class="py-space-sm px-space-md text-on-surface-variant font-numeric-table text-numeric-table"
+                    >
+                      19 Fev 2026
+                    </td>
+                    <td class="py-space-sm px-space-md text-right">
+                      <div
+                        class="inline-flex items-center justify-end gap-space-xs"
+                      >
+                        <button
+                          class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+                          title="Editar"
+                          type="button"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >edit</span
+                          >
+                        </button>
+                        <button
+                          class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-error-container hover:text-error transition-colors"
+                          title="Apagar"
+                          type="button"
+                        >
+                          <span class="material-symbols-outlined text-[18px]"
+                            >delete</span
+                          >
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div
+              class="p-space-md bg-surface-container-low flex items-center justify-between"
+            >
+              <span class="font-caption text-caption text-on-surface-variant"
+                >Página 1 de 21</span
+              >
+              <div class="flex items-center gap-space-xs">
+                <button
+                  class="px-space-sm py-space-xs rounded-lg bg-surface-container-lowest text-on-surface-variant hover:text-on-surface text-caption font-medium shadow-sm transition-colors"
+                  disabled=""
+                  type="button"
+                >
+                  Anterior
+                </button>
+                <button
+                  class="px-space-sm py-space-xs rounded-lg bg-primary text-on-primary text-caption font-semibold shadow-sm"
+                  type="button"
+                >
+                  1
+                </button>
+                <button
+                  class="px-space-sm py-space-xs rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container text-caption font-medium shadow-sm transition-colors"
+                  type="button"
+                >
+                  2
+                </button>
+                <button
+                  class="px-space-sm py-space-xs rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container text-caption font-medium shadow-sm transition-colors"
+                  type="button"
+                >
+                  3
+                </button>
+                <button
+                  class="px-space-sm py-space-xs rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container text-caption font-medium shadow-sm transition-colors"
+                  type="button"
+                >
+                  Seguinte
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="fixed inset-0 z-50 flex items-center justify-center p-space-md bg-inverse-surface/40 backdrop-blur-sm transition-opacity"
+            id="modal-container"
+          >
+            <div
+              class="relative w-full max-w-lg bg-surface-container-lowest rounded-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-150"
+            >
+              <div
+                class="px-space-lg pt-space-lg pb-space-md bg-surface-container-low flex items-start justify-between"
+              >
+                <div class="flex flex-col">
+                  <div class="flex items-center gap-space-xs">
+                    <span
+                      class="material-symbols-outlined text-primary text-[20px]"
+                      >add_circle</span
+                    >
+                    <h2
+                      class="font-headline-md text-headline-md text-on-surface tracking-tight"
+                    >
+                      Nova Assinatura
+                    </h2>
+                  </div>
+                  <p
+                    class="font-caption text-caption text-on-surface-variant mt-space-xs"
+                  >
+                    Registar assinatura periódica para um publicador
+                  </p>
+                </div>
+                <button
+                  aria-label="Fechar"
+                  class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"
+                  onclick="
+                    document
+                      .getElementById('modal-container')
+                      .classList.add('hidden')
+                  "
+                  type="button"
+                >
+                  <span class="material-symbols-outlined text-[20px]"
+                    >close</span
+                  >
+                </button>
+              </div>
+              <form
+                class="p-space-lg flex flex-col gap-space-md bg-surface-container-lowest"
+              >
+                <div class="flex flex-col gap-space-xs">
+                  <label
+                    class="font-table-header text-table-header text-on-surface-variant uppercase"
+                    >Publicação *</label
+                  >
+                  <div class="relative">
+                    <select
+                      class="w-full h-10 px-space-md pr-8 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm outline-none cursor-pointer focus:bg-surface-container-lowest transition-colors appearance-none"
+                    >
+                      <option selected="" value="sentinela-publico">
+                        A Sentinela — Edição para o Público
+                      </option>
+                      <option value="sentinela-estudo">
+                        A Sentinela — Edição de Estudo
+                      </option>
+                      <option value="sentinela-lg">
+                        A Sentinela — Letra Grande
+                      </option>
+                      <option value="despertai">Despertai!</option>
+                      <option value="sentinela-espanhol">
+                        A Sentinela — Espanhol
+                      </option>
+                    </select>
+                    <span
+                      class="material-symbols-outlined absolute right-space-sm top-2.5 pointer-events-none text-outline text-[18px]"
+                      >expand_more</span
+                    >
+                  </div>
+                </div>
+                <div class="flex flex-col gap-space-xs">
+                  <label
+                    class="font-table-header text-table-header text-on-surface-variant uppercase"
+                    >Publicador *</label
+                  >
+                  <div class="relative flex items-center">
+                    <input
+                      class="w-full h-10 px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm outline-none focus:bg-surface-container-lowest transition-colors"
+                      placeholder="Nome do publicador..."
+                      type="text"
+                      value="Gonçalo Tavares"
+                    />
+                    <span
+                      class="material-symbols-outlined absolute right-space-sm text-outline text-[18px]"
+                      >person</span
+                    >
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+                  <div class="flex flex-col gap-space-xs">
+                    <label
+                      class="font-table-header text-table-header text-on-surface-variant uppercase"
+                      >Quantidade *</label
+                    >
+                    <div
+                      class="flex items-center h-10 rounded-lg bg-surface-container-low px-space-xs"
+                    >
+                      <button
+                        class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-bold select-none"
+                        onclick="const input = this.nextElementSibling; if(input.value &gt; 1) input.value--"
+                        type="button"
+                      >
+                        −
+                      </button>
+                      <input
+                        class="w-full bg-transparent text-center font-numeric-table text-numeric-table text-on-surface outline-none [appearance:textfield] [&amp;::-webkit-outer-spin-button]:appearance-none [&amp;::-webkit-inner-spin-button]:appearance-none"
+                        min="1"
+                        type="number"
+                        value="1"
+                      />
+                      <button
+                        class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-bold select-none"
+                        onclick="
+                          const input = this.previousElementSibling;
+                          input.value++;
+                        "
+                        type="button"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-space-xs">
+                    <label
+                      class="font-table-header text-table-header text-on-surface-variant uppercase"
+                      >Data de Adesão *</label
+                    >
+                    <div class="relative flex items-center">
+                      <input
+                        class="w-full h-10 px-space-md pr-8 rounded-lg bg-surface-container-low text-on-surface font-numeric-table text-numeric-table outline-none focus:bg-surface-container-lowest transition-colors"
+                        type="text"
+                        value="10/10/2026"
+                      />
+                      <span
+                        class="material-symbols-outlined absolute right-space-sm text-outline text-[18px] pointer-events-none"
+                        >calendar_today</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="mt-space-sm p-space-sm rounded-lg bg-surface-container flex items-start gap-space-xs"
+                >
+                  <span
+                    class="material-symbols-outlined text-primary text-[18px] mt-0.5"
+                    >info</span
+                  >
+                  <span
+                    class="font-caption text-caption text-on-surface-variant"
+                    >A assinatura entrará em vigor na próxima remessa mensal
+                    programada. As saídas serão computadas automaticamente no
+                    fecho de inventário.</span
+                  >
+                </div>
+              </form>
+              <div
+                class="px-space-lg py-space-md bg-surface-container-low flex items-center justify-end gap-space-sm"
+              >
+                <button
+                  class="px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface font-body-sm text-body-sm font-medium hover:bg-surface-container-high transition-colors"
+                  onclick="
+                    document
+                      .getElementById('modal-container')
+                      .classList.add('hidden')
+                  "
+                  type="button"
+                >
+                  Cancelar
+                </button>
+                <button
+                  class="px-space-md py-space-sm rounded-lg bg-primary-container text-on-primary-container font-body-sm text-body-sm font-semibold hover:bg-primary hover:text-on-primary transition-all shadow-sm"
+                  onclick="
+                    document
+                      .getElementById('modal-container')
+                      .classList.add('hidden')
+                  "
+                  type="button"
+                >
+                  Guardar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <script>
+          // Highlight "Assinaturas" in the existing sidebar if present in the shell
+          const currentNav = document.querySelector(
+            'nav a[data-path="assinaturas"]',
+          );
+          if (currentNav) {
+            document.querySelectorAll("nav a").forEach((el) => {
+              el.classList.remove(
+                "bg-primary-container",
+                "text-on-primary-container",
+                "font-medium",
+              );
+              el.classList.add("text-on-surface-variant");
+            });
+            currentNav.classList.add(
+              "bg-primary-container",
+              "text-on-primary-container",
+              "font-medium",
+            );
+            currentNav.classList.remove("text-on-surface-variant");
+          }
+        </script>
+      </main>
+    </div>
+  </body>
+</html>
