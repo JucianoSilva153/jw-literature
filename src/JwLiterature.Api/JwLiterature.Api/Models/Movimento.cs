@@ -12,6 +12,7 @@ public class Movimento
     public string? Publicador { get; set; }
     public int Quantidade { get; set; }
     public string? Observacoes { get; set; }
+    public OrigemMovimento? Origem { get; set; }
 
     public Publicacao Publicacao { get; set; } = null!;
     public Congregacao Congregacao { get; set; } = null!;

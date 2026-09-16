@@ -235,8 +235,8 @@ import { ConfirmDialogComponent } from '../../shared/components/confirm-dialog.c
           titulo="Eliminar assinatura"
           mensagem="Tem a certeza que pretende eliminar esta assinatura? As remessas futuras deixarão de ser contabilizadas."
           confirmText="Eliminar"
-          (confirmClicked)="confirmarEliminacao()"
-          (cancelClicked)="cancelEliminacao()" />
+          (confirm)="confirmarEliminacao()"
+          (cancel)="cancelEliminacao()" />
       }
     </div>
   `

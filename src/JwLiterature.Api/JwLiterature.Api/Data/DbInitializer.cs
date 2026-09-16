@@ -7,18 +7,30 @@ public static class DbInitializer
         if (db.Users.Any())
             return;
 
+        db.Users.Add(BuildAdmin(config));
+        db.SaveChanges();
+    }
+
+    public static void SeedRawAdmin(JwLiteratureDbContext db, IConfiguration config)
+    {
+        if (db.Users.Any())
+            return;
+
+        db.Users.Add(BuildAdmin(config));
+    }
+
+    private static Models.User BuildAdmin(IConfiguration config)
+    {
         var passwordHash = config["Auth:PasswordHash"];
         if (string.IsNullOrWhiteSpace(passwordHash))
             passwordHash = Services.PasswordHasher.Hash(config["Auth:Password"] ?? "admin");
 
-        db.Users.Add(new Models.User
+        return new Models.User
         {
             Id = Guid.NewGuid(),
             Username = config["Auth:Username"] ?? "admin",
             PasswordHash = passwordHash,
             CreatedAt = DateTime.UtcNow
-        });
-
-        db.SaveChanges();
+        };
     }
 }

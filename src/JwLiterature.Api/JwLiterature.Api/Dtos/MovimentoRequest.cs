@@ -11,4 +11,5 @@ public class MovimentoRequest
     public string? Publicador { get; set; }
     public int Quantidade { get; set; }
     public string? Observacoes { get; set; }
+    public OrigemMovimento? Origem { get; set; }
 }

@@ -96,7 +96,16 @@ interface StockRow extends StockItem {
               </select>
               <span class="material-symbols-outlined absolute right-2 top-2.5 pointer-events-none text-outline text-[18px]">expand_more</span>
             </div>
-            <div class="hidden xl:flex items-center bg-surface-container-low p-1 rounded-lg gap-0.5">
+            <div class="relative inline-block sm:hidden">
+              <select [formControl]="estadoMobileControl" class="appearance-none bg-surface-container-low text-on-surface font-body-sm text-body-sm pl-space-md pr-8 py-2 rounded-lg outline-none cursor-pointer hover:bg-surface-container-high transition-colors font-medium">
+                <option value="todos">Todos os estados</option>
+                <option value="baixo">Baixo</option>
+                <option value="normal">Normal</option>
+                <option value="excesso">Excesso</option>
+              </select>
+              <span class="material-symbols-outlined absolute right-2 top-2.5 pointer-events-none text-outline text-[18px]">expand_more</span>
+            </div>
+            <div class="hidden sm:flex items-center bg-surface-container-low p-1 rounded-lg gap-0.5">
               <button
                 class="px-2.5 py-1 rounded-md font-caption text-caption font-medium transition-colors"
                 [class.bg-surface-container-lowest]="estadoControl() === 'todos'"
@@ -234,10 +243,12 @@ export class StockComponent {
   searchControl = new FormControl('');
   categoriaControl = new FormControl('');
   idiomaControl = new FormControl('');
+  estadoMobileControl = new FormControl<EstadoFiltro>('todos');
   private estadoFiltro = signal<EstadoFiltro>('todos');
 
   constructor() {
     this.catService.getAll().subscribe(cats => this.categorias.set(cats));
+    this.estadoMobileControl.valueChanges.subscribe(e => this.setEstado(e ?? 'todos'));
     this.load();
   }
 
@@ -267,6 +278,9 @@ export class StockComponent {
 
   setEstado(e: EstadoFiltro) {
     this.estadoFiltro.set(e);
+    if (this.estadoMobileControl.value !== e) {
+      this.estadoMobileControl.setValue(e, { emitEvent: false });
+    }
   }
 
   estado(row: StockRow): 'baixo' | 'normal' | 'excesso' {

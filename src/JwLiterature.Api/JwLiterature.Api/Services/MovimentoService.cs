@@ -49,8 +49,18 @@ public class MovimentoService
 
     public async Task<MovimentoResponse> CreateAsync(MovimentoRequest request)
     {
-        if (request.Quantidade <= 0)
+        if (request.Tipo == TipoMovimento.Ajuste)
+        {
+            if (request.Quantidade == 0)
+                throw new InvalidOperationException("Quantidade do ajuste deve ser diferente de zero.");
+        }
+        else if (request.Quantidade <= 0)
+        {
             throw new InvalidOperationException("Quantidade deve ser maior que zero.");
+        }
+
+        if (request.Tipo == TipoMovimento.SaidaPublicador && request.Origem is null)
+            throw new InvalidOperationException("Origem e obrigatoria para SaidaPublicador.");
 
         var pubExists = await _db.Publicacoes.AnyAsync(p => p.Id == request.PublicacaoId);
         if (!pubExists)
@@ -72,7 +82,8 @@ public class MovimentoService
             CongregacaoId = request.CongregacaoId,
             Publicador = request.Publicador?.Trim(),
             Quantidade = request.Quantidade,
-            Observacoes = request.Observacoes?.Trim()
+            Observacoes = request.Observacoes?.Trim(),
+            Origem = request.Origem
         };
 
         _db.Movimentos.Add(entity);
@@ -97,12 +108,11 @@ public class MovimentoService
             .Where(m => m.PublicacaoId == publicacaoId)
             .ToListAsync();
 
-        var entradas = movimentos.Where(m => m.Tipo == TipoMovimento.Entrada).Sum(m => m.Quantidade);
-        var saidas = movimentos.Where(m => m.Tipo == TipoMovimento.SaidaPublicador
-                                         || m.Tipo == TipoMovimento.SaidaUsoGeral
-                                         || m.Tipo == TipoMovimento.Cedencia).Sum(m => m.Quantidade);
-
-        return entradas - saidas;
+        return movimentos
+            .Where(m => m.Tipo == TipoMovimento.Entrada).Sum(m => m.Quantidade)
+            + movimentos.Where(m => m.Tipo == TipoMovimento.Ajuste).Sum(m => m.Quantidade)
+            - movimentos.Where(m => m.Tipo == TipoMovimento.SaidaPublicador
+                                  || m.Tipo == TipoMovimento.Cedencia).Sum(m => m.Quantidade);
     }
 
     private static MovimentoResponse ToResponse(Movimento m) => new()
@@ -116,6 +126,7 @@ public class MovimentoService
         CongregacaoNome = m.Congregacao.Nome,
         Publicador = m.Publicador,
         Quantidade = m.Quantidade,
-        Observacoes = m.Observacoes
+        Observacoes = m.Observacoes,
+        Origem = m.Origem
     };
 }

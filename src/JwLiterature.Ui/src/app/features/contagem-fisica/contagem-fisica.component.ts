@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ContagemService, ContagemFisica } from '../../core/services/contagem.service';
 import { PublicacaoService, Publicacao } from '../../core/services/publicacao.service';
+import { CongregacaoService, Congregacao } from '../../core/services/congregacao.service';
 import { StockService, StockItem } from '../../core/services/stock.service';
 import { NotificationService } from '../../core/services/notification.service';
 import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner.component';
@@ -73,6 +74,26 @@ const POR_PAGINA = 5;
                     </div>
                     @if (form.controls.publicacaoId.touched && form.controls.publicacaoId.invalid) {
                       <span class="font-caption text-caption text-error">Selecione a publicação.</span>
+                    }
+                  </div>
+                  <div>
+                    <label class="block font-caption text-caption uppercase text-on-surface-variant mb-space-xs font-semibold" for="select-cong">
+                      Congregação <span class="text-error">*</span>
+                    </label>
+                    <div class="relative">
+                      <select
+                        formControlName="congregacaoId"
+                        id="select-cong"
+                        class="w-full h-10 px-space-md pr-10 bg-surface-container-low text-on-surface font-body-md text-body-md rounded-lg appearance-none outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20 transition-all cursor-pointer font-medium">
+                        <option value="" disabled>Selecione a congregação...</option>
+                        @for (c of congregacoes(); track c.id) {
+                          <option [value]="c.id">{{ c.nome }}</option>
+                        }
+                      </select>
+                      <span class="material-symbols-outlined absolute right-space-md top-2.5 pointer-events-none text-outline text-[20px]">expand_more</span>
+                    </div>
+                    @if (form.controls.congregacaoId.touched && form.controls.congregacaoId.invalid) {
+                      <span class="font-caption text-caption text-error">Selecione a congregação.</span>
                     }
                   </div>
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
@@ -286,11 +307,13 @@ export class ContagemFisicaComponent {
   private fb = inject(FormBuilder);
   private service = inject(ContagemService);
   private pubService = inject(PublicacaoService);
+  private congService = inject(CongregacaoService);
   private stockService = inject(StockService);
   private notify = inject(NotificationService);
 
   contagens = signal<ContagemFisica[]>([]);
   publicacoes = signal<Publicacao[]>([]);
+  congregacoes = signal<Congregacao[]>([]);
   stocks = signal<Map<string, StockItem>>(new Map());
   loading = signal(true);
   saving = signal(false);
@@ -298,6 +321,7 @@ export class ContagemFisicaComponent {
 
   form = this.fb.group({
     publicacaoId: ['', Validators.required],
+    congregacaoId: ['', Validators.required],
     quantidadeContada: [0, [Validators.required, Validators.min(0)]],
     data: [todayIso(), Validators.required],
   });
@@ -407,6 +431,12 @@ export class ContagemFisicaComponent {
     this.pubService.getAll().subscribe(pubs => {
       this.publicacoes.set(pubs);
     });
+    this.congService.getAll().subscribe(congs => {
+      this.congregacoes.set(congs);
+      if (congs.length && !this.form.controls.congregacaoId.value) {
+        this.form.controls.congregacaoId.setValue(congs[0].id);
+      }
+    });
     this.form.controls.publicacaoId.valueChanges.subscribe(id => {
       if (id) {
         const stock = this.stocks().get(id)?.stockAtual ?? 0;
@@ -461,6 +491,7 @@ export class ContagemFisicaComponent {
     this.service.create({
       data: v.data!,
       publicacaoId: v.publicacaoId!,
+      congregacaoId: v.congregacaoId!,
       quantidadeContada: v.quantidadeContada!,
     }).subscribe({
       next: () => {

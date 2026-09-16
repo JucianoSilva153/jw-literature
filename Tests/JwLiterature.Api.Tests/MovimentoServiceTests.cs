@@ -20,7 +20,7 @@ public class MovimentoServiceTests
 
         var stock = await service.CalcularStockAsync(pub);
 
-        Assert.Equal(70, stock);
+        Assert.Equal(80, stock);
     }
 
     [Fact]

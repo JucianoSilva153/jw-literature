@@ -23,6 +23,9 @@ obj/
 *.db-shm
 *.db-wal
 
+## Backups
+backups/
+
 ## Docker
 docker-compose.override.yml
 

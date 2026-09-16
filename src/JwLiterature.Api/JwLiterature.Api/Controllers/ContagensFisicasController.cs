@@ -17,10 +17,11 @@ public class ContagensFisicasController : ControllerBase
     [HttpGet]
     [AllowAnonymous]
     public async Task<ActionResult<List<ContagemFisicaResponse>>> GetAll(
+        [FromQuery] Guid? congregacaoId,
         [FromQuery] Guid? publicacaoId,
         [FromQuery] DateTime? de,
         [FromQuery] DateTime? ate)
-        => Ok(await _service.GetAllAsync(publicacaoId, de, ate));
+        => Ok(await _service.GetAllAsync(congregacaoId, publicacaoId, de, ate));
 
     [HttpGet("{id:guid}")]
     [AllowAnonymous]

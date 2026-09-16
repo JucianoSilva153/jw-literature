@@ -2,7 +2,9 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
-export type TipoMovimento = 'Entrada' | 'SaidaPublicador' | 'SaidaUsoGeral' | 'Cedencia';
+export type TipoMovimento = 'Entrada' | 'SaidaPublicador' | 'SaidaUsoGeral' | 'Cedencia' | 'Ajuste';
+
+export type OrigemMovimento = 'Deposito' | 'Balcao';
 
 export interface Movimento {
   id: string;
@@ -15,6 +17,8 @@ export interface Movimento {
   publicador: string | null;
   quantidade: number;
   observacoes: string | null;
+  origem: OrigemMovimento | null;
+  origemLabel: string;
 }
 
 export interface MovimentoRequest {
@@ -24,6 +28,7 @@ export interface MovimentoRequest {
   congregacaoId: string;
   publicador?: string;
   quantidade: number;
+  origem?: OrigemMovimento;
   observacoes?: string;
 }
 

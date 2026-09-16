@@ -22,9 +22,7 @@ import { NotificationService } from '../../core/services/notification.service';
                   <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1">menu_book</span>
                 </div>
                 <div class="flex flex-col gap-1">
-                  <span class="font-caption text-caption text-outline tracking-wider uppercase font-semibold">Acesso Interno</span>
-                  <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Gestão de Inventário</h1>
-                  <p class="font-body-sm text-body-sm text-on-surface-variant">Publicações &amp; Logística Editorial</p>
+                  <span class="font-caption text-caption text-outline tracking-wider uppercase font-semibold">JW Literature</span>
                 </div>
               </div>
               <!-- Form -->
@@ -32,7 +30,6 @@ import { NotificationService } from '../../core/services/notification.service';
                 <div class="flex flex-col gap-1.5">
                   <label class="font-table-header text-table-header text-on-surface-variant flex items-center justify-between" for="username">
                     <span>Utilizador</span>
-                    <span class="font-caption text-caption text-outline">ID Operacional</span>
                   </label>
                   <div class="relative flex items-center">
                     <span class="material-symbols-outlined absolute left-3 text-outline text-lg pointer-events-none">badge</span>
@@ -48,7 +45,6 @@ import { NotificationService } from '../../core/services/notification.service';
                 <div class="flex flex-col gap-1.5">
                   <label class="font-table-header text-table-header text-on-surface-variant flex items-center justify-between" for="password">
                     <span>Password</span>
-                    <span class="font-caption text-caption text-outline">Código de Acesso</span>
                   </label>
                   <div class="relative flex items-center">
                     <span class="material-symbols-outlined absolute left-3 text-outline text-lg pointer-events-none">lock</span>
@@ -72,7 +68,7 @@ import { NotificationService } from '../../core/services/notification.service';
                   @if (loading) {
                     <span class="material-symbols-outlined text-lg animate-spin">progress_activity</span>
                   }
-                  <span>{{ loading ? 'A autenticar...' : 'Entrar no Sistema' }}</span>
+                  <span>{{ loading ? 'A autenticar...' : 'Entrar' }}</span>
                   @if (!loading) {
                     <span class="material-symbols-outlined text-lg">arrow_forward</span>
                   }
@@ -92,17 +88,16 @@ import { NotificationService } from '../../core/services/notification.service';
               </form>
               <!-- Footer -->
               <div class="flex items-center justify-between pt-3 text-outline">
-                <div class="flex items-center gap-1.5">
+                <!-- <div class="flex items-center gap-1.5">
                   <span class="w-2 h-2 rounded-full bg-tertiary"></span>
                   <span class="font-caption text-caption">Nó Central: Online</span>
                 </div>
-                <span class="font-numeric-badge text-numeric-badge">v1.0.0</span>
+                <span class="font-numeric-badge text-numeric-badge">v1.0.0</span> -->
               </div>
             </div>
             <div class="text-center mt-4">
               <p class="font-caption text-caption text-outline flex items-center justify-center gap-1">
-                <span class="material-symbols-outlined text-xs">verified_user</span>
-                Sessão cifrada ponto a ponto (AES-256)
+                Aplicativo NÃO OFFICIAL para suporte as Testemunhas de Jeová.
               </p>
             </div>
           </div>

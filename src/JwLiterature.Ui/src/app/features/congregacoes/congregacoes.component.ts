@@ -12,7 +12,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
   imports: [ReactiveFormsModule, ModalComponent, ConfirmDialogComponent, LoadingSpinnerComponent],
   template: `
     <div class="max-w-4xl mx-auto w-full pb-space-xl">
-      <div class="flex items-center justify-between">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
         <div class="flex flex-col">
           <div class="flex items-center gap-space-md">
             <span class="inline-flex items-center px-space-md py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-numeric-badge text-[10px] uppercase tracking-wide">
@@ -23,7 +23,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
           <p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Gestão de congregações locais atendidas pelo depósito</p>
         </div>
         <button
-          class="inline-flex items-center justify-center gap-space-xs px-space-lg py-2.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary hover:text-on-primary-container font-headline-sm text-headline-sm shadow-md transition-all active:scale-[0.98] cursor-pointer"
+          class="inline-flex items-center justify-center gap-space-xs px-space-lg py-2.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary hover:text-on-primary-container font-headline-sm text-headline-sm shadow-md transition-all active:scale-[0.98] cursor-pointer self-start sm:self-auto"
           type="button"
           (click)="openCreate()">
           <span class="material-symbols-outlined text-[19px]">add</span>

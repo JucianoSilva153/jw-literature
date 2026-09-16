@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MovimentoService, TipoMovimento } from '../../core/services/movimento.service';
+import { MovimentoService, TipoMovimento, OrigemMovimento } from '../../core/services/movimento.service';
 import { PublicacaoService, Publicacao } from '../../core/services/publicacao.service';
 import { CongregacaoService } from '../../core/services/congregacao.service';
 import { StockService, StockItem } from '../../core/services/stock.service';
@@ -248,6 +248,30 @@ const TIPOS: TipoOption[] = [
                 }
                 <p class="font-caption text-caption text-on-surface-variant">Nome do publicador ou servo que recebe a publicação</p>
               </div>
+              <div class="space-y-1.5">
+                <label class="block font-headline-sm text-headline-sm text-on-surface" for="input-origem">
+                  Origem da Saída <span class="text-error">*</span>
+                </label>
+                <div class="relative">
+                  <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-on-surface-variant">
+                    <span class="material-symbols-outlined text-[18px]">warehouse</span>
+                  </span>
+                  <select
+                    id="input-origem"
+                    formControlName="origem"
+                    class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md rounded-lg pl-10 pr-10 py-2 outline-none focus:ring-2 focus:ring-primary/20 transition-all appearance-none cursor-pointer">
+                    <option value="" disabled>De onde sai o stock...</option>
+                    <option value="Deposito">Depósito</option>
+                    <option value="Balcao">Balcão</option>
+                  </select>
+                  <span class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-outline">
+                    <span class="material-symbols-outlined text-[20px]">expand_more</span>
+                  </span>
+                </div>
+                @if (form.controls.origem.invalid && form.controls.origem.touched) {
+                  <span class="font-caption text-caption text-error">Indique a origem (Depósito ou Balcão).</span>
+                }
+              </div>
             </div>
           }
 
@@ -322,6 +346,7 @@ export class NovoMovimentoComponent {
     quantidade: [1, [Validators.required, Validators.min(1)]],
     congregacaoId: ['', Validators.required],
     publicador: [''],
+    origem: [''],
     observacoes: [''],
   });
 
@@ -357,10 +382,14 @@ export class NovoMovimentoComponent {
     this.form.controls.tipo.setValue(t);
     if (t !== 'SaidaPublicador') {
       this.form.controls.publicador.clearValidators();
+      this.form.controls.origem.clearValidators();
+      this.form.controls.origem.setValue('');
     } else {
       this.form.controls.publicador.setValidators([Validators.required]);
+      this.form.controls.origem.setValidators([Validators.required]);
     }
     this.form.controls.publicador.updateValueAndValidity();
+    this.form.controls.origem.updateValueAndValidity();
     this.validateQty();
   }
 
@@ -410,6 +439,7 @@ export class NovoMovimentoComponent {
       congregacaoId: v.congregacaoId!,
       publicador: v.publicador?.trim() || undefined,
       quantidade: v.quantidade!,
+      origem: (v.origem as OrigemMovimento) || undefined,
       observacoes: v.observacoes?.trim() || undefined,
     }).subscribe({
       next: () => {

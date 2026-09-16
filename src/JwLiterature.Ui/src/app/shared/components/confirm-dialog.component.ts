@@ -1,4 +1,4 @@
-import { Component, inject, output } from '@angular/core';
+import { Component, inject, input, output } from '@angular/core';
 
 @Component({
   selector: 'app-confirm-dialog',
@@ -12,9 +12,9 @@ import { Component, inject, output } from '@angular/core';
             <span class="material-symbols-outlined text-error text-[22px]">delete</span>
           </div>
           <div class="flex flex-col gap-0.5 pt-0.5">
-            <h3 class="font-headline-md text-headline-md text-on-surface">Confirmar eliminação</h3>
+            <h3 class="font-headline-md text-headline-md text-on-surface">{{ titulo() }}</h3>
             <p class="font-body-md text-body-md text-on-surface-variant">
-              Tem a certeza que pretende apagar este registo? Esta ação não pode ser desfeita.
+              {{ mensagem() }}
             </p>
           </div>
         </div>
@@ -27,7 +27,7 @@ import { Component, inject, output } from '@angular/core';
           <button
             class="h-10 px-space-lg rounded-lg bg-error text-on-error font-headline-sm text-headline-sm hover:bg-on-error-container transition-colors"
             (click)="confirmClicked()">
-            Apagar
+            {{ confirmText() }}
           </button>
         </div>
       </div>
@@ -35,6 +35,10 @@ import { Component, inject, output } from '@angular/core';
   `
 })
 export class ConfirmDialogComponent {
+  titulo = input('Confirmar eliminação');
+  mensagem = input('Tem a certeza que pretende apagar este registo? Esta ação não pode ser desfeita.');
+  confirmText = input('Apagar');
+
   confirm = output<void>();
   cancel = output<void>();
 

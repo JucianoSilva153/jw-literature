@@ -232,8 +232,8 @@ const ORDEM_ESTADOS: Record<EstadoPedido, EstadoPedido | null> = {
           titulo="Eliminar pedido especial"
           mensagem="Tem a certeza que pretende eliminar este pedido? Esta ação não pode ser revertida."
           confirmText="Eliminar"
-          (confirmClicked)="confirmarEliminacao()"
-          (cancelClicked)="cancelEliminacao()" />
+          (confirm)="confirmarEliminacao()"
+          (cancel)="cancelEliminacao()" />
       }
     </div>
   `

@@ -45,13 +45,13 @@ public class RelatorioMensalServiceTests
         Assert.Equal(10, item.SaidasPublicador);
         Assert.Equal(5, item.SaidasUsoGeral);
         Assert.Equal(6, item.Cedencia);
-        Assert.Equal(21, item.SaidasTotal);
-        Assert.Equal(99, item.StockFinal);
+        Assert.Equal(16, item.SaidasTotal);
+        Assert.Equal(104, item.StockFinal);
 
         Assert.Equal(100, relatorio.TotalStockInicial);
         Assert.Equal(20, relatorio.TotalEntradas);
         Assert.Equal(21, relatorio.TotalSaidasPublicador + relatorio.TotalSaidasUsoGeral + relatorio.TotalCedencia);
-        Assert.Equal(99, relatorio.TotalStockFinal);
+        Assert.Equal(104, relatorio.TotalStockFinal);
     }
 
     [Fact]

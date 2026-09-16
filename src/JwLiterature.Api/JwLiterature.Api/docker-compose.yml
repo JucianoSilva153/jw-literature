@@ -1,18 +1,41 @@
 services:
+  db:
+    image: postgres:16-alpine
+    container_name: jwliterature-db
+    environment:
+      POSTGRES_USER: jwliterature
+      POSTGRES_PASSWORD: jwliterature
+      POSTGRES_DB: jwliterature
+    ports:
+      - "5432:5432"
+    volumes:
+      - jwliterature-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jwliterature"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
   jwliterature-api:
     build:
-      context: .
+      context: ../../..
       dockerfile: Dockerfile
     image: jwliterature-api:latest
     container_name: jwliterature-api
+    depends_on:
+      db:
+        condition: service_healthy
     ports:
       - "8080:8080"
     environment:
-      ASPNETCORE_ENVIRONMENT: Production
-      ConnectionStrings__DefaultConnection: "Data Source=/data/jwliterature.db"
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: "Host=db;Port=5432;Database=jwliterature;Username=jwliterature;Password=jwliterature"
+      Backup__Directory: "/data/backups"
     volumes:
       - jwliterature-data:/data
     restart: unless-stopped
 
 volumes:
+  jwliterature-pgdata:
   jwliterature-data:

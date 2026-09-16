@@ -22,9 +22,16 @@ public class StockService
 
         var stockAtual = movimentos
             .Where(m => m.Tipo == TipoMovimento.Entrada).Sum(m => m.Quantidade)
+            + movimentos.Where(m => m.Tipo == TipoMovimento.Ajuste).Sum(m => m.Quantidade)
             - movimentos.Where(m => m.Tipo == TipoMovimento.SaidaPublicador
-                                  || m.Tipo == TipoMovimento.SaidaUsoGeral
                                   || m.Tipo == TipoMovimento.Cedencia).Sum(m => m.Quantidade);
+
+        var stockBalcao = movimentos
+            .Where(m => m.Tipo == TipoMovimento.SaidaUsoGeral).Sum(m => m.Quantidade)
+            - movimentos.Where(m => m.Tipo == TipoMovimento.SaidaPublicador
+                                  && m.Origem == OrigemMovimento.Balcao).Sum(m => m.Quantidade);
+
+        var stockDeposito = stockAtual - stockBalcao;
 
         var agora = DateTime.UtcNow;
         var tresMesesAtras = agora.AddMonths(-3);
@@ -32,11 +39,15 @@ public class StockService
         var saidasUltimos3Meses = movimentos
             .Where(m => m.Data >= tresMesesAtras
                       && (m.Tipo == TipoMovimento.SaidaPublicador
-                       || m.Tipo == TipoMovimento.SaidaUsoGeral
                        || m.Tipo == TipoMovimento.Cedencia))
             .Sum(m => m.Quantidade);
 
-        var mediaMensal = saidasUltimos3Meses / 3.0;
+        var primeiroMovimento = movimentos.Count > 0 ? movimentos.Min(m => m.Data) : (DateTime?)null;
+        var mesesHistorico = primeiroMovimento is null
+            ? 1
+            : (agora.Year - primeiroMovimento.Value.Year) * 12 + (agora.Month - primeiroMovimento.Value.Month);
+        var divisorMedia = Math.Clamp(mesesHistorico, 1, 3);
+        var mediaMensal = saidasUltimos3Meses / (double)divisorMedia;
 
         double? cobertura;
         string? alerta;
@@ -53,7 +64,7 @@ public class StockService
         }
         else
         {
-            cobertura = mediaMensal > 0 ? stockAtual / mediaMensal : stockAtual > 0 ? 999.0 : 0;
+            cobertura = mediaMensal > 0 ? stockAtual / mediaMensal : null;
 
             if (stockAtual <= 0)
                 alerta = "Stock esgotado";
@@ -69,6 +80,8 @@ public class StockService
             PublicacaoNome = pub.Nome,
             Codigo = pub.Codigo,
             StockAtual = stockAtual,
+            SaldoBalcao = stockBalcao,
+            SaldoDeposito = stockDeposito,
             MediaMensalSaidas = pub.EhPeriodico ? 0 : Math.Round(mediaMensal, 2),
             CoberturaEmMeses = cobertura is null ? null : Math.Round(cobertura.Value, 1),
             Alerta = alerta,

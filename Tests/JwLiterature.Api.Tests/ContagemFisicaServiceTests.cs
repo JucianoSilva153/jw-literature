@@ -18,6 +18,7 @@ public class ContagemFisicaServiceTests
 
         var contagem = await service.CreateAsync(new ContagemFisicaRequest
         {
+            CongregacaoId = cong,
             Data = new DateTime(2026, 8, 10),
             PublicacaoId = pub,
             QuantidadeContada = 80
@@ -39,6 +40,7 @@ public class ContagemFisicaServiceTests
 
         var contagem = await service.CreateAsync(new ContagemFisicaRequest
         {
+            CongregacaoId = cong,
             Data = new DateTime(2026, 8, 10),
             PublicacaoId = pub,
             QuantidadeContada = 75
@@ -59,6 +61,7 @@ public class ContagemFisicaServiceTests
 
         var contagem = await service.CreateAsync(new ContagemFisicaRequest
         {
+            CongregacaoId = cong,
             Data = new DateTime(2026, 8, 5),
             PublicacaoId = pub,
             QuantidadeContada = 50
@@ -80,6 +83,7 @@ public class ContagemFisicaServiceTests
 
         await service.CreateAsync(new ContagemFisicaRequest
         {
+            CongregacaoId = cong,
             Data = new DateTime(2026, 8, 10),
             PublicacaoId = pub,
             QuantidadeContada = 75
@@ -87,18 +91,19 @@ public class ContagemFisicaServiceTests
 
         var movimentos = db.Db.Movimentos.Where(m => m.PublicacaoId == pub).ToList();
 
-        Assert.Equal(2, movimentos.Count);
+        Assert.Equal(3, movimentos.Count);
     }
 
     [Fact]
     public async Task Create_QuantidadeNegativa_Throws()
     {
         using var db = new TestDb();
-        var (pub, _) = db.SeedBase();
+        var (pub, cong) = db.SeedBase();
         var service = new ContagemFisicaService(db.Db);
 
         await Assert.ThrowsAsync<InvalidOperationException>(() => service.CreateAsync(new ContagemFisicaRequest
         {
+            CongregacaoId = cong,
             Data = new DateTime(2026, 8, 10),
             PublicacaoId = pub,
             QuantidadeContada = -1

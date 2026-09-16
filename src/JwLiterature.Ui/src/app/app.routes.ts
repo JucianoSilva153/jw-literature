@@ -23,6 +23,8 @@ export const routes: Routes = [
       { path: 'assinaturas', loadComponent: () => import('./features/assinaturas/assinaturas.component').then(m => m.AssinaturasComponent) },
       { path: 'contagem-fisica', loadComponent: () => import('./features/contagem-fisica/contagem-fisica.component').then(m => m.ContagemFisicaComponent) },
       { path: 'relatorio-mensal', loadComponent: () => import('./features/relatorio-mensal/relatorio-mensal.component').then(m => m.RelatorioMensalComponent) },
+      { path: 'backup', loadComponent: () => import('./features/backup/backup.component').then(m => m.BackupComponent) },
+      { path: 'categorias', loadComponent: () => import('./features/categorias/categorias.component').then(m => m.CategoriasComponent) },
     ]
   },
   { path: '**', redirectTo: '' }

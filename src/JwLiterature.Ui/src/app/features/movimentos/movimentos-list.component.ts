@@ -14,6 +14,7 @@ const TIPO_LABELS: Record<TipoMovimento, string> = {
   SaidaPublicador: 'Saída a Publicador',
   SaidaUsoGeral: 'Uso Geral',
   Cedencia: 'Cedência',
+  Ajuste: 'Ajuste',
 };
 
 const TIPO_ICONS: Record<TipoMovimento, string> = {
@@ -21,6 +22,7 @@ const TIPO_ICONS: Record<TipoMovimento, string> = {
   SaidaPublicador: 'person_check',
   SaidaUsoGeral: 'meeting_room',
   Cedencia: 'share_location',
+  Ajuste: 'tune',
 };
 
 @Component({
@@ -78,6 +80,7 @@ const TIPO_ICONS: Record<TipoMovimento, string> = {
               <option value="SaidaPublicador">Saída a Publicador</option>
               <option value="SaidaUsoGeral">Uso Geral</option>
               <option value="Cedencia">Cedência</option>
+              <option value="Ajuste">Ajuste</option>
             </select>
             <span class="material-symbols-outlined absolute right-2 top-2 text-outline pointer-events-none text-[18px]">expand_more</span>
           </div>
@@ -137,10 +140,10 @@ const TIPO_ICONS: Record<TipoMovimento, string> = {
                       <app-status-badge [text]="tipoLabel(m.tipo)" [variant]="tipoVariant(m.tipo)" />
                     </td>
                     <td class="py-3.5 px-4 text-right whitespace-nowrap">
-                      @if (isEntrada(m.tipo)) {
+                      @if (isEntrada(m.tipo) || (m.tipo === 'Ajuste' && m.quantidade >= 0)) {
                         <span class="font-numeric-table text-numeric-table font-semibold text-secondary px-2 py-0.5 rounded bg-secondary-container/40">+{{ m.quantidade }}</span>
                       } @else {
-                        <span class="font-numeric-table text-numeric-table font-semibold text-error px-2 py-0.5 rounded bg-error-container/40">-{{ m.quantidade }}</span>
+                        <span class="font-numeric-table text-numeric-table font-semibold text-error px-2 py-0.5 rounded bg-error-container/40">{{ m.tipo === 'Ajuste' ? m.quantidade : '-' + m.quantidade }}</span>
                       }
                     </td>
                     <td class="py-3.5 px-4">

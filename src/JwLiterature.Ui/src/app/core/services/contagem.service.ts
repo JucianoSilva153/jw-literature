@@ -7,6 +7,8 @@ export interface ContagemFisica {
   data: string;
   publicacaoId: string;
   publicacaoNome: string;
+  congregacaoId?: string;
+  congregacaoNome?: string;
   quantidadeContada: number;
   quantidadeCalculadaNoMomento: number;
   diferenca: number;
@@ -15,7 +17,9 @@ export interface ContagemFisica {
 export interface ContagemFisicaRequest {
   data: string;
   publicacaoId: string;
+  congregacaoId: string;
   quantidadeContada: number;
+  observacoes?: string;
 }
 
 @Injectable({ providedIn: 'root' })

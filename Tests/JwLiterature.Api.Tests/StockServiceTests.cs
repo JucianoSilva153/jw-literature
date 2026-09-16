@@ -30,7 +30,24 @@ public class StockServiceTests
     }
 
     [Fact]
-    public async Task GetStock_SemSaidasEComStock_Cobertura999SemAlerta()
+    public async Task GetStock_PoucoHistorico_DividePeloNumeroDeMesesDisponiveis()
+    {
+        using var db = new TestDb();
+        var (pub, cong) = db.SeedBase();
+        var service = new StockService(db.Db);
+
+        await db.AdicionarMovimentoAsync(pub, cong, TipoMovimento.Entrada, 20, Agora.AddMonths(-1));
+        await db.AdicionarMovimentoAsync(pub, cong, TipoMovimento.SaidaPublicador, 6, Agora.AddDays(-10), "Ana");
+
+        var stock = await service.GetStockAsync(pub);
+
+        Assert.NotNull(stock);
+        Assert.Equal(14, stock.StockAtual);
+        Assert.Equal(6.0, stock.MediaMensalSaidas);
+    }
+
+    [Fact]
+    public async Task GetStock_SemSaidasEComStock_CoberturaIndefinidaSemAlerta()
     {
         using var db = new TestDb();
         var (pub, cong) = db.SeedBase();
@@ -42,8 +59,8 @@ public class StockServiceTests
 
         Assert.NotNull(stock);
         Assert.Equal(100, stock.StockAtual);
-        Assert.Equal(999.0, stock.CoberturaEmMeses!.Value);
-        Assert.Equal("Excesso de stock (cobertura > 3 meses)", stock.Alerta);
+        Assert.Null(stock.CoberturaEmMeses);
+        Assert.Null(stock.Alerta);
     }
 
     [Fact]

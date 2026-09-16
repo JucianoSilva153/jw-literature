@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, ActivatedRoute } from '@angular/router';
 import { ReactiveFormsModule, FormControl } from '@angular/forms';
 import { PublicacaoService, Publicacao } from '../../core/services/publicacao.service';
 import { CategoriaService } from '../../core/services/categoria.service';
@@ -55,8 +55,9 @@ import { ConfirmDialogComponent } from '../../shared/components/confirm-dialog.c
       @if (loading()) {
         <app-loading-spinner />
       } @else {
-        <div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
-          <table class="w-full">
+        <div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-x-auto">
+          <div class="min-w-[720px]">
+            <table class="w-full">
             <thead>
               <tr class="bg-surface-container-low">
                 <th class="font-table-header text-table-header text-on-surface-variant uppercase tracking-wider text-left px-space-lg py-space-sm">Código</th>
@@ -106,6 +107,7 @@ import { ConfirmDialogComponent } from '../../shared/components/confirm-dialog.c
               }
             </tbody>
           </table>
+          </div>
         </div>
       }
     </div>
@@ -119,6 +121,7 @@ export class CatalogoListComponent {
   private pubService = inject(PublicacaoService);
   private catService = inject(CategoriaService);
   private notify = inject(NotificationService);
+  private route = inject(ActivatedRoute);
 
   publicacoes = signal<Publicacao[]>([]);
   categorias = signal<{ id: string; nome: string }[]>([]);
@@ -131,6 +134,12 @@ export class CatalogoListComponent {
   idiomaControl = new FormControl('');
 
   constructor() {
+    this.route.queryParamMap.subscribe(params => {
+      const q = params.get('q');
+      if (q !== null) {
+        this.searchControl.setValue(q, { emitEvent: false });
+      }
+    });
     this.load();
   }
 

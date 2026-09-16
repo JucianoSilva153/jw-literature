@@ -14,4 +14,12 @@ public class MovimentoResponse
     public string? Publicador { get; set; }
     public int Quantidade { get; set; }
     public string? Observacoes { get; set; }
+    public OrigemMovimento? Origem { get; set; }
+
+    public string OrigemLabel => Origem switch
+    {
+        OrigemMovimento.Deposito => "Depósito",
+        OrigemMovimento.Balcao => "Balcão",
+        _ => string.Empty
+    };
 }
