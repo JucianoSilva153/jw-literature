@@ -28,6 +28,7 @@ import psycopg2
 
 SQLITE_PATH = os.environ.get("SQLITE_PATH", "/source/jwliterature.db")
 DATABASE_URL = os.environ.get("DATABASE_URL")
+RESET_TARGET = os.environ.get("RESET_TARGET", "").strip().lower() in ("1", "true", "yes", "sim")
 
 # Ordem de insercao que respeita as foreign keys.
 TABLES = [
@@ -92,6 +93,13 @@ def main():
         "FROM information_schema.columns WHERE table_schema = 'public'"
     )
     pg_types = {(t, c): dt for t, c, dt in cur.fetchall()}
+
+    if RESET_TARGET:
+        cur.execute(
+            'TRUNCATE "ContagensFisicas","PedidosEspeciais","Movimentos","Assinaturas",'
+            '"Congregacoes","Publicacoes","Categorias","Users" CASCADE'
+        )
+        print("Destino limpo (TRUNCATE) antes de inserir.")
 
     for table in TABLES:
         rows = src.execute(f'SELECT * FROM "{table}"').fetchall()

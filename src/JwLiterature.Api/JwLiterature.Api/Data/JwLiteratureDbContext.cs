@@ -1,5 +1,6 @@
 using JwLiterature.Api.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace JwLiterature.Api.Data;
 
@@ -93,5 +94,27 @@ public class JwLiteratureDbContext : DbContext
             e.Property(u => u.Username).IsRequired().HasMaxLength(50);
             e.Property(u => u.PasswordHash).IsRequired();
         });
+
+        // O Postgres usa "timestamp with time zone", que exige DateTime com Kind=Utc.
+        // As datas vindas do UI sao "date-only" (Kind=Unspecified), por isso normalizamos
+        // todos os DateTime para UTC (tratando Unspecified como UTC).
+        var utcDateTime = new ValueConverter<DateTime, DateTime>(
+            v => v.Kind == DateTimeKind.Utc ? v : DateTime.SpecifyKind(v, DateTimeKind.Utc),
+            v => v.Kind == DateTimeKind.Utc ? v : DateTime.SpecifyKind(v, DateTimeKind.Utc));
+
+        var utcNullableDateTime = new ValueConverter<DateTime?, DateTime?>(
+            v => v.HasValue ? DateTime.SpecifyKind(v.Value, DateTimeKind.Utc) : v,
+            v => v.HasValue ? DateTime.SpecifyKind(v.Value, DateTimeKind.Utc) : v);
+
+        foreach (var entityType in modelBuilder.Model.GetEntityTypes())
+        {
+            foreach (var property in entityType.GetProperties())
+            {
+                if (property.ClrType == typeof(DateTime))
+                    property.SetValueConverter(utcDateTime);
+                else if (property.ClrType == typeof(DateTime?))
+                    property.SetValueConverter(utcNullableDateTime);
+            }
+        }
     }
 }
