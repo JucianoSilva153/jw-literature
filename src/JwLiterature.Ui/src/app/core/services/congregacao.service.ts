@@ -2,9 +2,25 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
+export type TipoCongregacao = 'Congregacao' | 'GrupoTestemunho' | 'Deposito';
+
 export interface Congregacao {
   id: string;
   nome: string;
+  tipo: TipoCongregacao;
+  ativa: boolean;
+  contacto: string | null;
+  enderecoEntrega: string | null;
+  observacoes: string | null;
+}
+
+export interface CongregacaoRequest {
+  nome: string;
+  tipo?: TipoCongregacao;
+  ativa?: boolean;
+  contacto?: string | null;
+  enderecoEntrega?: string | null;
+  observacoes?: string | null;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -19,11 +35,11 @@ export class CongregacaoService {
     return this.http.get<Congregacao>(`/api/Congregacoes/${id}`);
   }
 
-  create(data: { nome: string }): Observable<Congregacao> {
+  create(data: CongregacaoRequest): Observable<Congregacao> {
     return this.http.post<Congregacao>('/api/Congregacoes', data);
   }
 
-  update(id: string, data: { nome: string }): Observable<Congregacao> {
+  update(id: string, data: CongregacaoRequest): Observable<Congregacao> {
     return this.http.put<Congregacao>(`/api/Congregacoes/${id}`, data);
   }
 
