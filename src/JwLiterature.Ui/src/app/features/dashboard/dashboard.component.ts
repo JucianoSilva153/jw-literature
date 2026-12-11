@@ -1,15 +1,18 @@
 import { Component, inject, signal, computed, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { PublicacaoService, Publicacao } from '../../core/services/publicacao.service';
 import { StockService, StockItem } from '../../core/services/stock.service';
 import { MovimentoService, Movimento } from '../../core/services/movimento.service';
-import { PedidoEspecialService, PedidoEspecial } from '../../core/services/pedido-especial.service';
+import { PedidoService, Pedido } from '../../core/services/pedido.service';
+import { FechoService, FechoResumo, EstadoFecho } from '../../core/services/fecho.service';
+import { PainelService, Painel, SeveridadePainel } from '../../core/services/painel.service';
 import { formatDateToPT } from '../../shared/utils/date.utils';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
+  imports: [RouterLink],
   template: `
     <div class="max-w-[1440px] mx-auto w-full pb-space-xl">
       <!-- Header -->
@@ -38,6 +41,101 @@ import { formatDateToPT } from '../../shared/utils/date.utils';
           </div>
         </div>
       </header>
+
+      <!-- Rotina de hoje -->
+      <section class="mb-space-lg bg-surface-container-lowest rounded-xl shadow-sm p-space-md">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-sm mb-space-md">
+          <div class="flex items-center gap-space-xs">
+            <span class="material-symbols-outlined text-primary text-[20px]">checklist</span>
+            <h2 class="font-headline-sm text-headline-sm text-on-surface">Rotina de hoje</h2>
+          </div>
+          @if (painel(); as p) {
+            <div class="flex flex-wrap items-center gap-space-xs">
+              <span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-error-container text-on-error-container font-caption text-caption font-semibold">
+                {{ p.resumo.criticos }} críticos
+              </span>
+              <span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-amber-100 text-amber-800 font-caption text-caption font-semibold">
+                {{ p.resumo.alertas }} alertas
+              </span>
+              <span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-caption text-caption">
+                {{ p.resumo.informacoes }} info
+              </span>
+              <span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-caption text-caption">
+                {{ p.resumo.ok }} ok
+              </span>
+            </div>
+          }
+        </div>
+
+        @if (painel(); as p) {
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-space-sm">
+            @for (b of p.blocos; track b.chave) {
+              <div class="rounded-lg bg-surface-container-low p-space-sm flex flex-col gap-space-xs border-l-4"
+                   [class.border-error]="b.severidade === 'Critico'"
+                   [class.border-amber-500]="b.severidade === 'Alerta'"
+                   [class.border-primary]="b.severidade === 'Info'"
+                   [class.border-green-500]="b.severidade === 'Ok'">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-body-sm font-semibold text-on-surface">{{ b.titulo }}</span>
+                  <span class="font-caption text-caption" [class]="severidadeTextClass(b.severidade)">{{ b.contagem }}</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  @for (i of b.itens.slice(0, 3); track i.titulo + (i.link ?? '')) {
+                    <a [routerLink]="i.link ?? b.link ?? '/'"
+                       class="flex flex-col rounded px-1 py-0.5 hover:bg-surface-container transition-colors">
+                      <span class="font-caption text-caption font-medium text-on-surface truncate">{{ i.titulo }}</span>
+                      @if (i.detalhe) {
+                        <span class="font-caption text-caption text-on-surface-variant truncate">{{ i.detalhe }}</span>
+                      }
+                    </a>
+                  }
+                </div>
+                @if (b.contagem > 3) {
+                  <a [routerLink]="b.link ?? '/'" class="font-caption text-caption text-primary hover:underline">
+                    Ver todos ({{ b.contagem }})
+                  </a>
+                }
+              </div>
+            }
+          </div>
+        }
+      </section>
+
+      <!-- Fechos do mês anterior -->
+      <section class="mb-space-lg bg-surface-container-lowest rounded-xl shadow-sm p-space-md">
+        <div class="flex items-center justify-between gap-space-sm mb-space-sm">
+          <div class="flex items-center gap-space-xs">
+            <span class="material-symbols-outlined text-primary text-[20px]">event_available</span>
+            <h2 class="font-headline-sm text-headline-sm text-on-surface">Fechos do mês anterior</h2>
+          </div>
+          <a routerLink="/fechos" class="text-primary font-body-sm text-body-sm font-medium hover:underline flex items-center gap-0.5">
+            Gerir fechos
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </a>
+        </div>
+        @if (fechosResumo().length === 0) {
+          <p class="font-body-sm text-body-sm text-on-surface-variant">Sem fechos disponíveis.</p>
+        } @else {
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm">
+            @for (f of fechosResumo(); track f.idiomaId) {
+              <a [routerLink]="f.id ? ['/fechos', f.id] : ['/fechos']"
+                 class="rounded-lg bg-surface-container-low p-space-sm hover:bg-surface-container transition-colors">
+                <div class="flex items-center justify-between gap-space-xs">
+                  <span class="font-body-sm text-body-sm font-semibold text-on-surface truncate">{{ f.idiomaNome }}</span>
+                  <span [class]="estadoClass(f.estado)">{{ estadoLabel(f.estado) }}</span>
+                </div>
+                <div class="font-caption text-caption text-on-surface-variant mt-1">
+                  @if (f.id) {
+                    {{ f.itensConcluidos }}/{{ f.totalItens }} itens · {{ prazoLabel(f) }}
+                  } @else {
+                    Por criar · {{ prazoLabel(f) }}
+                  }
+                </div>
+              </a>
+            }
+          </div>
+        }
+      </section>
 
       <!-- 4 KPI Cards -->
       <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter mb-space-xl">
@@ -99,10 +197,10 @@ import { formatDateToPT } from '../../shared/utils/date.utils';
           </div>
         </div>
 
-        <!-- Pedidos Especiais Pendentes -->
+        <!-- Pedidos Pendentes -->
         <div class="relative overflow-hidden bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow">
           <div class="flex items-start justify-between">
-            <span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider font-semibold">Pedidos Especiais</span>
+            <span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider font-semibold">Pedidos</span>
             <div class="w-8 h-8 rounded-lg bg-secondary-container/40 flex items-center justify-center text-secondary">
               <span class="material-symbols-outlined text-[18px]">assignment_late</span>
             </div>
@@ -113,7 +211,7 @@ import { formatDateToPT } from '../../shared/utils/date.utils';
           </div>
           <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">A aguardar expedição ou entrega</p>
           <div class="mt-space-md pt-space-xs flex items-center justify-between text-on-surface-variant font-caption text-caption">
-            <span>{{ congregacoesSolicitantes() }} congregações solicitantes</span>
+            <span>{{ solicitantes() }} solicitantes</span>
           </div>
         </div>
       </section>
@@ -314,10 +412,10 @@ import { formatDateToPT } from '../../shared/utils/date.utils';
               <span class="material-symbols-outlined text-outline text-[20px]">checklist</span>
               <span>Nova Contagem</span>
             </button>
-            <button (click)="router.navigate(['/pedidos-especiais/novo'])"
+            <button (click)="router.navigate(['/pedidos/novo'])"
               class="inline-flex items-center gap-space-sm px-space-lg py-2.5 bg-surface-container-lowest text-on-surface font-body-md text-body-md font-semibold rounded-lg hover:bg-surface-container transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-outline-variant focus:ring-offset-2">
               <span class="material-symbols-outlined text-outline text-[20px]">add_shopping_cart</span>
-              <span>Novo Pedido Especial</span>
+              <span>Novo Pedido</span>
             </button>
           </div>
         </div>
@@ -329,8 +427,17 @@ export class DashboardComponent implements OnInit {
   private pubService = inject(PublicacaoService);
   private stockService = inject(StockService);
   private movService = inject(MovimentoService);
-  private pedidoService = inject(PedidoEspecialService);
+  private pedidoService = inject(PedidoService);
+  private fechoService = inject(FechoService);
+  private painelService = inject(PainelService);
   router = inject(Router);
+
+  private periodoFechos = (() => {
+    const d = new Date();
+    d.setDate(1);
+    d.setMonth(d.getMonth() - 1);
+    return { ano: d.getFullYear(), mes: d.getMonth() + 1 };
+  })();
 
   Math = Math;
   readonly CIRCUMFERENCE = 251.2;
@@ -338,8 +445,10 @@ export class DashboardComponent implements OnInit {
   private pubs = signal<Publicacao[]>([]);
   private stocks = signal<StockItem[]>([]);
   private movimentos = signal<Movimento[]>([]);
-  private pedidos = signal<PedidoEspecial[]>([]);
+  private pedidos = signal<Pedido[]>([]);
   private catsMap = signal<Map<string, string>>(new Map());
+  fechosResumo = signal<FechoResumo[]>([]);
+  painel = signal<Painel | null>(null);
 
   todayDate = new Date();
   hojeFormatado = formatDateToPT(this.todayDate);
@@ -361,17 +470,20 @@ export class DashboardComponent implements OnInit {
     this.stocks().filter(s => s.alerta?.startsWith('Excesso')).reduce((sum, s) => sum + s.stockAtual, 0)
   );
 
-  qtdPendentes = computed(() => this.pedidos().filter(p => p.estado === 'Pendente').length);
+  qtdPendentes = computed(() =>
+    this.pedidos().filter(p => !p.cancelado && p.estado !== 'Recebido' && p.estado !== 'Cancelado').length);
 
-  congregacoesSolicitantes = computed(() => {
+  solicitantes = computed(() => {
     const set = new Set<string>();
-    this.pedidos().filter(p => p.estado === 'Pendente').forEach(p => { if (p.publicador) set.add(p.publicador); });
+    this.pedidos()
+      .filter(p => !p.cancelado && p.estado !== 'Recebido' && p.estado !== 'Cancelado')
+      .forEach(p => { if (p.solicitante) set.add(p.solicitante); });
     return set.size;
   });
 
   ultimasSaidas = computed(() =>
     [...this.movimentos()]
-      .filter(m => m.tipo !== 'Entrada')
+      .filter(m => m.tipo !== 'Entrada' && m.tipo !== 'Devolucao' && !m.cancelado)
       .sort((a, b) => new Date(b.data).getTime() - new Date(a.data).getTime())
       .slice(0, 4)
   );
@@ -403,17 +515,58 @@ export class DashboardComponent implements OnInit {
     return `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`;
   }
 
+  estadoLabel(estado: EstadoFecho | null): string {
+    switch (estado) {
+      case 'EmPreparacao': return 'Em preparação';
+      case 'Pronto': return 'Pronto';
+      case 'Enviado': return 'Enviado';
+      case 'Cancelado': return 'Cancelado';
+      default: return 'Por criar';
+    }
+  }
+
+  estadoClass(estado: EstadoFecho | null): string {
+    const base = 'inline-flex items-center px-1.5 py-0.5 rounded-full font-caption text-caption font-semibold shrink-0 ';
+    switch (estado) {
+      case 'Pronto': return base + 'bg-secondary-container text-on-secondary-container';
+      case 'Enviado': return base + 'bg-primary-container/50 text-on-primary-container';
+      case 'Cancelado': return base + 'bg-error-container text-on-error-container';
+      case 'EmPreparacao': return base + 'bg-surface-container-high text-on-surface-variant';
+      default: return base + 'bg-surface-container-highest text-on-surface-variant';
+    }
+  }
+
+  prazoLabel(f: FechoResumo): string {
+    if (f.estado === 'Enviado') return 'enviado';
+    if (f.diasAtePrazo < 0) return `atrasado ${Math.abs(f.diasAtePrazo)}d`;
+    if (f.diasAtePrazo === 0) return 'vence hoje';
+    return `faltam ${f.diasAtePrazo}d`;
+  }
+
+  severidadeTextClass(severidade: SeveridadePainel): string {
+    switch (severidade) {
+      case 'Critico': return 'text-error font-semibold';
+      case 'Alerta': return 'text-amber-700 font-semibold';
+      case 'Info': return 'text-primary font-semibold';
+      default: return 'text-secondary font-semibold';
+    }
+  }
+
   ngOnInit() {
     forkJoin({
       pubs: this.pubService.getAll(),
       stocks: this.stockService.getAll(),
       movimentos: this.movService.getAll(),
-      pedidos: this.pedidoService.getAll()
-    }).subscribe(({ pubs, stocks, movimentos, pedidos }) => {
+      pedidos: this.pedidoService.getAll(),
+      fechos: this.fechoService.getResumo(this.periodoFechos.ano, this.periodoFechos.mes),
+      painel: this.painelService.get()
+    }).subscribe(({ pubs, stocks, movimentos, pedidos, fechos, painel }) => {
       this.pubs.set(pubs);
       this.stocks.set(stocks);
       this.movimentos.set(movimentos);
       this.pedidos.set(pedidos);
+      this.fechosResumo.set(fechos);
+      this.painel.set(painel);
 
       const map = new Map<string, string>();
       pubs.forEach(p => map.set(p.id, p.categoriaNome || '—'));
