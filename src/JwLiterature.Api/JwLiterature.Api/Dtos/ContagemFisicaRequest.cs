@@ -6,5 +6,7 @@ public class ContagemFisicaRequest
     public Guid CongregacaoId { get; set; }
     public Guid PublicacaoId { get; set; }
     public int QuantidadeContada { get; set; }
+    public int? QuantidadeBalcao { get; set; }
+    public int? QuantidadeDeposito { get; set; }
     public string? Observacoes { get; set; }
 }

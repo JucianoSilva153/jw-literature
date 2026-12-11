@@ -147,7 +147,9 @@ interface StockRow extends StockItem {
                 <tr class="bg-surface-container-low/80 backdrop-blur text-on-surface-variant font-table-header text-table-header uppercase tracking-wider select-none">
                   <th class="py-3 px-space-md w-[42%] font-semibold">Publicação</th>
                   <th class="py-3 px-space-md w-[14%] font-semibold">Idioma</th>
-                  <th class="py-3 px-space-md w-[12%] text-right font-semibold">Stock Atual</th>
+                  <th class="py-3 px-space-md w-[10%] text-right font-semibold">Stock Atual</th>
+                  <th class="py-3 px-space-md w-[9%] text-right font-semibold">Balcão</th>
+                  <th class="py-3 px-space-md w-[10%] text-right font-semibold">Depósito</th>
                   <th class="py-3 px-space-md w-[14%] text-right font-semibold">Média Mensal</th>
                   <th class="py-3 px-space-md w-[10%] text-right font-semibold">Cobertura</th>
                   <th class="py-3 px-space-md w-[8%] text-center font-semibold">Estado</th>
@@ -181,6 +183,12 @@ interface StockRow extends StockItem {
                     <td class="py-3 px-space-md text-right font-numeric-table text-numeric-table font-semibold" [class.text-error]="row.stockAtual <= 0" [class.text-on-surface]="row.stockAtual > 0">
                       {{ row.stockAtual }}
                       <span class="text-[11px] font-normal text-on-surface-variant">unid.</span>
+                    </td>
+                    <td class="py-3 px-space-md text-right font-numeric-table text-numeric-table text-on-surface">
+                      {{ row.saldoBalcao }}
+                    </td>
+                    <td class="py-3 px-space-md text-right font-numeric-table text-numeric-table text-on-surface-variant">
+                      {{ row.saldoDeposito }}
                     </td>
                     <td class="py-3 px-space-md text-right font-numeric-table text-numeric-table text-on-surface-variant">
                       @if (row.mediaMensalSaidas > 0) {
@@ -218,7 +226,7 @@ interface StockRow extends StockItem {
                   </tr>
                 } @empty {
                   <tr>
-                    <td colspan="6" class="px-4 py-10 text-center font-body-md text-body-md text-outline">Sem registos de stock.</td>
+                    <td colspan="8" class="px-4 py-10 text-center font-body-md text-body-md text-outline">Sem registos de stock.</td>
                   </tr>
                 }
               </tbody>

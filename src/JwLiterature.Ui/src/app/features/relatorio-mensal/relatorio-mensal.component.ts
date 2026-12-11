@@ -226,6 +226,8 @@ const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julh
                   <th class="py-space-sm px-space-md font-semibold text-right">Entradas</th>
                   <th class="py-space-sm px-space-md font-semibold text-right">Saídas</th>
                   <th class="py-space-sm px-space-lg font-semibold text-right">Stock Final</th>
+                  <th class="py-space-sm px-space-md font-semibold text-right">Balcão</th>
+                  <th class="py-space-sm px-space-lg font-semibold text-right">Depósito</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-transparent font-body-md text-body-md text-on-surface">
@@ -256,10 +258,12 @@ const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julh
                       {{ item.saidasTotal > 0 ? '-' + item.saidasTotal : item.saidasTotal }} unid.
                     </td>
                     <td class="py-space-sm px-space-lg text-right font-numeric-table text-numeric-table text-on-surface font-bold">{{ item.stockFinal }} unid.</td>
+                    <td class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-on-surface">{{ item.saldoBalcao }} unid.</td>
+                    <td class="py-space-sm px-space-lg text-right font-numeric-table text-numeric-table text-on-surface-variant">{{ item.saldoDeposito }} unid.</td>
                   </tr>
                 } @empty {
                   <tr>
-                    <td colspan="6" class="px-4 py-12 text-center">
+                    <td colspan="8" class="px-4 py-12 text-center">
                       <div class="flex flex-col items-center gap-1 text-on-surface-variant">
                         <span class="material-symbols-outlined text-[32px] text-outline">table_chart_view</span>
                         <span class="font-body-md text-body-md">Sem movimentação registada neste período.</span>
@@ -281,6 +285,8 @@ const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julh
                     <td class="py-space-md px-space-md text-right font-numeric-table text-numeric-table font-bold text-primary">+{{ relatorio()?.totalEntradas ?? 0 }} unid.</td>
                     <td class="py-space-md px-space-md text-right font-numeric-table text-numeric-table font-bold text-error">-{{ totalSaidas() }} unid.</td>
                     <td class="py-space-md px-space-lg text-right font-numeric-table text-numeric-table font-extrabold text-on-surface bg-surface-container-highest/60">{{ relatorio()?.totalStockFinal ?? 0 }} unid.</td>
+                    <td class="py-space-md px-space-md text-right font-numeric-table text-numeric-table font-bold text-on-surface">{{ relatorio()?.totalSaldoBalcao ?? 0 }} unid.</td>
+                    <td class="py-space-md px-space-lg text-right font-numeric-table text-numeric-table font-bold text-on-surface-variant">{{ relatorio()?.totalSaldoDeposito ?? 0 }} unid.</td>
                   </tr>
                 </tfoot>
               }
@@ -476,7 +482,7 @@ export class RelatorioMensalComponent {
     const itens = this.relatorio()?.itens ?? [];
     if (itens.length === 0) return;
     const linhas = [
-      ['Publicação', 'Código', 'Idioma', 'Stock Inicial', 'Entradas', 'Saídas', 'Stock Final'],
+      ['Publicação', 'Código', 'Idioma', 'Stock Inicial', 'Entradas', 'Saídas', 'Stock Final', 'Balcão', 'Depósito'],
       ...itens.map(i => [
         i.publicacaoNome,
         i.codigo ?? '',
@@ -485,6 +491,8 @@ export class RelatorioMensalComponent {
         String(i.entradas),
         String(i.saidasTotal),
         String(i.stockFinal),
+        String(i.saldoBalcao),
+        String(i.saldoDeposito),
       ]),
     ];
     const csv = linhas.map(l => l.map(c => `"${c.replace(/"/g, '""')}"`).join(';')).join('\r\n');

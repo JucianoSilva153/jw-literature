@@ -14,6 +14,8 @@ export interface RelatorioMensalItem {
   cedencia: number;
   saidasTotal: number;
   stockFinal: number;
+  saldoBalcao: number;
+  saldoDeposito: number;
 }
 
 export interface RelatorioMensalResponse {
@@ -26,6 +28,8 @@ export interface RelatorioMensalResponse {
   totalSaidasUsoGeral: number;
   totalCedencia: number;
   totalStockFinal: number;
+  totalSaldoBalcao: number;
+  totalSaldoDeposito: number;
 }
 
 @Injectable({ providedIn: 'root' })

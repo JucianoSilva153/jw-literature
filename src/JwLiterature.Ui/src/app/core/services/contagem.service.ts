@@ -10,8 +10,14 @@ export interface ContagemFisica {
   congregacaoId?: string;
   congregacaoNome?: string;
   quantidadeContada: number;
+  quantidadeBalcao: number;
+  quantidadeDeposito: number;
   quantidadeCalculadaNoMomento: number;
+  saldoBalcaoCalculado: number;
+  saldoDepositoCalculado: number;
   diferenca: number;
+  diferencaBalcao: number;
+  diferencaDeposito: number;
 }
 
 export interface ContagemFisicaRequest {
@@ -19,6 +25,8 @@ export interface ContagemFisicaRequest {
   publicacaoId: string;
   congregacaoId: string;
   quantidadeContada: number;
+  quantidadeBalcao?: number;
+  quantidadeDeposito?: number;
   observacoes?: string;
 }
 
