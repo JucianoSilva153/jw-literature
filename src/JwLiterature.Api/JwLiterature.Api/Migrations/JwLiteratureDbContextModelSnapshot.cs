@@ -22,26 +22,6 @@ namespace JwLiterature.Api.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("JwLiterature.Api.Models.Assinatura", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
-
-                    b.Property<Guid>("PublicacaoId")
-                        .HasColumnType("uuid");
-
-                    b.Property<int>("Quantidade")
-                        .HasColumnType("integer");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("PublicacaoId")
-                        .IsUnique();
-
-                    b.ToTable("Assinaturas");
-                });
-
             modelBuilder.Entity("JwLiterature.Api.Models.Categoria", b =>
                 {
                     b.Property<Guid>("Id")
@@ -67,12 +47,32 @@ namespace JwLiterature.Api.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<bool>("Ativa")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Contacto")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("EnderecoEntrega")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
                     b.Property<string>("Nome")
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
 
+                    b.Property<string>("Observacoes")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<int>("Tipo")
+                        .HasColumnType("integer");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("Ativa");
 
                     b.ToTable("Congregacoes");
                 });
@@ -92,16 +92,34 @@ namespace JwLiterature.Api.Migrations
                     b.Property<int>("Diferenca")
                         .HasColumnType("integer");
 
+                    b.Property<int>("DiferencaBalcao")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("DiferencaDeposito")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Observacoes")
                         .HasColumnType("text");
 
                     b.Property<Guid>("PublicacaoId")
                         .HasColumnType("uuid");
 
+                    b.Property<int>("QuantidadeBalcao")
+                        .HasColumnType("integer");
+
                     b.Property<int>("QuantidadeCalculadaNoMomento")
                         .HasColumnType("integer");
 
                     b.Property<int>("QuantidadeContada")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("QuantidadeDeposito")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SaldoBalcaoCalculado")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SaldoDepositoCalculado")
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
@@ -113,17 +131,237 @@ namespace JwLiterature.Api.Migrations
                     b.ToTable("ContagensFisicas");
                 });
 
+            modelBuilder.Entity("JwLiterature.Api.Models.Entrega", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("CanceladoEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CanceladoMotivo")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<Guid>("CongregacaoId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("CriadoPor")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime>("Data")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("EntreguePor")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("Observacoes")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<int>("Sentido")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CanceladoEm");
+
+                    b.HasIndex("CongregacaoId", "Data");
+
+                    b.ToTable("Entregas");
+                });
+
+            modelBuilder.Entity("JwLiterature.Api.Models.EntregaItem", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("EntregaId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("PublicacaoId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Quantidade")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PublicacaoId");
+
+                    b.HasIndex("EntregaId", "PublicacaoId")
+                        .IsUnique();
+
+                    b.ToTable("EntregasItens");
+                });
+
+            modelBuilder.Entity("JwLiterature.Api.Models.FechoMensal", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Ano")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("CanceladoEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CanceladoMotivo")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("CriadoPor")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime>("DataCriacao")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DataEnvio")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DataPronto")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Estado")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("IdiomaId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Mes")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Observacoes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdiomaId");
+
+                    b.HasIndex("Ano", "Mes", "IdiomaId")
+                        .IsUnique();
+
+                    b.ToTable("FechosMensais");
+                });
+
+            modelBuilder.Entity("JwLiterature.Api.Models.FechoMensalItem", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Ajustes")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("Concluido")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("Divergencia")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("FechoMensalId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Observacoes")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<Guid>("PublicacaoId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Recebido")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SaidasOficiais")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SaidasRegistadas")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SaldoBalcao")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("StockAnterior")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("StockAtual")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("StockAtualEditado")
+                        .HasColumnType("boolean");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PublicacaoId");
+
+                    b.HasIndex("FechoMensalId", "PublicacaoId")
+                        .IsUnique();
+
+                    b.ToTable("FechosMensaisItens");
+                });
+
+            modelBuilder.Entity("JwLiterature.Api.Models.Idioma", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Codigo")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<bool>("Coordenado")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<int>("Ordem")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Codigo")
+                        .IsUnique();
+
+                    b.ToTable("Idiomas");
+                });
+
             modelBuilder.Entity("JwLiterature.Api.Models.Movimento", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<DateTime?>("CanceladoEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CanceladoMotivo")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
                     b.Property<Guid>("CongregacaoId")
                         .HasColumnType("uuid");
 
+                    b.Property<string>("CriadoPor")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
                     b.Property<DateTime>("Data")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("EntregaId")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Observacoes")
                         .HasMaxLength(500)
@@ -142,28 +380,51 @@ namespace JwLiterature.Api.Migrations
                     b.Property<int>("Quantidade")
                         .HasColumnType("integer");
 
+                    b.Property<Guid?>("RemessaId")
+                        .HasColumnType("uuid");
+
                     b.Property<int>("Tipo")
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CongregacaoId");
+                    b.HasIndex("CanceladoEm");
 
-                    b.HasIndex("PublicacaoId");
+                    b.HasIndex("EntregaId");
+
+                    b.HasIndex("RemessaId");
+
+                    b.HasIndex("CongregacaoId", "Data");
+
+                    b.HasIndex("PublicacaoId", "Data");
 
                     b.ToTable("Movimentos");
                 });
 
-            modelBuilder.Entity("JwLiterature.Api.Models.PedidoEspecial", b =>
+            modelBuilder.Entity("JwLiterature.Api.Models.Pedido", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<DateTime>("DataAtualizacaoEstado")
+                    b.Property<DateTime?>("CanceladoEm")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<DateTime>("DataPedido")
+                    b.Property<string>("CanceladoMotivo")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("CriadoPor")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime>("Data")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DataEnvioJW")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DataRececao")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("DescricaoLivre")
@@ -173,19 +434,95 @@ namespace JwLiterature.Api.Migrations
                     b.Property<int>("Estado")
                         .HasColumnType("integer");
 
+                    b.Property<Guid?>("IdiomaId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Observacoes")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
                     b.Property<Guid?>("PublicacaoId")
                         .HasColumnType("uuid");
 
-                    b.Property<string>("Publicador")
-                        .IsRequired()
+                    b.Property<int>("Quantidade")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("QuantidadeRecebida")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid?>("RecorrenteId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Solicitante")
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
 
+                    b.Property<int>("Tipo")
+                        .HasColumnType("integer");
+
                     b.HasKey("Id");
 
-                    b.HasIndex("PublicacaoId");
+                    b.HasIndex("CanceladoEm");
 
-                    b.ToTable("PedidosEspeciais");
+                    b.HasIndex("IdiomaId");
+
+                    b.HasIndex("RecorrenteId");
+
+                    b.HasIndex("Estado", "Data");
+
+                    b.HasIndex("PublicacaoId", "Data");
+
+                    b.ToTable("Pedidos");
+                });
+
+            modelBuilder.Entity("JwLiterature.Api.Models.PedidoRecorrente", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("Ativo")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Edicao")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<int>("Formato")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("IdiomaId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Observacoes")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<int>("Periodicidade")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("ProximoPedido")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("PublicacaoId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Quantidade")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("UltimoPedido")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdiomaId");
+
+                    b.HasIndex("Ativo", "ProximoPedido");
+
+                    b.HasIndex("PublicacaoId", "IdiomaId", "Formato")
+                        .IsUnique();
+
+                    b.ToTable("PedidosRecorrentes");
                 });
 
             modelBuilder.Entity("JwLiterature.Api.Models.Publicacao", b =>
@@ -194,6 +531,12 @@ namespace JwLiterature.Api.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<int>("AlvoMeses")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("Ativo")
+                        .HasColumnType("boolean");
+
                     b.Property<Guid?>("CategoriaId")
                         .HasColumnType("uuid");
 
@@ -201,18 +544,41 @@ namespace JwLiterature.Api.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)");
 
+                    b.Property<string>("Edicao")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<bool>("EhPedidoEspecial")
+                        .HasColumnType("boolean");
+
                     b.Property<bool>("EhPeriodico")
                         .HasColumnType("boolean");
+
+                    b.Property<int>("Formato")
+                        .HasColumnType("integer");
 
                     b.Property<string>("Idioma")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)");
 
+                    b.Property<Guid?>("IdiomaId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("LocalArmazenamento")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Nome")
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("character varying(200)");
+
+                    b.Property<string>("Simbolo")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<int>("TipoItem")
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
@@ -222,7 +588,116 @@ namespace JwLiterature.Api.Migrations
                         .IsUnique()
                         .HasFilter("\"Codigo\" IS NOT NULL");
 
+                    b.HasIndex("IdiomaId", "Ativo");
+
                     b.ToTable("Publicacoes");
+                });
+
+            modelBuilder.Entity("JwLiterature.Api.Models.Remessa", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("CanceladoEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CanceladoMotivo")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<Guid>("CongregacaoId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("CriadoPor")
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime>("DataCriacao")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DataEnvio")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DataRececao")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Estado")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid?>("IdiomaId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("MensagemBetel")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<string>("Numero")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("Observacoes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CongregacaoId");
+
+                    b.HasIndex("IdiomaId");
+
+                    b.HasIndex("Numero")
+                        .IsUnique();
+
+                    b.HasIndex("Estado", "DataEnvio");
+
+                    b.ToTable("Remessas");
+                });
+
+            modelBuilder.Entity("JwLiterature.Api.Models.RemessaItem", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Divergencia")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Observacao")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<Guid>("PublicacaoId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("QuantidadeEnviada")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("QuantidadeRecebida")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("RemessaId")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("Resolvida")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTime?>("ResolvidaEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("ResolvidaNota")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PublicacaoId");
+
+                    b.HasIndex("RemessaId", "PublicacaoId")
+                        .IsUnique();
+
+                    b.ToTable("RemessasItens");
                 });
 
             modelBuilder.Entity("JwLiterature.Api.Models.User", b =>
@@ -251,17 +726,6 @@ namespace JwLiterature.Api.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("JwLiterature.Api.Models.Assinatura", b =>
-                {
-                    b.HasOne("JwLiterature.Api.Models.Publicacao", "Publicacao")
-                        .WithMany("Assinaturas")
-                        .HasForeignKey("PublicacaoId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Publicacao");
-                });
-
             modelBuilder.Entity("JwLiterature.Api.Models.ContagemFisica", b =>
                 {
                     b.HasOne("JwLiterature.Api.Models.Congregacao", "Congregacao")
@@ -281,6 +745,66 @@ namespace JwLiterature.Api.Migrations
                     b.Navigation("Publicacao");
                 });
 
+            modelBuilder.Entity("JwLiterature.Api.Models.Entrega", b =>
+                {
+                    b.HasOne("JwLiterature.Api.Models.Congregacao", "Congregacao")
+                        .WithMany()
+                        .HasForeignKey("CongregacaoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Congregacao");
+                });
+
+            modelBuilder.Entity("JwLiterature.Api.Models.EntregaItem", b =>
+                {
+                    b.HasOne("JwLiterature.Api.Models.Entrega", "Entrega")
+                        .WithMany("Itens")
+                        .HasForeignKey("EntregaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("JwLiterature.Api.Models.Publicacao", "Publicacao")
+                        .WithMany()
+                        .HasForeignKey("PublicacaoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Entrega");
+
+                    b.Navigation("Publicacao");
+                });
+
+            modelBuilder.Entity("JwLiterature.Api.Models.FechoMensal", b =>
+                {
+                    b.HasOne("JwLiterature.Api.Models.Idioma", "Idioma")
+                        .WithMany()
+                        .HasForeignKey("IdiomaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Idioma");
+                });
+
+            modelBuilder.Entity("JwLiterature.Api.Models.FechoMensalItem", b =>
+                {
+                    b.HasOne("JwLiterature.Api.Models.FechoMensal", "FechoMensal")
+                        .WithMany("Itens")
+                        .HasForeignKey("FechoMensalId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("JwLiterature.Api.Models.Publicacao", "Publicacao")
+                        .WithMany()
+                        .HasForeignKey("PublicacaoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("FechoMensal");
+
+                    b.Navigation("Publicacao");
+                });
+
             modelBuilder.Entity("JwLiterature.Api.Models.Movimento", b =>
                 {
                     b.HasOne("JwLiterature.Api.Models.Congregacao", "Congregacao")
@@ -289,22 +813,70 @@ namespace JwLiterature.Api.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("JwLiterature.Api.Models.Entrega", "Entrega")
+                        .WithMany()
+                        .HasForeignKey("EntregaId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("JwLiterature.Api.Models.Publicacao", "Publicacao")
                         .WithMany("Movimentos")
                         .HasForeignKey("PublicacaoId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("JwLiterature.Api.Models.Remessa", "Remessa")
+                        .WithMany()
+                        .HasForeignKey("RemessaId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.Navigation("Congregacao");
 
+                    b.Navigation("Entrega");
+
                     b.Navigation("Publicacao");
+
+                    b.Navigation("Remessa");
                 });
 
-            modelBuilder.Entity("JwLiterature.Api.Models.PedidoEspecial", b =>
+            modelBuilder.Entity("JwLiterature.Api.Models.Pedido", b =>
                 {
+                    b.HasOne("JwLiterature.Api.Models.Idioma", "Idioma")
+                        .WithMany()
+                        .HasForeignKey("IdiomaId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("JwLiterature.Api.Models.Publicacao", "Publicacao")
-                        .WithMany("PedidosEspeciais")
-                        .HasForeignKey("PublicacaoId");
+                        .WithMany()
+                        .HasForeignKey("PublicacaoId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("JwLiterature.Api.Models.PedidoRecorrente", "Recorrente")
+                        .WithMany()
+                        .HasForeignKey("RecorrenteId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Idioma");
+
+                    b.Navigation("Publicacao");
+
+                    b.Navigation("Recorrente");
+                });
+
+            modelBuilder.Entity("JwLiterature.Api.Models.PedidoRecorrente", b =>
+                {
+                    b.HasOne("JwLiterature.Api.Models.Idioma", "Idioma")
+                        .WithMany()
+                        .HasForeignKey("IdiomaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("JwLiterature.Api.Models.Publicacao", "Publicacao")
+                        .WithMany()
+                        .HasForeignKey("PublicacaoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Idioma");
 
                     b.Navigation("Publicacao");
                 });
@@ -316,7 +888,51 @@ namespace JwLiterature.Api.Migrations
                         .HasForeignKey("CategoriaId")
                         .OnDelete(DeleteBehavior.SetNull);
 
+                    b.HasOne("JwLiterature.Api.Models.Idioma", "IdiomaRef")
+                        .WithMany()
+                        .HasForeignKey("IdiomaId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.Navigation("Categoria");
+
+                    b.Navigation("IdiomaRef");
+                });
+
+            modelBuilder.Entity("JwLiterature.Api.Models.Remessa", b =>
+                {
+                    b.HasOne("JwLiterature.Api.Models.Congregacao", "Congregacao")
+                        .WithMany()
+                        .HasForeignKey("CongregacaoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("JwLiterature.Api.Models.Idioma", "Idioma")
+                        .WithMany()
+                        .HasForeignKey("IdiomaId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Congregacao");
+
+                    b.Navigation("Idioma");
+                });
+
+            modelBuilder.Entity("JwLiterature.Api.Models.RemessaItem", b =>
+                {
+                    b.HasOne("JwLiterature.Api.Models.Publicacao", "Publicacao")
+                        .WithMany()
+                        .HasForeignKey("PublicacaoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("JwLiterature.Api.Models.Remessa", "Remessa")
+                        .WithMany("Itens")
+                        .HasForeignKey("RemessaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Publicacao");
+
+                    b.Navigation("Remessa");
                 });
 
             modelBuilder.Entity("JwLiterature.Api.Models.Congregacao", b =>
@@ -324,15 +940,26 @@ namespace JwLiterature.Api.Migrations
                     b.Navigation("Movimentos");
                 });
 
+            modelBuilder.Entity("JwLiterature.Api.Models.Entrega", b =>
+                {
+                    b.Navigation("Itens");
+                });
+
+            modelBuilder.Entity("JwLiterature.Api.Models.FechoMensal", b =>
+                {
+                    b.Navigation("Itens");
+                });
+
             modelBuilder.Entity("JwLiterature.Api.Models.Publicacao", b =>
                 {
-                    b.Navigation("Assinaturas");
-
                     b.Navigation("ContagensFisicas");
 
                     b.Navigation("Movimentos");
+                });
 
-                    b.Navigation("PedidosEspeciais");
+            modelBuilder.Entity("JwLiterature.Api.Models.Remessa", b =>
+                {
+                    b.Navigation("Itens");
                 });
 #pragma warning restore 612, 618
         }
