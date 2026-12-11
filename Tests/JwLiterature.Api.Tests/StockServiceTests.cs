@@ -166,13 +166,13 @@ public class StockServiceTests
     }
 
     [Fact]
-    public async Task GetStock_Periodico_QuantidadeSugerida_VemDaAssinatura()
+    public async Task GetStock_Periodico_QuantidadeSugerida_VemDoPedidoRecorrente()
     {
         using var db = new TestDb();
         var (pub, _) = db.SeedBase(ehPeriodico: true);
         var service = new StockService(db.Db);
 
-        await db.AdicionarAssinaturaAsync(pub, 25);
+        await db.AdicionarPedidoRecorrenteAsync(pub, 25);
 
         var stock = await service.GetStockAsync(pub);
 
@@ -182,7 +182,7 @@ public class StockServiceTests
     }
 
     [Fact]
-    public async Task GetStock_Periodico_SemAssinatura_QuantidadeSugeridaNull()
+    public async Task GetStock_Periodico_SemPedidoRecorrente_QuantidadeSugeridaNull()
     {
         using var db = new TestDb();
         var (pub, _) = db.SeedBase(ehPeriodico: true);

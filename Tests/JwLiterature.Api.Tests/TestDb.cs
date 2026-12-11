@@ -26,16 +26,39 @@ public sealed class TestDb : IDisposable
 
     private static int _seedContador;
 
+    public Idioma SeedIdioma(string codigo = "pt-PT", string nome = "Português (Portugal)")
+    {
+        var idioma = Db.Idiomas.FirstOrDefault(i => i.Codigo == codigo);
+        if (idioma is not null)
+            return idioma;
+
+        idioma = new Idioma
+        {
+            Id = Guid.NewGuid(),
+            Codigo = codigo,
+            Nome = nome,
+            Coordenado = true,
+            Ordem = 1
+        };
+        Db.Idiomas.Add(idioma);
+        Db.SaveChanges();
+        return idioma;
+    }
+
     public (Guid PublicacaoId, Guid CongregacaoId) SeedBase(bool ehPeriodico = false)
     {
         var n = ++_seedContador;
+        var idioma = SeedIdioma();
+
         var pub = new Publicacao
         {
             Id = Guid.NewGuid(),
             Codigo = $"TQ{n}",
             Nome = "Traquejos de Proclamacao",
-            Idioma = "Portugues",
-            EhPeriodico = ehPeriodico
+            Idioma = idioma.Nome,
+            IdiomaId = idioma.Id,
+            EhPeriodico = ehPeriodico,
+            TipoItem = ehPeriodico ? TipoItem.Periodico : TipoItem.Livro
         };
         var cong = new Congregacao
         {
@@ -49,19 +72,53 @@ public sealed class TestDb : IDisposable
         return (pub.Id, cong.Id);
     }
 
-    public async Task AdicionarAssinaturaAsync(Guid publicacaoId, int quantidade)
+    public async Task<Guid> AdicionarPublicacaoAsync(Guid idiomaId, string nome, bool ehPeriodico = false,
+        LocalArmazenamento local = LocalArmazenamento.EstoqueCongregacao,
+        bool ehPedidoEspecial = false, bool ativo = true)
     {
-        Db.Assinaturas.Add(new Assinatura
+        var idioma = await Db.Idiomas.FindAsync(idiomaId)
+            ?? throw new InvalidOperationException("Idioma inexistente no teste.");
+
+        var pub = new Publicacao
+        {
+            Id = Guid.NewGuid(),
+            Nome = nome,
+            Idioma = idioma.Nome,
+            IdiomaId = idioma.Id,
+            EhPeriodico = ehPeriodico,
+            TipoItem = ehPeriodico ? TipoItem.Periodico : TipoItem.Livro,
+            LocalArmazenamento = local,
+            EhPedidoEspecial = ehPedidoEspecial,
+            Ativo = ativo
+        };
+
+        Db.Publicacoes.Add(pub);
+        await Db.SaveChangesAsync();
+        return pub.Id;
+    }
+
+    public async Task AdicionarPedidoRecorrenteAsync(Guid publicacaoId, int quantidade)
+    {
+        var pub = await Db.Publicacoes.FindAsync(publicacaoId)
+            ?? throw new InvalidOperationException("Publicacao inexistente no teste.");
+        var idiomaId = pub.IdiomaId ?? SeedIdioma().Id;
+
+        Db.PedidosRecorrentes.Add(new PedidoRecorrente
         {
             Id = Guid.NewGuid(),
             PublicacaoId = publicacaoId,
-            Quantidade = quantidade
+            IdiomaId = idiomaId,
+            Formato = pub.Formato,
+            Quantidade = quantidade,
+            Periodicidade = Periodicidade.Mensal,
+            Ativo = true
         });
         await Db.SaveChangesAsync();
     }
 
     public async Task AdicionarMovimentoAsync(Guid publicacaoId, Guid congregacaoId,
-        TipoMovimento tipo, int quantidade, DateTime data, string? publicador = null)
+        TipoMovimento tipo, int quantidade, DateTime data, string? publicador = null,
+        bool cancelado = false, OrigemMovimento? origem = null)
     {
         Db.Movimentos.Add(new Movimento
         {
@@ -71,7 +128,10 @@ public sealed class TestDb : IDisposable
             PublicacaoId = publicacaoId,
             CongregacaoId = congregacaoId,
             Publicador = publicador,
-            Quantidade = quantidade
+            Quantidade = quantidade,
+            Origem = origem,
+            CanceladoEm = cancelado ? DateTime.UtcNow : null,
+            CanceladoMotivo = cancelado ? "Teste" : null
         });
         await Db.SaveChangesAsync();
     }

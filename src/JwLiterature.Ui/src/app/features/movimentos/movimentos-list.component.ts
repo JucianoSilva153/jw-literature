@@ -6,7 +6,7 @@ import { PublicacaoService } from '../../core/services/publicacao.service';
 import { NotificationService } from '../../core/services/notification.service';
 import { StatusBadgeComponent } from '../../shared/components/status-badge.component';
 import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner.component';
-import { ConfirmDialogComponent } from '../../shared/components/confirm-dialog.component';
+import { CancelDialogComponent } from '../../shared/components/cancel-dialog.component';
 import { formatDateToPT } from '../../shared/utils/date.utils';
 
 const TIPO_LABELS: Record<TipoMovimento, string> = {
@@ -15,6 +15,8 @@ const TIPO_LABELS: Record<TipoMovimento, string> = {
   SaidaUsoGeral: 'Uso Geral',
   Cedencia: 'Cedência',
   Ajuste: 'Ajuste',
+  Devolucao: 'Devolução',
+  Transferencia: 'Transferência',
 };
 
 const TIPO_ICONS: Record<TipoMovimento, string> = {
@@ -23,12 +25,14 @@ const TIPO_ICONS: Record<TipoMovimento, string> = {
   SaidaUsoGeral: 'meeting_room',
   Cedencia: 'share_location',
   Ajuste: 'tune',
+  Devolucao: 'undo',
+  Transferencia: 'swap_horiz',
 };
 
 @Component({
   selector: 'app-movimentos-list',
   standalone: true,
-  imports: [RouterLink, ReactiveFormsModule, StatusBadgeComponent, LoadingSpinnerComponent, ConfirmDialogComponent],
+  imports: [RouterLink, ReactiveFormsModule, StatusBadgeComponent, LoadingSpinnerComponent, CancelDialogComponent],
   template: `
     <div class="max-w-6xl mx-auto w-full pb-space-xl">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md mb-space-lg">
@@ -81,6 +85,8 @@ const TIPO_ICONS: Record<TipoMovimento, string> = {
               <option value="SaidaUsoGeral">Uso Geral</option>
               <option value="Cedencia">Cedência</option>
               <option value="Ajuste">Ajuste</option>
+              <option value="Devolucao">Devolução</option>
+              <option value="Transferencia">Transferência</option>
             </select>
             <span class="material-symbols-outlined absolute right-2 top-2 text-outline pointer-events-none text-[18px]">expand_more</span>
           </div>
@@ -119,7 +125,8 @@ const TIPO_ICONS: Record<TipoMovimento, string> = {
               </thead>
               <tbody class="font-body-sm text-body-sm divide-y divide-surface-container">
                 @for (m of movimentos(); track m.id) {
-                  <tr class="hover:bg-surface-container-low/70 transition-colors group">
+                  <tr class="hover:bg-surface-container-low/70 transition-colors group"
+                      [class.opacity-50]="m.cancelado">
                     <td class="py-3.5 px-4 whitespace-nowrap">
                       <span class="font-body-sm text-body-sm font-medium text-on-surface">{{ formatDate(m.data) }}</span>
                     </td>
@@ -137,7 +144,14 @@ const TIPO_ICONS: Record<TipoMovimento, string> = {
                       </div>
                     </td>
                     <td class="py-3.5 px-4 whitespace-nowrap">
-                      <app-status-badge [text]="tipoLabel(m.tipo)" [variant]="tipoVariant(m.tipo)" />
+                      <div class="flex items-center gap-1.5">
+                        <app-status-badge [text]="tipoLabel(m.tipo)" [variant]="tipoVariant(m.tipo)" />
+                        @if (m.cancelado) {
+                          <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-caption text-caption">
+                            Cancelado
+                          </span>
+                        }
+                      </div>
                     </td>
                     <td class="py-3.5 px-4 text-right whitespace-nowrap">
                       @if (isEntrada(m.tipo) || (m.tipo === 'Ajuste' && m.quantidade >= 0)) {
@@ -160,12 +174,16 @@ const TIPO_ICONS: Record<TipoMovimento, string> = {
                       {{ m.observacoes || '—' }}
                     </td>
                     <td class="py-3.5 px-3 text-right whitespace-nowrap">
-                      <button
-                        class="w-8 h-8 inline-flex items-center justify-center rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container transition-colors"
-                        title="Eliminar movimento"
-                        (click)="deleteCandidate.set(m)">
-                        <span class="material-symbols-outlined text-[18px]">delete</span>
-                      </button>
+                      @if (!m.cancelado) {
+                        <button
+                          class="w-8 h-8 inline-flex items-center justify-center rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container transition-colors"
+                          title="Cancelar movimento"
+                          (click)="cancelCandidate.set(m)">
+                          <span class="material-symbols-outlined text-[18px]">block</span>
+                        </button>
+                      } @else {
+                        <span class="material-symbols-outlined text-[18px] text-outline" [title]="m.canceladoMotivo ?? 'Cancelado'">block</span>
+                      }
                     </td>
                   </tr>
                 } @empty {
@@ -182,8 +200,13 @@ const TIPO_ICONS: Record<TipoMovimento, string> = {
       }
     </div>
 
-    @if (deleteCandidate(); as m) {
-      <app-confirm-dialog (confirm)="confirmDelete(m)" (cancel)="deleteCandidate.set(null)" />
+    @if (cancelCandidate(); as m) {
+      <app-cancel-dialog
+        titulo="Cancelar movimento"
+        mensagem="O movimento mantém-se no histórico, mas deixa de contar para o stock."
+        confirmText="Cancelar movimento"
+        (confirm)="confirmarCancelamento(m, $event)"
+        (cancel)="cancelCandidate.set(null)" />
     }
   `
 })
@@ -195,7 +218,7 @@ export class MovimentosListComponent {
   movimentos = signal<Movimento[]>([]);
   publicacoes = signal<{ id: string; nome: string; codigo: string | null }[]>([]);
   loading = signal(true);
-  deleteCandidate = signal<Movimento | null>(null);
+  cancelCandidate = signal<Movimento | null>(null);
 
   deControl = new FormControl('');
   ateControl = new FormControl('');
@@ -222,6 +245,7 @@ export class MovimentosListComponent {
       ate: this.ateControl.value || undefined,
       publicacaoId: this.publicacaoControl.value || undefined,
       tipo: this.tipoControl.value || undefined,
+      incluirCancelados: true,
     }).subscribe({
       next: (data) => {
         this.movimentos.set(data);
@@ -259,7 +283,8 @@ export class MovimentosListComponent {
 
   tipoVariant(tipo: TipoMovimento): 'success' | 'primary' | 'info' | 'warning' {
     switch (tipo) {
-      case 'Entrada': return 'success';
+      case 'Entrada':
+      case 'Devolucao': return 'success';
       case 'SaidaPublicador': return 'primary';
       case 'Cedencia': return 'warning';
       default: return 'info';
@@ -267,23 +292,23 @@ export class MovimentosListComponent {
   }
 
   isEntrada(tipo: TipoMovimento): boolean {
-    return tipo === 'Entrada';
+    return tipo === 'Entrada' || tipo === 'Devolucao';
   }
 
   publicacaoCodigo(publicacaoId: string): string | null {
     return this.publicacoes().find(p => p.id === publicacaoId)?.codigo ?? null;
   }
 
-  confirmDelete(m: Movimento) {
-    this.service.delete(m.id).subscribe({
+  confirmarCancelamento(m: Movimento, motivo: string) {
+    this.service.cancelar(m.id, motivo).subscribe({
       next: () => {
-        this.notify.success('Movimento eliminado');
-        this.deleteCandidate.set(null);
+        this.notify.success('Movimento cancelado');
+        this.cancelCandidate.set(null);
         this.search();
       },
-      error: () => {
-        this.notify.error('Erro ao eliminar o movimento');
-        this.deleteCandidate.set(null);
+      error: (err) => {
+        this.notify.error(err?.error?.error ?? 'Erro ao cancelar o movimento');
+        this.cancelCandidate.set(null);
       }
     });
   }

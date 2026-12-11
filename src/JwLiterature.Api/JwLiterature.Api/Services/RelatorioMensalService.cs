@@ -1,6 +1,5 @@
 using JwLiterature.Api.Data;
 using JwLiterature.Api.Dtos;
-using JwLiterature.Api.Models;
 using JwLiterature.Api.Models.Enums;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,40 +13,50 @@ public class RelatorioMensalService
 
     public async Task<RelatorioMensalResponse> GetAsync(int ano, int mes)
     {
-        var publicacoes = await _db.Publicacoes.OrderBy(p => p.Nome).ToListAsync();
-
         var mesInicio = new DateTime(ano, mes, 1);
         var mesFim = mesInicio.AddMonths(1);
 
-        var movimentosNoMes = await _db.Movimentos
-            .Where(m => m.Data >= mesInicio && m.Data < mesFim)
-            .GroupBy(m => m.PublicacaoId)
-            .Select(g => new
-            {
-                PublicacaoId = g.Key,
-                Entradas = g.Where(m => m.Tipo == TipoMovimento.Entrada).Sum(m => m.Quantidade),
-                Ajustes = g.Where(m => m.Tipo == TipoMovimento.Ajuste).Sum(m => m.Quantidade),
-                SaidasPublicador = g.Where(m => m.Tipo == TipoMovimento.SaidaPublicador).Sum(m => m.Quantidade),
-                SaidasUsoGeral = g.Where(m => m.Tipo == TipoMovimento.SaidaUsoGeral).Sum(m => m.Quantidade),
-                Cedencia = g.Where(m => m.Tipo == TipoMovimento.Cedencia).Sum(m => m.Quantidade)
-            })
+        var publicacoes = await _db.Publicacoes
+            .AsNoTracking()
+            .Where(p => !p.EhPedidoEspecial
+                     && (p.LocalArmazenamento == LocalArmazenamento.EstoqueCongregacao
+                      || p.LocalArmazenamento == LocalArmazenamento.EstoqueCompartilhado))
+            .OrderBy(p => p.Nome)
             .ToListAsync();
+
+        var movimentos = await _db.Movimentos
+            .AsNoTracking()
+            .Where(m => m.CanceladoEm == null && m.Data < mesFim)
+            .ToListAsync();
+
+        var porPublicacao = movimentos.ToLookup(m => m.PublicacaoId);
 
         var itens = new List<RelatorioMensalItem>();
 
         foreach (var pub in publicacoes)
         {
-            var (stockInicial, _, _) = await CalcularSaldosNoMomentoAsync(pub.Id, mesInicio);
+            var todos = porPublicacao[pub.Id].ToList();
+            var noMes = todos.Where(m => m.Data >= mesInicio && m.Data < mesFim).ToList();
 
-            var noMes = movimentosNoMes.FirstOrDefault(g => g.PublicacaoId == pub.Id);
-            var entradas = noMes?.Entradas ?? 0;
-            var ajustes = noMes?.Ajustes ?? 0;
-            var saidasPublicador = noMes?.SaidasPublicador ?? 0;
-            var saidasUsoGeral = noMes?.SaidasUsoGeral ?? 0;
-            var cedencia = noMes?.Cedencia ?? 0;
+            var stockInicial = StockCalculator
+                .CalcularPeriodo(todos, DateTime.MinValue, mesInicio)
+                .StockFinal;
+
+            var stockFinal = StockCalculator
+                .CalcularPeriodo(todos, DateTime.MinValue, mesFim)
+                .StockFinal;
+
+            var saldoBalcao = StockCalculator.CalcularSaldoBalcao(todos);
+            var saldoDeposito = stockFinal - saldoBalcao;
+
+            var entradas = noMes
+                .Where(m => m.Tipo == TipoMovimento.Entrada || m.Tipo == TipoMovimento.Devolucao)
+                .Sum(m => m.Quantidade);
+            var ajustes = noMes.Where(m => m.Tipo == TipoMovimento.Ajuste).Sum(m => m.Quantidade);
+            var saidasPublicador = noMes.Where(m => m.Tipo == TipoMovimento.SaidaPublicador).Sum(m => m.Quantidade);
+            var saidasUsoGeral = noMes.Where(m => m.Tipo == TipoMovimento.SaidaUsoGeral).Sum(m => m.Quantidade);
+            var cedencia = noMes.Where(m => m.Tipo == TipoMovimento.Cedencia).Sum(m => m.Quantidade);
             var saidasTotal = saidasPublicador + cedencia;
-
-            var (stockFinal, saldoBalcao, saldoDeposito) = await CalcularSaldosNoMomentoAsync(pub.Id, mesFim);
 
             itens.Add(new RelatorioMensalItem
             {
@@ -83,27 +92,5 @@ public class RelatorioMensalService
             TotalSaldoDeposito = itens.Sum(i => i.SaldoDeposito),
             TotalStockFinal = itens.Sum(i => i.StockFinal)
         };
-    }
-
-    private async Task<(int Stock, int SaldoBalcao, int SaldoDeposito)> CalcularSaldosNoMomentoAsync(Guid publicacaoId, DateTime momento)
-    {
-        var movimentos = await _db.Movimentos
-            .Where(m => m.PublicacaoId == publicacaoId && m.Data < momento)
-            .ToListAsync();
-
-        var stock = movimentos
-            .Where(m => m.Tipo == TipoMovimento.Entrada).Sum(m => m.Quantidade)
-            + movimentos.Where(m => m.Tipo == TipoMovimento.Ajuste).Sum(m => m.Quantidade)
-            - movimentos.Where(m => m.Tipo == TipoMovimento.SaidaPublicador
-                                  || m.Tipo == TipoMovimento.Cedencia).Sum(m => m.Quantidade);
-
-        var saldoBalcao = movimentos
-            .Where(m => m.Tipo == TipoMovimento.SaidaUsoGeral).Sum(m => m.Quantidade)
-            - movimentos.Where(m => m.Tipo == TipoMovimento.SaidaPublicador
-                                  && m.Origem == OrigemMovimento.Balcao).Sum(m => m.Quantidade);
-
-        var saldoDeposito = stock - saldoBalcao;
-
-        return (stock, saldoBalcao, saldoDeposito);
     }
 }

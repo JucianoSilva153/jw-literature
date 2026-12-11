@@ -11,7 +11,7 @@ namespace JwLiterature.Api.Services;
 
 public class BackupService
 {
-    public const string SchemaVersion = "1.0";
+    public const string SchemaVersion = "2.0";
 
     private static readonly Encoding Utf8NoBom = new UTF8Encoding(false);
 
@@ -53,12 +53,26 @@ public class BackupService
             SchemaVersion = SchemaVersion,
             CreatedAt = DateTime.UtcNow,
             Categorias = await _db.Categorias.AsNoTracking().OrderBy(c => c.Nome).ToListAsync(),
+            Idiomas = await _db.Idiomas.AsNoTracking().OrderBy(i => i.Ordem).ToListAsync(),
             Publicacoes = await _db.Publicacoes.AsNoTracking().OrderBy(p => p.Nome).ToListAsync(),
             Congregacoes = await _db.Congregacoes.AsNoTracking().OrderBy(c => c.Nome).ToListAsync(),
-            Assinaturas = await _db.Assinaturas.AsNoTracking().ToListAsync(),
+            PedidosRecorrentes = await _db.PedidosRecorrentes.AsNoTracking().OrderBy(p => p.PublicacaoId).ToListAsync(),
+            Pedidos = await _db.Pedidos.AsNoTracking().OrderBy(p => p.Data).ToListAsync(),
             Movimentos = await _db.Movimentos.AsNoTracking().OrderBy(m => m.Data).ToListAsync(),
-            PedidosEspeciais = await _db.PedidosEspeciais.AsNoTracking().OrderBy(p => p.DataPedido).ToListAsync(),
             ContagensFisicas = await _db.ContagensFisicas.AsNoTracking().OrderBy(c => c.Data).ToListAsync(),
+            Remessas = await _db.Remessas.AsNoTracking()
+                .Include(r => r.Itens)
+                .OrderBy(r => r.DataCriacao)
+                .ToListAsync(),
+            Entregas = await _db.Entregas.AsNoTracking()
+                .Include(e => e.Itens)
+                .OrderBy(e => e.Data)
+                .ToListAsync(),
+            FechosMensais = await _db.FechosMensais.AsNoTracking()
+                .Include(f => f.Itens)
+                .OrderBy(f => f.Ano)
+                .ThenBy(f => f.Mes)
+                .ToListAsync(),
             Users = await _db.Users.AsNoTracking().OrderBy(u => u.Username).ToListAsync()
         };
     }
@@ -243,30 +257,68 @@ public class BackupService
         var publicacaoIds = document.Publicacoes.Select(p => p.Id).ToHashSet();
         var congregacaoIds = document.Congregacoes.Select(c => c.Id).ToHashSet();
         var categoriaIds = document.Categorias.Select(c => c.Id).ToHashSet();
+        var idiomaIds = document.Idiomas.Select(i => i.Id).ToHashSet();
 
         if (document.Movimentos.Any(m => !publicacaoIds.Contains(m.PublicacaoId)))
             throw new InvalidOperationException("Backup contém movimentos de publicações inexistentes.");
         if (document.Movimentos.Any(m => !congregacaoIds.Contains(m.CongregacaoId)))
             throw new InvalidOperationException("Backup contém movimentos de congregações inexistentes.");
-        if (document.Assinaturas.Any(a => !publicacaoIds.Contains(a.PublicacaoId)))
-            throw new InvalidOperationException("Backup contém assinaturas de publicações inexistentes.");
-        if (document.PedidosEspeciais.Any(p => p.PublicacaoId.HasValue && !publicacaoIds.Contains(p.PublicacaoId.Value)))
-            throw new InvalidOperationException("Backup contém pedidos especiais de publicações inexistentes.");
+        if (document.PedidosRecorrentes.Any(p => !publicacaoIds.Contains(p.PublicacaoId)))
+            throw new InvalidOperationException("Backup contém pedidos recorrentes de publicações inexistentes.");
+        if (document.PedidosRecorrentes.Any(p => !idiomaIds.Contains(p.IdiomaId)))
+            throw new InvalidOperationException("Backup contém pedidos recorrentes de idiomas inexistentes.");
+        if (document.Pedidos.Any(p => p.PublicacaoId.HasValue && !publicacaoIds.Contains(p.PublicacaoId.Value)))
+            throw new InvalidOperationException("Backup contém pedidos de publicações inexistentes.");
+        if (document.Pedidos.Any(p => p.IdiomaId.HasValue && !idiomaIds.Contains(p.IdiomaId.Value)))
+            throw new InvalidOperationException("Backup contém pedidos de idiomas inexistentes.");
+
+        var recorrenteIds = document.PedidosRecorrentes.Select(p => p.Id).ToHashSet();
+        if (document.Pedidos.Any(p => p.RecorrenteId.HasValue && !recorrenteIds.Contains(p.RecorrenteId.Value)))
+            throw new InvalidOperationException("Backup contém pedidos de recorrências inexistentes.");
         if (document.ContagensFisicas.Any(c => !publicacaoIds.Contains(c.PublicacaoId)))
             throw new InvalidOperationException("Backup contém contagens de publicações inexistentes.");
         if (document.Publicacoes.Any(p => p.CategoriaId.HasValue && !categoriaIds.Contains(p.CategoriaId.Value)))
             throw new InvalidOperationException("Backup contém publicações de categorias inexistentes.");
+        if (document.Publicacoes.Any(p => p.IdiomaId.HasValue && !idiomaIds.Contains(p.IdiomaId.Value)))
+            throw new InvalidOperationException("Backup contém publicações de idiomas inexistentes.");
+        if (document.FechosMensais.Any(f => !idiomaIds.Contains(f.IdiomaId)))
+            throw new InvalidOperationException("Backup contém fechos de idiomas inexistentes.");
+        if (document.FechosMensais.SelectMany(f => f.Itens).Any(i => !publicacaoIds.Contains(i.PublicacaoId)))
+            throw new InvalidOperationException("Backup contém fechos com publicações inexistentes.");
+        if (document.Remessas.Any(r => !congregacaoIds.Contains(r.CongregacaoId)))
+            throw new InvalidOperationException("Backup contém remessas de congregações inexistentes.");
+        if (document.Remessas.Any(r => r.IdiomaId.HasValue && !idiomaIds.Contains(r.IdiomaId.Value)))
+            throw new InvalidOperationException("Backup contém remessas de idiomas inexistentes.");
+        if (document.Remessas.SelectMany(r => r.Itens).Any(i => !publicacaoIds.Contains(i.PublicacaoId)))
+            throw new InvalidOperationException("Backup contém remessas com publicações inexistentes.");
+
+        var remessaIds = document.Remessas.Select(r => r.Id).ToHashSet();
+        if (document.Movimentos.Any(m => m.RemessaId.HasValue && !remessaIds.Contains(m.RemessaId.Value)))
+            throw new InvalidOperationException("Backup contém movimentos de remessas inexistentes.");
+
+        if (document.Entregas.Any(e => !congregacaoIds.Contains(e.CongregacaoId)))
+            throw new InvalidOperationException("Backup contém entregas de congregações inexistentes.");
+        if (document.Entregas.SelectMany(e => e.Itens).Any(i => !publicacaoIds.Contains(i.PublicacaoId)))
+            throw new InvalidOperationException("Backup contém entregas com publicações inexistentes.");
+
+        var entregaIds = document.Entregas.Select(e => e.Id).ToHashSet();
+        if (document.Movimentos.Any(m => m.EntregaId.HasValue && !entregaIds.Contains(m.EntregaId.Value)))
+            throw new InvalidOperationException("Backup contém movimentos de entregas inexistentes.");
     }
 
     public static Dictionary<string, int> Counts(BackupDocument document) => new()
     {
         ["Categorias"] = document.Categorias.Count,
+        ["Idiomas"] = document.Idiomas.Count,
         ["Publicações"] = document.Publicacoes.Count,
         ["Congregações"] = document.Congregacoes.Count,
-        ["Assinaturas"] = document.Assinaturas.Count,
+        ["Pedidos recorrentes"] = document.PedidosRecorrentes.Count,
+        ["Pedidos"] = document.Pedidos.Count,
         ["Movimentos"] = document.Movimentos.Count,
-        ["Pedidos Especiais"] = document.PedidosEspeciais.Count,
         ["Contagens Físicas"] = document.ContagensFisicas.Count,
+        ["Remessas"] = document.Remessas.Count,
+        ["Entregas"] = document.Entregas.Count,
+        ["Fechos Mensais"] = document.FechosMensais.Count,
         ["Utilizadores"] = document.Users.Count
     };
 
@@ -283,12 +335,16 @@ public class BackupService
             CurrentCounts = new Dictionary<string, int>
             {
                 ["Categorias"] = await _db.Categorias.CountAsync(),
+                ["Idiomas"] = await _db.Idiomas.CountAsync(),
                 ["Publicações"] = await _db.Publicacoes.CountAsync(),
                 ["Congregações"] = await _db.Congregacoes.CountAsync(),
-                ["Assinaturas"] = await _db.Assinaturas.CountAsync(),
+                ["Pedidos recorrentes"] = await _db.PedidosRecorrentes.CountAsync(),
+                ["Pedidos"] = await _db.Pedidos.CountAsync(),
                 ["Movimentos"] = await _db.Movimentos.CountAsync(),
-                ["Pedidos Especiais"] = await _db.PedidosEspeciais.CountAsync(),
                 ["Contagens Físicas"] = await _db.ContagensFisicas.CountAsync(),
+                ["Remessas"] = await _db.Remessas.CountAsync(),
+                ["Entregas"] = await _db.Entregas.CountAsync(),
+                ["Fechos Mensais"] = await _db.FechosMensais.CountAsync(),
                 ["Utilizadores"] = await _db.Users.CountAsync()
             }
         };
@@ -303,15 +359,27 @@ public class BackupService
 
         // Apagar na ordem inversa das dependências (filhos primeiro).
         await _db.ContagensFisicas.ExecuteDeleteAsync();
-        await _db.PedidosEspeciais.ExecuteDeleteAsync();
+        await _db.Pedidos.ExecuteDeleteAsync();
         await _db.Movimentos.ExecuteDeleteAsync();
-        await _db.Assinaturas.ExecuteDeleteAsync();
+        await _db.FechosMensais.ExecuteDeleteAsync();
+        await _db.Remessas.ExecuteDeleteAsync();
+        await _db.Entregas.ExecuteDeleteAsync();
+        await _db.PedidosRecorrentes.ExecuteDeleteAsync();
         await _db.Congregacoes.ExecuteDeleteAsync();
         await _db.Publicacoes.ExecuteDeleteAsync();
         await _db.Categorias.ExecuteDeleteAsync();
+        await _db.Idiomas.ExecuteDeleteAsync();
         await _db.Users.ExecuteDeleteAsync();
 
         // Inserir respeitando a ordem das FKs.
+        if (document.Idiomas.Count == 0)
+            DbInitializer.SeedIdiomas(_db);
+        else
+        {
+            _db.Idiomas.AddRange(document.Idiomas);
+            await _db.SaveChangesAsync();
+        }
+
         _db.Categorias.AddRange(document.Categorias);
         await _db.SaveChangesAsync();
 
@@ -321,16 +389,25 @@ public class BackupService
         _db.Congregacoes.AddRange(document.Congregacoes);
         await _db.SaveChangesAsync();
 
-        _db.Assinaturas.AddRange(document.Assinaturas);
+        _db.PedidosRecorrentes.AddRange(document.PedidosRecorrentes);
+        await _db.SaveChangesAsync();
+
+        _db.Pedidos.AddRange(document.Pedidos);
+        await _db.SaveChangesAsync();
+
+        _db.Remessas.AddRange(document.Remessas);
+        await _db.SaveChangesAsync();
+
+        _db.Entregas.AddRange(document.Entregas);
         await _db.SaveChangesAsync();
 
         _db.Movimentos.AddRange(document.Movimentos);
         await _db.SaveChangesAsync();
 
-        _db.PedidosEspeciais.AddRange(document.PedidosEspeciais);
+        _db.ContagensFisicas.AddRange(document.ContagensFisicas);
         await _db.SaveChangesAsync();
 
-        _db.ContagensFisicas.AddRange(document.ContagensFisicas);
+        _db.FechosMensais.AddRange(document.FechosMensais);
         await _db.SaveChangesAsync();
 
         var reSeeded = false;
