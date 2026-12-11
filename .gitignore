@@ -32,3 +32,10 @@ docker-compose.override.yml
 ## OS
 .DS_Store
 Thumbs.db
+
+## Documentos oficiais / analise local (nao versionar)
+docs/ajudas site jw hub/
+docs/analise/
+docs/*.pdf
+docs/documento literatura em md.md
+docs/apendice tabela *.png

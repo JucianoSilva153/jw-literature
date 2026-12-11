@@ -14,6 +14,10 @@ scripts/migrate-sqlite-to-postgres.py   Migração de dados SQLite -> Postgres
 .github/workflows/ci-cd.yml             CI (testes/build) + CD (Render deploy hook)
 ```
 
+## Documentação de evolução
+
+O plano por fases (âmbito, modelo de dados, API, UI, testes e critérios de aceitação) está em [`docs/fases/`](docs/fases/README.md).
+
 ## Desenvolvimento local
 
 1. Subir o Postgres:
