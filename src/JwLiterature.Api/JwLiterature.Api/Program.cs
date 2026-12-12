@@ -1,7 +1,9 @@
 using System.Text.Json.Serialization;
+using System.Threading.RateLimiting;
 using JwLiterature.Api.Data;
 using JwLiterature.Api.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
@@ -9,6 +11,10 @@ using Npgsql;
 var builder = WebApplication.CreateBuilder(args);
 
 var connectionString = BuildConnectionString(builder.Configuration);
+
+// Fora de desenvolvimento nao ha senha por omissao: sem ela a API recusa-se a iniciar.
+if (!builder.Environment.IsDevelopment())
+    DbInitializer.RequireAdminPassword(builder.Configuration);
 
 builder.Services.AddDbContext<JwLiteratureDbContext>(options =>
     options.UseNpgsql(connectionString));
@@ -23,6 +29,7 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
+        options.Cookie.Name = "jw-literature";
         options.Cookie.HttpOnly = true;
         options.Cookie.SameSite = SameSiteMode.Lax;
         options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
@@ -41,6 +48,22 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     });
 
 builder.Services.AddAuthorization();
+
+// Trava quem tenta adivinhar a senha: 10 tentativas por minuto e por endereco.
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddPolicy("login", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.Connection.RemoteIpAddress?.ToString() ?? "",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(1) }));
+});
+
+// Guardar as chaves das sessoes evita que cada deploy obrigue todos a entrar de novo.
+var keysDirectory = builder.Configuration["DataProtection:Directory"];
+if (!string.IsNullOrWhiteSpace(keysDirectory))
+    builder.Services.AddDataProtection()
+        .SetApplicationName("jw-literature")
+        .PersistKeysToFileSystem(new DirectoryInfo(keysDirectory));
 
 builder.Services.AddScoped<PublicacaoService>();
 builder.Services.AddScoped<CongregacaoService>();
@@ -88,17 +111,26 @@ if (app.Environment.IsDevelopment())
 app.UseDefaultFiles();
 app.UseStaticFiles();
 
+app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+// Usado pelo Docker e pelo deploy: so responde 200 se a base de dados estiver acessivel.
+app.MapGet("/health", async (JwLiteratureDbContext db, CancellationToken ct) =>
+    await db.Database.CanConnectAsync(ct)
+        ? Results.Ok(new { status = "ok" })
+        : Results.StatusCode(StatusCodes.Status503ServiceUnavailable));
+
+app.MapFallback("/api/{**path}", () => Results.NotFound());
 app.MapFallbackToFile("index.html");
 
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<JwLiteratureDbContext>();
     db.Database.MigrateAsync().GetAwaiter().GetResult();
-    JwLiterature.Api.Data.DbInitializer.Seed(app.Configuration, db);
+    DbInitializer.Seed(app.Configuration, db);
 }
 
 app.Run();

@@ -50,11 +50,19 @@ public static class DbInitializer
         db.SaveChanges();
     }
 
+    public static void RequireAdminPassword(IConfiguration config)
+    {
+        if (string.IsNullOrWhiteSpace(config["Auth:PasswordHash"]) && string.IsNullOrWhiteSpace(config["Auth:Password"]))
+            throw new InvalidOperationException("Define Auth__Password (ou Auth__PasswordHash) para o administrador inicial.");
+    }
+
     private static Models.User BuildAdmin(IConfiguration config)
     {
+        RequireAdminPassword(config);
+
         var passwordHash = config["Auth:PasswordHash"];
         if (string.IsNullOrWhiteSpace(passwordHash))
-            passwordHash = Services.PasswordHasher.Hash(config["Auth:Password"] ?? "admin");
+            passwordHash = Services.PasswordHasher.Hash(config["Auth:Password"]!);
 
         return new Models.User
         {

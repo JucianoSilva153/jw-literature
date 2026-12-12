@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace JwLiterature.Api.Controllers;
 
@@ -18,6 +19,7 @@ public class AuthController : ControllerBase
     public AuthController(AuthService auth) => _auth = auth;
 
     [HttpPost("login")]
+    [EnableRateLimiting("login")]
     public async Task<IActionResult> Login([FromBody] LoginRequest request)
     {
         var user = await _auth.FindByCredentialsAsync(request.Username, request.Password);
