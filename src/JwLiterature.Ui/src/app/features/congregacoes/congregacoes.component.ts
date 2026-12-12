@@ -1,6 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { CongregacaoService, Congregacao } from '../../core/services/congregacao.service';
+import {
+  CongregacaoService,
+  Congregacao,
+  CongregacaoRequest,
+  TipoCongregacao
+} from '../../core/services/congregacao.service';
 import { NotificationService } from '../../core/services/notification.service';
 import { ModalComponent } from '../../shared/components/modal.component';
 import { ConfirmDialogComponent } from '../../shared/components/confirm-dialog.component';
@@ -20,7 +25,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
             </span>
           </div>
           <h1 class="font-headline-xl text-headline-xl text-on-surface mt-space-xs">Congregações</h1>
-          <p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Gestão de congregações locais atendidas pelo depósito</p>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Congregações e grupos do grupo de recebimento</p>
         </div>
         <button
           class="inline-flex items-center justify-center gap-space-xs px-space-lg py-2.5 rounded-lg bg-primary hover:bg-primary-container text-on-primary hover:text-on-primary-container font-headline-sm text-headline-sm shadow-md transition-all active:scale-[0.98] cursor-pointer self-start sm:self-auto"
@@ -36,17 +41,25 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
       } @else {
         <div class="w-full max-w-4xl flex flex-col gap-space-sm mt-space-lg">
           @for (c of congregacoes(); track c.id) {
-            <div class="group flex items-center justify-between p-space-md rounded-xl bg-surface-container-lowest shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-md hover:bg-surface-container-low transition-all">
+            <div class="group flex items-center justify-between p-space-md rounded-xl bg-surface-container-lowest shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-md hover:bg-surface-container-low transition-all"
+                 [class.opacity-60]="!c.ativa">
               <div class="flex items-center gap-space-md min-w-0">
                 <div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary group-hover:bg-primary-fixed group-hover:text-on-primary-fixed transition-colors flex-shrink-0">
-                  <span class="material-symbols-outlined text-[22px]">apartment</span>
+                  <span class="material-symbols-outlined text-[22px]">{{ tipoIcon(c.tipo) }}</span>
                 </div>
                 <div class="flex flex-col min-w-0">
-                  <span class="font-headline-sm text-headline-sm text-on-surface truncate">{{ c.nome }}</span>
+                  <div class="flex items-center gap-space-xs flex-wrap">
+                    <span class="font-headline-sm text-headline-sm text-on-surface truncate">{{ c.nome }}</span>
+                    <span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-caption text-caption">{{ tipoLabel(c.tipo) }}</span>
+                  </div>
                   <span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5 mt-0.5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
-                    Ativa
+                    <span class="w-1.5 h-1.5 rounded-full" [class.bg-primary]="c.ativa" [class.bg-outline]="!c.ativa"></span>
+                    {{ c.ativa ? 'Ativa' : 'Inativa' }}
+                    @if (c.contacto) { · {{ c.contacto }} }
                   </span>
+                  @if (c.enderecoEntrega) {
+                    <span class="font-caption text-caption text-on-surface-variant">{{ c.enderecoEntrega }}</span>
+                  }
                 </div>
               </div>
               <div class="flex items-center gap-space-xs ml-space-md flex-shrink-0">
@@ -94,7 +107,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
             <span class="material-symbols-outlined text-[20px]">close</span>
           </button>
         </div>
-        <form class="flex flex-col" [formGroup]="form" (ngSubmit)="save()">
+        <form class="flex flex-col gap-space-md" [formGroup]="form" (ngSubmit)="save()">
           <div class="flex flex-col gap-space-xs">
             <label class="font-table-header text-table-header uppercase text-on-surface-variant tracking-wider" for="congregation-name-input">
               Nome da Congregação
@@ -112,10 +125,47 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
             @if (form.controls.nome.invalid && form.controls.nome.touched) {
               <span class="font-caption text-caption text-error">O nome é obrigatório.</span>
             }
-            <span class="font-caption text-caption text-on-surface-variant mt-1">
-              Esta denominação será utilizada em guias de remessa e movimentos de stock.
-            </span>
           </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+            <div class="flex flex-col gap-space-xs">
+              <label class="font-table-header text-table-header uppercase text-on-surface-variant tracking-wider" for="cong-tipo">Tipo</label>
+              <select id="cong-tipo" formControlName="tipo"
+                class="w-full h-11 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md outline-none shadow-sm">
+                @for (tipo of tipos; track tipo.valor) {
+                  <option [value]="tipo.valor">{{ tipo.label }}</option>
+                }
+              </select>
+            </div>
+            <div class="flex items-end pb-2">
+              <label class="flex items-center gap-space-sm font-body-sm text-body-sm text-on-surface">
+                <input type="checkbox" formControlName="ativa" class="w-4 h-4 accent-[var(--color-primary)]" />
+                Ativa
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+            <div class="flex flex-col gap-space-xs">
+              <label class="font-table-header text-table-header uppercase text-on-surface-variant tracking-wider" for="cong-contacto">Contacto</label>
+              <input id="cong-contacto" formControlName="contacto" type="text"
+                class="w-full h-11 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md outline-none shadow-sm"
+                placeholder="Nome/telefone do contacto" />
+            </div>
+            <div class="flex flex-col gap-space-xs">
+              <label class="font-table-header text-table-header uppercase text-on-surface-variant tracking-wider" for="cong-endereco">Endereço de entrega</label>
+              <input id="cong-endereco" formControlName="enderecoEntrega" type="text"
+                class="w-full h-11 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md outline-none shadow-sm"
+                placeholder="Endereço" />
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-space-xs">
+            <label class="font-table-header text-table-header uppercase text-on-surface-variant tracking-wider" for="cong-obs">Observações</label>
+            <textarea id="cong-obs" formControlName="observacoes" rows="2"
+              class="w-full bg-surface-container-lowest rounded-lg p-3 font-body-md outline-none shadow-sm resize-none"></textarea>
+          </div>
+
           <div class="px-space-xl -mx-space-xl py-space-lg bg-surface-container-low flex items-center justify-end gap-space-sm mt-space-md">
             <button
               class="px-space-md py-2 rounded-lg bg-surface-container-lowest hover:bg-surface-container-high text-on-surface font-headline-sm text-headline-sm shadow-sm transition-colors cursor-pointer"
@@ -156,8 +206,19 @@ export class CongregacoesComponent {
   editingId = signal<string | null>(null);
   deleteCandidate = signal<Congregacao | null>(null);
 
+  readonly tipos: { valor: TipoCongregacao; label: string }[] = [
+    { valor: 'Congregacao', label: 'Congregação' },
+    { valor: 'GrupoTestemunho', label: 'Grupo de testemunho' },
+    { valor: 'Deposito', label: 'Depósito' },
+  ];
+
   form = this.fb.group({
     nome: ['', Validators.required],
+    tipo: ['Congregacao' as TipoCongregacao],
+    ativa: [true],
+    contacto: [''],
+    enderecoEntrega: [''],
+    observacoes: [''],
   });
 
   constructor() {
@@ -180,13 +241,27 @@ export class CongregacoesComponent {
 
   openCreate() {
     this.editingId.set(null);
-    this.form.reset();
+    this.form.reset({
+      nome: '',
+      tipo: 'Congregacao',
+      ativa: true,
+      contacto: '',
+      enderecoEntrega: '',
+      observacoes: '',
+    });
     this.modalOpen.set(true);
   }
 
   openEdit(c: Congregacao) {
     this.editingId.set(c.id);
-    this.form.patchValue({ nome: c.nome });
+    this.form.patchValue({
+      nome: c.nome,
+      tipo: c.tipo,
+      ativa: c.ativa,
+      contacto: c.contacto ?? '',
+      enderecoEntrega: c.enderecoEntrega ?? '',
+      observacoes: c.observacoes ?? '',
+    });
     this.modalOpen.set(true);
   }
 
@@ -201,12 +276,21 @@ export class CongregacoesComponent {
       return;
     }
     this.saving.set(true);
-    const nome = this.form.value.nome!.trim();
-    const id = this.editingId();
 
+    const v = this.form.value;
+    const payload: CongregacaoRequest = {
+      nome: v.nome!.trim(),
+      tipo: v.tipo as TipoCongregacao,
+      ativa: v.ativa ?? true,
+      contacto: v.contacto?.trim() || null,
+      enderecoEntrega: v.enderecoEntrega?.trim() || null,
+      observacoes: v.observacoes?.trim() || null,
+    };
+
+    const id = this.editingId();
     const request = id
-      ? this.service.update(id, { nome })
-      : this.service.create({ nome });
+      ? this.service.update(id, payload)
+      : this.service.create(payload);
 
     request.subscribe({
       next: () => {
@@ -215,9 +299,9 @@ export class CongregacoesComponent {
         this.notify.success(id ? 'Congregação atualizada' : 'Congregação criada');
         this.load();
       },
-      error: () => {
+      error: (err) => {
         this.saving.set(false);
-        this.notify.error('Erro ao guardar a congregação');
+        this.notify.error(err?.error?.error ?? 'Erro ao guardar a congregação');
       }
     });
   }
@@ -229,10 +313,26 @@ export class CongregacoesComponent {
         this.deleteCandidate.set(null);
         this.load();
       },
-      error: () => {
-        this.notify.error('Erro ao eliminar a congregação');
+      error: (err) => {
+        this.notify.error(err?.error?.error ?? 'Erro ao eliminar a congregação');
         this.deleteCandidate.set(null);
       }
     });
+  }
+
+  tipoLabel(tipo: TipoCongregacao): string {
+    switch (tipo) {
+      case 'GrupoTestemunho': return 'Grupo de testemunho';
+      case 'Deposito': return 'Depósito';
+      default: return 'Congregação';
+    }
+  }
+
+  tipoIcon(tipo: TipoCongregacao): string {
+    switch (tipo) {
+      case 'GrupoTestemunho': return 'groups';
+      case 'Deposito': return 'warehouse';
+      default: return 'apartment';
+    }
   }
 }

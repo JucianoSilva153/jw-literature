@@ -1,0 +1,50 @@
+# Copiar para /opt/apps/jw-literature/compose.yml na VPS. IMAGE e definida pelo vps-deploy.
+services:
+  app:
+    image: ${IMAGE}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__DefaultConnection: "Host=db;Port=5432;Database=jwliterature;Username=jwliterature;Password=${DB_PASSWORD:?}"
+      Auth__Username: ${AUTH_USERNAME:?}
+      Auth__Password: ${AUTH_PASSWORD:?}
+    ports:
+      - "127.0.0.1:5102:8080"
+    networks:
+      - default
+      - interna
+    volumes:
+      - ./data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: jwliterature
+      POSTGRES_USER: jwliterature
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?}
+    # Sem "ports": a base so e acessivel pela app, numa rede sem saida para a internet.
+    networks:
+      - interna
+    volumes:
+      - ./db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jwliterature -d jwliterature"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  interna:
+    internal: true

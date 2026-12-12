@@ -15,12 +15,10 @@ public class StockController : ControllerBase
     public StockController(StockService service) => _service = service;
 
     [HttpGet]
-    [AllowAnonymous]
     public async Task<ActionResult<List<StockResponse>>> GetAll()
         => Ok(await _service.GetAllStockAsync());
 
     [HttpGet("{publicacaoId:guid}")]
-    [AllowAnonymous]
     public async Task<ActionResult<StockResponse>> GetByPublicacao(Guid publicacaoId)
     {
         var result = await _service.GetStockAsync(publicacaoId);

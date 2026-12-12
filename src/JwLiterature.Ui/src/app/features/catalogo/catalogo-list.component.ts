@@ -1,11 +1,32 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink, ActivatedRoute } from '@angular/router';
 import { ReactiveFormsModule, FormControl } from '@angular/forms';
-import { PublicacaoService, Publicacao } from '../../core/services/publicacao.service';
+import { PublicacaoService, Publicacao, TipoItem, LocalArmazenamento } from '../../core/services/publicacao.service';
 import { CategoriaService } from '../../core/services/categoria.service';
+import { IdiomaService, Idioma } from '../../core/services/idioma.service';
 import { NotificationService } from '../../core/services/notification.service';
 import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner.component';
 import { ConfirmDialogComponent } from '../../shared/components/confirm-dialog.component';
+
+const TIPO_LABELS: Record<TipoItem, string> = {
+  Outro: 'Outro',
+  Periodico: 'Periódico',
+  Livro: 'Livro',
+  Brochura: 'Brochura',
+  Folheto: 'Folheto',
+  Convite: 'Convite',
+  Cartaz: 'Cartaz',
+  Equipamento: 'Equipamento',
+  Formulario: 'Formulário',
+};
+
+const LOCAL_LABELS: Record<LocalArmazenamento, string> = {
+  EstoqueCongregacao: 'Congregação',
+  EstoqueCompartilhado: 'Compartilhado',
+  Equipamento: 'Equipamento',
+  GrupoTestemunho: 'Grupo de testemunho',
+  Nenhum: 'Sem stock',
+};
 
 @Component({
   selector: 'app-catalogo-list',
@@ -26,13 +47,13 @@ import { ConfirmDialogComponent } from '../../shared/components/confirm-dialog.c
       </div>
 
       <!-- Filters -->
-      <div class="flex flex-col md:flex-row gap-space-md mb-space-md">
-        <div class="relative flex-1">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-space-sm mb-space-md">
+        <div class="relative lg:col-span-2">
           <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg pointer-events-none">search</span>
           <input
             [formControl]="searchControl"
             class="w-full h-10 pl-10 pr-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-sm transition-all"
-            placeholder="Pesquisar por nome ou código..."
+            placeholder="Pesquisar por nome, código ou símbolo..."
             type="text" />
         </div>
         <select [formControl]="categoriaControl"
@@ -45,8 +66,22 @@ import { ConfirmDialogComponent } from '../../shared/components/confirm-dialog.c
         <select [formControl]="idiomaControl"
           class="h-10 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-sm cursor-pointer appearance-none">
           <option value="">Todos os idiomas</option>
-          @for (idioma of idiomas(); track idioma) {
-            <option [value]="idioma">{{ idioma }}</option>
+          @for (idioma of idiomas(); track idioma.id) {
+            <option [value]="idioma.id">{{ idioma.nome }}</option>
+          }
+        </select>
+        <select [formControl]="tipoControl"
+          class="h-10 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-sm cursor-pointer appearance-none">
+          <option value="">Todos os tipos</option>
+          @for (tipo of tipos; track tipo.valor) {
+            <option [value]="tipo.valor">{{ tipo.label }}</option>
+          }
+        </select>
+        <select [formControl]="localControl"
+          class="h-10 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-sm cursor-pointer appearance-none">
+          <option value="">Todos os locais</option>
+          @for (local of locais; track local.valor) {
+            <option [value]="local.valor">{{ local.label }}</option>
           }
         </select>
       </div>
@@ -56,7 +91,7 @@ import { ConfirmDialogComponent } from '../../shared/components/confirm-dialog.c
         <app-loading-spinner />
       } @else {
         <div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-x-auto">
-          <div class="min-w-[720px]">
+          <div class="min-w-[960px]">
             <table class="w-full">
             <thead>
               <tr class="bg-surface-container-low">
@@ -64,23 +99,48 @@ import { ConfirmDialogComponent } from '../../shared/components/confirm-dialog.c
                 <th class="font-table-header text-table-header text-on-surface-variant uppercase tracking-wider text-left px-space-lg py-space-sm">Nome</th>
                 <th class="font-table-header text-table-header text-on-surface-variant uppercase tracking-wider text-left px-space-lg py-space-sm">Idioma</th>
                 <th class="font-table-header text-table-header text-on-surface-variant uppercase tracking-wider text-left px-space-lg py-space-sm">Categoria</th>
-                <th class="font-table-header text-table-header text-on-surface-variant uppercase tracking-wider text-center px-space-lg py-space-sm">Tipo</th>
+                <th class="font-table-header text-table-header text-on-surface-variant uppercase tracking-wider text-left px-space-lg py-space-sm">Tipo / Formato</th>
+                <th class="font-table-header text-table-header text-on-surface-variant uppercase tracking-wider text-left px-space-lg py-space-sm">Local</th>
+                <th class="font-table-header text-table-header text-on-surface-variant uppercase tracking-wider text-center px-space-lg py-space-sm">Estado</th>
                 <th class="font-table-header text-table-header text-on-surface-variant uppercase tracking-wider text-right px-space-lg py-space-sm">Ações</th>
               </tr>
             </thead>
             <tbody>
               @for (pub of filtered(); track pub.id) {
-                <tr class="border-t border-outline-variant/30 hover:bg-surface-container-low/50 transition-colors">
+                <tr class="border-t border-outline-variant/30 hover:bg-surface-container-low/50 transition-colors"
+                    [class.opacity-60]="!pub.ativo">
                   <td class="px-space-lg py-space-sm font-numeric-table text-numeric-table text-on-surface-variant">{{ pub.codigo || '—' }}</td>
-                  <td class="px-space-lg py-space-sm font-body-md text-body-md text-on-surface font-medium">{{ pub.nome }}</td>
+                  <td class="px-space-lg py-space-sm">
+                    <div class="flex flex-col">
+                      <span class="font-body-md text-body-md text-on-surface font-medium">{{ pub.nome }}</span>
+                      @if (pub.simbolo) {
+                        <span class="font-caption text-caption text-on-surface-variant font-numeric-table">{{ pub.simbolo }}</span>
+                      }
+                    </div>
+                  </td>
                   <td class="px-space-lg py-space-sm font-body-md text-body-md text-on-surface-variant">{{ pub.idioma }}</td>
                   <td class="px-space-lg py-space-sm font-body-md text-body-md text-on-surface-variant">{{ pub.categoriaNome || '—' }}</td>
+                  <td class="px-space-lg py-space-sm">
+                    <div class="flex flex-col">
+                      <span class="font-body-sm text-body-sm text-on-surface">{{ tipoLabel(pub.tipoItem) }}</span>
+                      <span class="font-caption text-caption text-on-surface-variant">{{ formatoLabel(pub.formato) }}{{ pub.edicao ? ' · ' + pub.edicao : '' }}</span>
+                    </div>
+                  </td>
+                  <td class="px-space-lg py-space-sm">
+                    <span class="inline-flex items-center px-space-sm py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-caption text-caption">
+                      {{ localLabel(pub.localArmazenamento) }}
+                    </span>
+                  </td>
                   <td class="px-space-lg py-space-sm text-center">
-                    @if (pub.ehPeriodico) {
-                      <span class="inline-flex items-center px-space-md py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-caption text-caption">Periódico</span>
-                    } @else {
-                      <span class="inline-flex items-center px-space-md py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-caption text-caption">Publicação</span>
-                    }
+                    <div class="flex flex-col items-center gap-1">
+                      @if (!pub.ativo) {
+                        <span class="inline-flex items-center px-space-md py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-caption text-caption">Inativo</span>
+                      } @else if (pub.ehPedidoEspecial) {
+                        <span class="inline-flex items-center px-space-md py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-caption text-caption">Especial</span>
+                      } @else {
+                        <span class="inline-flex items-center px-space-md py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-caption text-caption">Ativo</span>
+                      }
+                    </div>
                   </td>
                   <td class="px-space-lg py-space-sm">
                     <div class="flex items-center justify-end gap-1">
@@ -100,7 +160,7 @@ import { ConfirmDialogComponent } from '../../shared/components/confirm-dialog.c
                 </tr>
               } @empty {
                 <tr>
-                  <td colspan="6" class="px-space-lg py-10 text-center font-body-md text-body-md text-outline">
+                  <td colspan="8" class="px-space-lg py-10 text-center font-body-md text-body-md text-outline">
                     Nenhuma publicação encontrada.
                   </td>
                 </tr>
@@ -120,18 +180,41 @@ import { ConfirmDialogComponent } from '../../shared/components/confirm-dialog.c
 export class CatalogoListComponent {
   private pubService = inject(PublicacaoService);
   private catService = inject(CategoriaService);
+  private idiomaService = inject(IdiomaService);
   private notify = inject(NotificationService);
   private route = inject(ActivatedRoute);
 
   publicacoes = signal<Publicacao[]>([]);
   categorias = signal<{ id: string; nome: string }[]>([]);
-  idiomas = signal<string[]>([]);
+  idiomas = signal<Idioma[]>([]);
   loading = signal(true);
   deleteCandidate = signal<Publicacao | null>(null);
+
+  readonly tipos: { valor: TipoItem; label: string }[] = [
+    { valor: 'Outro', label: 'Outro' },
+    { valor: 'Periodico', label: 'Periódico' },
+    { valor: 'Livro', label: 'Livro' },
+    { valor: 'Brochura', label: 'Brochura' },
+    { valor: 'Folheto', label: 'Folheto' },
+    { valor: 'Convite', label: 'Convite' },
+    { valor: 'Cartaz', label: 'Cartaz' },
+    { valor: 'Equipamento', label: 'Equipamento' },
+    { valor: 'Formulario', label: 'Formulário' },
+  ];
+
+  readonly locais: { valor: LocalArmazenamento; label: string }[] = [
+    { valor: 'EstoqueCongregacao', label: 'Congregação' },
+    { valor: 'EstoqueCompartilhado', label: 'Compartilhado' },
+    { valor: 'Equipamento', label: 'Equipamento' },
+    { valor: 'GrupoTestemunho', label: 'Grupo de testemunho' },
+    { valor: 'Nenhum', label: 'Sem stock' },
+  ];
 
   searchControl = new FormControl('');
   categoriaControl = new FormControl('');
   idiomaControl = new FormControl('');
+  tipoControl = new FormControl('');
+  localControl = new FormControl('');
 
   constructor() {
     this.route.queryParamMap.subscribe(params => {
@@ -148,7 +231,6 @@ export class CatalogoListComponent {
     this.pubService.getAll().subscribe({
       next: (data) => {
         this.publicacoes.set(data);
-        this.idiomas.set([...new Set(data.map(p => p.idioma).filter(Boolean))].sort());
         this.loading.set(false);
       },
       error: () => {
@@ -159,17 +241,40 @@ export class CatalogoListComponent {
     this.catService.getAll().subscribe({
       next: (cats) => this.categorias.set(cats),
     });
+    this.idiomaService.getAll().subscribe({
+      next: (idiomas) => this.idiomas.set(idiomas),
+    });
   }
 
   filtered(): Publicacao[] {
     const search = this.searchControl.value?.toLowerCase() ?? '';
     const catId = this.categoriaControl.value;
-    const idioma = this.idiomaControl.value;
+    const idiomaId = this.idiomaControl.value;
+    const tipo = this.tipoControl.value;
+    const local = this.localControl.value;
     return this.publicacoes().filter(p =>
-      (!search || p.nome.toLowerCase().includes(search) || (p.codigo ?? '').toLowerCase().includes(search)) &&
+      (!search || p.nome.toLowerCase().includes(search)
+        || (p.codigo ?? '').toLowerCase().includes(search)
+        || (p.simbolo ?? '').toLowerCase().includes(search)) &&
       (!catId || p.categoriaId === catId) &&
-      (!idioma || p.idioma === idioma)
+      (!idiomaId || p.idiomaId === idiomaId) &&
+      (!tipo || p.tipoItem === tipo) &&
+      (!local || p.localArmazenamento === local)
     );
+  }
+
+  tipoLabel(tipo: TipoItem): string {
+    return TIPO_LABELS[tipo] ?? tipo;
+  }
+
+  formatoLabel(formato: string): string {
+    return formato === 'LetrasGrandes' ? 'Letras grandes'
+      : formato === 'LinguaSinais' ? 'Língua de sinais'
+      : formato;
+  }
+
+  localLabel(local: LocalArmazenamento): string {
+    return LOCAL_LABELS[local] ?? local;
   }
 
   confirmDelete(pub: Publicacao) {

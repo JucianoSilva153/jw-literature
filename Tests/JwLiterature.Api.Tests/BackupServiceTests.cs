@@ -49,7 +49,7 @@ public class BackupServiceTests : IDisposable
     {
         var (pubId, congId) = _source.SeedBase(ehPeriodico: true);
         await _source.AdicionarMovimentoAsync(pubId, congId, TipoMovimento.Entrada, 5, new DateTime(2025, 1, 1));
-        await _source.AdicionarAssinaturaAsync(pubId, 3);
+        await _source.AdicionarPedidoRecorrenteAsync(pubId, 3);
         await new CategoriaService(_source.Db).CreateAsync(new CategoriaRequest { Nome = "Revista" });
 
         var item = await _service.CreateBackupAsync("manual");
@@ -64,7 +64,7 @@ public class BackupServiceTests : IDisposable
         Assert.Single(doc.Publicacoes);
         Assert.Single(doc.Congregacoes);
         Assert.Single(doc.Movimentos);
-        Assert.Single(doc.Assinaturas);
+        Assert.Single(doc.PedidosRecorrentes);
     }
 
     [Fact]
@@ -72,7 +72,7 @@ public class BackupServiceTests : IDisposable
     {
         var (pubId, congId) = _source.SeedBase();
         await _source.AdicionarMovimentoAsync(pubId, congId, TipoMovimento.SaidaPublicador, 2, new DateTime(2025, 2, 1));
-        await _source.AdicionarAssinaturaAsync(pubId, 1);
+        await _source.AdicionarPedidoRecorrenteAsync(pubId, 1);
 
         var backup = await _service.CreateBackupAsync("manual");
         var bytes = _service.ReadFile(backup.Id, physical: false)!;
@@ -82,7 +82,7 @@ public class BackupServiceTests : IDisposable
 
         var preview = await targetService.PreviewAsync(bytes);
         var totalBackup = preview.BackupCounts.Values.Sum();
-        Assert.Equal(4, totalBackup);
+        Assert.Equal(5, totalBackup);
 
         var result = await targetService.RestoreAsync(bytes);
 
@@ -91,7 +91,101 @@ public class BackupServiceTests : IDisposable
         Assert.Single(target.Db.Publicacoes);
         Assert.Single(target.Db.Congregacoes);
         Assert.Single(target.Db.Movimentos);
-        Assert.Single(target.Db.Assinaturas);
+        Assert.Single(target.Db.PedidosRecorrentes);
+    }
+
+    [Fact]
+    public async Task Backup_Inclui_E_Restaura_FechosMensais()
+    {
+        var idioma = _source.SeedIdioma();
+        _source.SeedBase();
+        var fechos = new FechoMensalService(_source.Db);
+        await fechos.CreateAsync(new CriarFechoRequest { Ano = 2026, Mes = 9, IdiomaId = idioma.Id });
+
+        var backup = await _service.CreateBackupAsync("manual");
+        var json = await File.ReadAllTextAsync(_service.ResolveJsonPath(backup.Id)!);
+        var doc = JsonSerializer.Deserialize<BackupDocument>(json);
+
+        Assert.Single(doc!.FechosMensais);
+        Assert.Single(doc.FechosMensais[0].Itens);
+
+        var bytes = _service.ReadFile(backup.Id, physical: false)!;
+        using var target = new TestDb();
+        var targetService = CreateService(target.Db, Path.Combine(Path.GetTempPath(), $"jwlit-fecho-{Guid.NewGuid():N}"));
+
+        await targetService.RestoreAsync(bytes);
+
+        Assert.Single(target.Db.FechosMensais);
+        Assert.Single(target.Db.FechosMensaisItens);
+    }
+
+    [Fact]
+    public async Task Backup_Inclui_E_Restaura_Remessas()
+    {
+        var (pub, cong) = _source.SeedBase();
+        var remessas = new RemessaService(_source.Db);
+        var remessa = await remessas.CreateAsync(new CriarRemessaRequest
+        {
+            Numero = "R-2026-001",
+            CongregacaoId = cong,
+            Itens = new List<RemessaItemRequest>
+            {
+                new() { PublicacaoId = pub, QuantidadeEnviada = 5 }
+            }
+        });
+        await remessas.ReceberAsync(remessa.Id, new DateTime(2026, 9, 10));
+
+        var backup = await _service.CreateBackupAsync("manual");
+        var json = await File.ReadAllTextAsync(_service.ResolveJsonPath(backup.Id)!);
+        var doc = JsonSerializer.Deserialize<BackupDocument>(json);
+
+        Assert.Single(doc!.Remessas);
+        Assert.Single(doc.Remessas[0].Itens);
+        Assert.Single(doc.Movimentos, m => m.RemessaId == remessa.Id);
+
+        var bytes = _service.ReadFile(backup.Id, physical: false)!;
+        using var target = new TestDb();
+        var targetService = CreateService(target.Db, Path.Combine(Path.GetTempPath(), $"jwlit-remessa-{Guid.NewGuid():N}"));
+
+        await targetService.RestoreAsync(bytes);
+
+        Assert.Single(target.Db.Remessas);
+        Assert.Single(target.Db.RemessasItens);
+        Assert.Single(target.Db.Movimentos, m => m.RemessaId == remessa.Id);
+    }
+
+    [Fact]
+    public async Task Backup_Inclui_E_Restaura_Pedidos()
+    {
+        var idioma = _source.SeedIdioma();
+        var (pub, _) = _source.SeedBase();
+        var pedidos = new PedidoService(_source.Db, new FechoMensalService(_source.Db));
+
+        await pedidos.CreateAsync(new PedidoRequest { PublicacaoId = pub, Quantidade = 3 });
+        var recorrentes = new PedidoRecorrenteService(_source.Db, pedidos);
+        await recorrentes.CreateAsync(new PedidoRecorrenteRequest
+        {
+            PublicacaoId = pub,
+            IdiomaId = idioma.Id,
+            Formato = Formato.Regular,
+            Quantidade = 5
+        });
+
+        var backup = await _service.CreateBackupAsync("manual");
+        var json = await File.ReadAllTextAsync(_service.ResolveJsonPath(backup.Id)!);
+        var doc = JsonSerializer.Deserialize<BackupDocument>(json);
+
+        Assert.Single(doc!.Pedidos);
+        Assert.Single(doc.PedidosRecorrentes);
+
+        var bytes = _service.ReadFile(backup.Id, physical: false)!;
+        using var target = new TestDb();
+        var targetService = CreateService(target.Db, Path.Combine(Path.GetTempPath(), $"jwlit-pedidos-{Guid.NewGuid():N}"));
+
+        await targetService.RestoreAsync(bytes);
+
+        Assert.Single(target.Db.Pedidos);
+        Assert.Single(target.Db.PedidosRecorrentes);
     }
 
     [Fact]

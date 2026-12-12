@@ -37,7 +37,12 @@ public class CongregacaoService
         var entity = new Congregacao
         {
             Id = Guid.NewGuid(),
-            Nome = request.Nome.Trim()
+            Nome = request.Nome.Trim(),
+            Tipo = request.Tipo,
+            Ativa = request.Ativa,
+            Contacto = Normalizar(request.Contacto),
+            EnderecoEntrega = Normalizar(request.EnderecoEntrega),
+            Observacoes = Normalizar(request.Observacoes)
         };
 
         _db.Congregacoes.Add(entity);
@@ -63,6 +68,12 @@ public class CongregacaoService
         }
 
         entity.Nome = trimmed;
+        entity.Tipo = request.Tipo;
+        entity.Ativa = request.Ativa;
+        entity.Contacto = Normalizar(request.Contacto);
+        entity.EnderecoEntrega = Normalizar(request.EnderecoEntrega);
+        entity.Observacoes = Normalizar(request.Observacoes);
+
         await _db.SaveChangesAsync();
         return ToResponse(entity);
     }
@@ -81,9 +92,17 @@ public class CongregacaoService
         return true;
     }
 
+    private static string? Normalizar(string? valor)
+        => string.IsNullOrWhiteSpace(valor) ? null : valor.Trim();
+
     private static CongregacaoResponse ToResponse(Congregacao c) => new()
     {
         Id = c.Id,
-        Nome = c.Nome
+        Nome = c.Nome,
+        Tipo = c.Tipo,
+        Ativa = c.Ativa,
+        Contacto = c.Contacto,
+        EnderecoEntrega = c.EnderecoEntrega,
+        Observacoes = c.Observacoes
     };
 }

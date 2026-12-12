@@ -1,5 +1,6 @@
 using JwLiterature.Api.Data;
 using JwLiterature.Api.Dtos;
+using JwLiterature.Api.Models;
 using JwLiterature.Api.Models.Enums;
 using Microsoft.EntityFrameworkCore;
 
@@ -17,20 +18,63 @@ public class StockService
         if (pub is null) return null;
 
         var movimentos = await _db.Movimentos
-            .Where(m => m.PublicacaoId == publicacaoId)
+            .AsNoTracking()
+            .Where(m => m.PublicacaoId == publicacaoId && m.CanceladoEm == null)
             .ToListAsync();
 
-        var stockAtual = movimentos
-            .Where(m => m.Tipo == TipoMovimento.Entrada).Sum(m => m.Quantidade)
-            + movimentos.Where(m => m.Tipo == TipoMovimento.Ajuste).Sum(m => m.Quantidade)
-            - movimentos.Where(m => m.Tipo == TipoMovimento.SaidaPublicador
-                                  || m.Tipo == TipoMovimento.Cedencia).Sum(m => m.Quantidade);
+        var quantidadesRecorrentes = pub.EhPeriodico
+            ? await _db.PedidosRecorrentes
+                .Where(a => a.PublicacaoId == publicacaoId && a.Ativo)
+                .Select(a => a.Quantidade)
+                .ToListAsync()
+            : new List<int>();
 
-        var stockBalcao = movimentos
-            .Where(m => m.Tipo == TipoMovimento.SaidaUsoGeral).Sum(m => m.Quantidade)
-            - movimentos.Where(m => m.Tipo == TipoMovimento.SaidaPublicador
-                                  && m.Origem == OrigemMovimento.Balcao).Sum(m => m.Quantidade);
+        var quantidadeSugerida = quantidadesRecorrentes.Count > 0
+            ? quantidadesRecorrentes.Sum()
+            : (int?)null;
 
+        return BuildResponse(pub, movimentos, quantidadeSugerida);
+    }
+
+    public async Task<List<StockResponse>> GetAllStockAsync()
+    {
+        var publicacoes = await _db.Publicacoes
+            .AsNoTracking()
+            .Where(p => !p.EhPedidoEspecial
+                     && (p.LocalArmazenamento == LocalArmazenamento.EstoqueCongregacao
+                      || p.LocalArmazenamento == LocalArmazenamento.EstoqueCompartilhado))
+            .OrderBy(p => p.Nome)
+            .ToListAsync();
+
+        // Uma única consulta para todos os movimentos relevantes (evita N+1).
+        var movimentos = await _db.Movimentos
+            .AsNoTracking()
+            .Where(m => m.CanceladoEm == null)
+            .ToListAsync();
+
+        var porPublicacao = movimentos.ToLookup(m => m.PublicacaoId);
+
+        var recorrentes = await _db.PedidosRecorrentes
+            .AsNoTracking()
+            .Where(a => a.Ativo)
+            .ToListAsync();
+
+        var recorrentesPorPublicacao = recorrentes
+            .GroupBy(a => a.PublicacaoId)
+            .ToDictionary(g => g.Key, g => g.Sum(a => a.Quantidade));
+
+        return publicacoes
+            .Select(pub => BuildResponse(
+                pub,
+                porPublicacao[pub.Id].ToList(),
+                pub.EhPeriodico && recorrentesPorPublicacao.TryGetValue(pub.Id, out var q) ? q : null))
+            .ToList();
+    }
+
+    private static StockResponse BuildResponse(Publicacao pub, List<Movimento> movimentos, int? quantidadeSugerida)
+    {
+        var stockAtual = StockCalculator.CalcularStock(movimentos);
+        var stockBalcao = StockCalculator.CalcularSaldoBalcao(movimentos);
         var stockDeposito = stockAtual - stockBalcao;
 
         var agora = DateTime.UtcNow;
@@ -51,16 +95,11 @@ public class StockService
 
         double? cobertura;
         string? alerta;
-        int? quantidadeSugerida = null;
 
         if (pub.EhPeriodico)
         {
             cobertura = null;
             alerta = null;
-            quantidadeSugerida = await _db.Assinaturas
-                .Where(a => a.PublicacaoId == publicacaoId)
-                .Select(a => (int?)a.Quantidade)
-                .FirstOrDefaultAsync();
         }
         else
         {
@@ -68,8 +107,8 @@ public class StockService
 
             if (stockAtual <= 0)
                 alerta = "Stock esgotado";
-            else if (cobertura > 3)
-                alerta = "Excesso de stock (cobertura > 3 meses)";
+            else if (cobertura > pub.AlvoMeses)
+                alerta = $"Excesso de stock (cobertura > {pub.AlvoMeses} meses)";
             else
                 alerta = null;
         }
@@ -86,22 +125,7 @@ public class StockService
             CoberturaEmMeses = cobertura is null ? null : Math.Round(cobertura.Value, 1),
             Alerta = alerta,
             Periodico = pub.EhPeriodico,
-            QuantidadeSugerida = quantidadeSugerida
+            QuantidadeSugerida = pub.EhPeriodico ? quantidadeSugerida : null
         };
-    }
-
-    public async Task<List<StockResponse>> GetAllStockAsync()
-    {
-        var publicacoes = await _db.Publicacoes.OrderBy(p => p.Nome).ToListAsync();
-        var result = new List<StockResponse>();
-
-        foreach (var pub in publicacoes)
-        {
-            var stock = await GetStockAsync(pub.Id);
-            if (stock is not null)
-                result.Add(stock);
-        }
-
-        return result;
     }
 }

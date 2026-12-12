@@ -6,5 +6,7 @@ public enum TipoMovimento
     SaidaPublicador = 1,
     SaidaUsoGeral = 2,
     Cedencia = 3,
-    Ajuste = 4
+    Ajuste = 4,
+    Devolucao = 5,
+    Transferencia = 6
 }

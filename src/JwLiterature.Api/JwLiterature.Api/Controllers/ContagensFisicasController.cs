@@ -15,7 +15,6 @@ public class ContagensFisicasController : ControllerBase
     public ContagensFisicasController(ContagemFisicaService service) => _service = service;
 
     [HttpGet]
-    [AllowAnonymous]
     public async Task<ActionResult<List<ContagemFisicaResponse>>> GetAll(
         [FromQuery] Guid? congregacaoId,
         [FromQuery] Guid? publicacaoId,
@@ -24,7 +23,6 @@ public class ContagensFisicasController : ControllerBase
         => Ok(await _service.GetAllAsync(congregacaoId, publicacaoId, de, ate));
 
     [HttpGet("{id:guid}")]
-    [AllowAnonymous]
     public async Task<ActionResult<ContagemFisicaResponse>> GetById(Guid id)
     {
         var result = await _service.GetByIdAsync(id);

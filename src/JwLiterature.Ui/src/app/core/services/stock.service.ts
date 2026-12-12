@@ -7,6 +7,8 @@ export interface StockItem {
   publicacaoNome: string;
   codigo: string | null;
   stockAtual: number;
+  saldoBalcao: number;
+  saldoDeposito: number;
   mediaMensalSaidas: number;
   coberturaEmMeses: number | null;
   alerta: string | null;

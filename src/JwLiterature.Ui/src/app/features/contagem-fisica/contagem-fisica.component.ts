@@ -98,31 +98,60 @@ const POR_PAGINA = 5;
                   </div>
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
                     <div>
-                      <label class="block font-caption text-caption uppercase text-on-surface-variant mb-space-xs font-semibold" for="qtd-contada">
-                        Quantidade Contada <span class="text-error">*</span>
+                      <label class="block font-caption text-caption uppercase text-on-surface-variant mb-space-xs font-semibold" for="qtd-balcao">
+                        Quantidade no Balcão <span class="text-error">*</span>
                       </label>
                       <div class="flex items-center h-10 bg-surface-container-low rounded-lg p-space-xs">
                         <button
                           class="w-8 h-8 flex items-center justify-center rounded-md text-on-surface-variant hover:bg-surface-container-lowest hover:text-on-surface transition-all select-none"
                           type="button"
-                          (click)="stepQty(-1)">
+                          (click)="stepQty('balcao', -1)">
                           <span class="material-symbols-outlined text-[18px]">remove</span>
                         </button>
                         <input
-                          formControlName="quantidadeContada"
-                          id="qtd-contada"
+                          formControlName="quantidadeBalcao"
+                          id="qtd-balcao"
                           type="number"
                           min="0"
                           class="w-full bg-transparent text-center font-numeric-table text-numeric-table font-semibold text-on-surface outline-none" />
                         <button
                           class="w-8 h-8 flex items-center justify-center rounded-md text-on-surface-variant hover:bg-surface-container-lowest hover:text-on-surface transition-all select-none"
                           type="button"
-                          (click)="stepQty(1)">
+                          (click)="stepQty('balcao', 1)">
                           <span class="material-symbols-outlined text-[18px]">add</span>
                         </button>
                       </div>
                     </div>
                     <div>
+                      <label class="block font-caption text-caption uppercase text-on-surface-variant mb-space-xs font-semibold" for="qtd-deposito">
+                        Quantidade no Depósito <span class="text-error">*</span>
+                      </label>
+                      <div class="flex items-center h-10 bg-surface-container-low rounded-lg p-space-xs">
+                        <button
+                          class="w-8 h-8 flex items-center justify-center rounded-md text-on-surface-variant hover:bg-surface-container-lowest hover:text-on-surface transition-all select-none"
+                          type="button"
+                          (click)="stepQty('deposito', -1)">
+                          <span class="material-symbols-outlined text-[18px]">remove</span>
+                        </button>
+                        <input
+                          formControlName="quantidadeDeposito"
+                          id="qtd-deposito"
+                          type="number"
+                          min="0"
+                          class="w-full bg-transparent text-center font-numeric-table text-numeric-table font-semibold text-on-surface outline-none" />
+                        <button
+                          class="w-8 h-8 flex items-center justify-center rounded-md text-on-surface-variant hover:bg-surface-container-lowest hover:text-on-surface transition-all select-none"
+                          type="button"
+                          (click)="stepQty('deposito', 1)">
+                          <span class="material-symbols-outlined text-[18px]">add</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="sm:col-span-2 flex items-center justify-between font-caption text-caption text-on-surface-variant">
+                      <span>Total contado: <strong class="text-on-surface">{{ quantidadeContada() }} unid.</strong></span>
+                      <span>Calculado: <strong class="text-on-surface">{{ stockCalculado() }} unid.</strong></span>
+                    </div>
+                    <div class="sm:col-span-2">
                       <label class="block font-caption text-caption uppercase text-on-surface-variant mb-space-xs font-semibold" for="data-contagem">
                         Data da Contagem
                       </label>
@@ -174,6 +203,10 @@ const POR_PAGINA = 5;
                 <p class="font-caption text-caption text-on-surface-variant mt-space-xs">
                   Calculado pelo histórico de remessas e saídas ativas.
                 </p>
+                <div class="mt-2 grid grid-cols-2 gap-2 font-caption text-caption text-on-surface-variant">
+                  <div>Balcão: <strong class="text-on-surface">{{ balcaoCalculado() }}</strong></div>
+                  <div>Depósito: <strong class="text-on-surface">{{ depositoCalculado() }}</strong></div>
+                </div>
               </div>
               <div [class]="diffCardClass()">
                 <div class="flex items-center justify-between mb-space-xs">
@@ -190,6 +223,16 @@ const POR_PAGINA = 5;
                   <span [class]="'font-caption text-caption font-medium ' + diffValorClass()">{{ diffUnidadeTexto() }}</span>
                 </div>
                 <p class="font-caption text-caption text-on-surface-variant mt-space-xs">{{ diffHint() }}</p>
+                <div class="mt-2 grid grid-cols-2 gap-2 font-caption text-caption">
+                  <div>
+                    Balcão: <strong>{{ quantidadeBalcao() }} / {{ balcaoCalculado() }}</strong>
+                    <span [class.text-error]="diferencaBalcao() !== 0">({{ diferencaBalcao() > 0 ? '+' : '' }}{{ diferencaBalcao() }})</span>
+                  </div>
+                  <div>
+                    Depósito: <strong>{{ quantidadeDeposito() }} / {{ depositoCalculado() }}</strong>
+                    <span [class.text-error]="diferencaDeposito() !== 0">({{ diferencaDeposito() > 0 ? '+' : '' }}{{ diferencaDeposito() }})</span>
+                  </div>
+                </div>
               </div>
               <div class="p-space-xs bg-surface-container-lowest/80 rounded-lg flex items-center justify-between text-caption font-caption text-on-surface-variant">
                 <span class="flex items-center gap-1">
@@ -225,9 +268,11 @@ const POR_PAGINA = 5;
                 <tr class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header uppercase">
                   <th class="py-space-sm px-space-md w-32 font-semibold">Data</th>
                   <th class="py-space-sm px-space-md font-semibold">Publicação</th>
-                  <th class="py-space-sm px-space-md text-right font-semibold">Qtd. Contada</th>
-                  <th class="py-space-sm px-space-md text-right font-semibold">Qtd. Calculada</th>
-                  <th class="py-space-sm px-space-md text-right font-semibold w-44">Diferença</th>
+                  <th class="py-space-sm px-space-md text-right font-semibold">Contado B/D</th>
+                  <th class="py-space-sm px-space-md text-right font-semibold">Calculado B/D</th>
+                  <th class="py-space-sm px-space-md text-right font-semibold">Dif. Balcão</th>
+                  <th class="py-space-sm px-space-md text-right font-semibold">Dif. Depósito</th>
+                  <th class="py-space-sm px-space-md text-right font-semibold w-32">Dif. Total</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-surface-container">
@@ -240,20 +285,31 @@ const POR_PAGINA = 5;
                         <span class="font-body-sm text-body-sm font-medium text-on-surface">{{ c.publicacaoNome }}</span>
                       </div>
                     </td>
-                    <td class="py-space-xs px-space-md text-right font-numeric-table text-numeric-table text-on-surface">{{ c.quantidadeContada }} unid.</td>
-                    <td class="py-space-xs px-space-md text-right font-numeric-table text-numeric-table text-on-surface-variant">{{ c.quantidadeCalculadaNoMomento }} unid.</td>
+                    <td class="py-space-xs px-space-md text-right font-numeric-table text-numeric-table text-on-surface">
+                      {{ c.quantidadeBalcao }} / {{ c.quantidadeDeposito }}
+                    </td>
+                    <td class="py-space-xs px-space-md text-right font-numeric-table text-numeric-table text-on-surface-variant">
+                      {{ c.saldoBalcaoCalculado }} / {{ c.saldoDepositoCalculado }}
+                    </td>
+                    <td class="py-space-xs px-space-md text-right">
+                      <span [class]="diferencaBadgeClass(c.diferencaBalcao)">
+                        {{ formatDiff(c.diferencaBalcao) }}
+                      </span>
+                    </td>
+                    <td class="py-space-xs px-space-md text-right">
+                      <span [class]="diferencaBadgeClass(c.diferencaDeposito)">
+                        {{ formatDiff(c.diferencaDeposito) }}
+                      </span>
+                    </td>
                     <td class="py-space-xs px-space-md text-right">
                       <span [class]="diferencaBadgeClass(c.diferenca)">
-                        @if (c.diferenca !== 0) {
-                          <span class="material-symbols-outlined text-[12px]">{{ c.diferenca < 0 ? 'arrow_downward' : 'arrow_upward' }}</span>
-                        }
-                        {{ c.diferenca > 0 ? '+' : '' }}{{ c.diferenca }} unid. {{ c.diferenca === 0 ? 'Conforme' : '' }}
+                        {{ formatDiff(c.diferenca) }} unid.
                       </span>
                     </td>
                   </tr>
                 } @empty {
                   <tr>
-                    <td colspan="5" class="px-4 py-12 text-center">
+                    <td colspan="7" class="px-4 py-12 text-center">
                       <div class="flex flex-col items-center gap-1 text-on-surface-variant">
                         <span class="material-symbols-outlined text-[32px] text-outline">fact_check</span>
                         <span class="font-body-md text-body-md">Sem contagens registadas.</span>
@@ -322,7 +378,8 @@ export class ContagemFisicaComponent {
   form = this.fb.group({
     publicacaoId: ['', Validators.required],
     congregacaoId: ['', Validators.required],
-    quantidadeContada: [0, [Validators.required, Validators.min(0)]],
+    quantidadeBalcao: [0, [Validators.required, Validators.min(0)]],
+    quantidadeDeposito: [0, [Validators.required, Validators.min(0)]],
     data: [todayIso(), Validators.required],
   });
 
@@ -336,11 +393,35 @@ export class ContagemFisicaComponent {
     return this.stocks().get(id)?.stockAtual ?? 0;
   });
 
-  quantidadeContada = computed(() => Number(this.form.value.quantidadeContada) || 0);
+  balcaoCalculado = computed(() => {
+    const id = this.form.value.publicacaoId;
+    if (!id) return 0;
+    return this.stocks().get(id)?.saldoBalcao ?? 0;
+  });
+
+  depositoCalculado = computed(() => {
+    const id = this.form.value.publicacaoId;
+    if (!id) return 0;
+    return this.stocks().get(id)?.saldoDeposito ?? 0;
+  });
+
+  quantidadeBalcao = computed(() => Number(this.form.value.quantidadeBalcao) || 0);
+  quantidadeDeposito = computed(() => Number(this.form.value.quantidadeDeposito) || 0);
+  quantidadeContada = computed(() => this.quantidadeBalcao() + this.quantidadeDeposito());
 
   diferenca = computed(() => {
     if (!this.selecionada()) return 0;
     return this.quantidadeContada() - this.stockCalculado();
+  });
+
+  diferencaBalcao = computed(() => {
+    if (!this.selecionada()) return 0;
+    return this.quantidadeBalcao() - this.balcaoCalculado();
+  });
+
+  diferencaDeposito = computed(() => {
+    if (!this.selecionada()) return 0;
+    return this.quantidadeDeposito() - this.depositoCalculado();
   });
 
   diffCardClass = computed(() =>
@@ -439,8 +520,9 @@ export class ContagemFisicaComponent {
     });
     this.form.controls.publicacaoId.valueChanges.subscribe(id => {
       if (id) {
-        const stock = this.stocks().get(id)?.stockAtual ?? 0;
-        this.form.controls.quantidadeContada.setValue(stock);
+        const stock = this.stocks().get(id);
+        this.form.controls.quantidadeBalcao.setValue(stock?.saldoBalcao ?? 0);
+        this.form.controls.quantidadeDeposito.setValue(stock?.saldoDeposito ?? 0);
         this.pagina.set(1);
       }
     });
@@ -460,8 +542,9 @@ export class ContagemFisicaComponent {
   }
 
   nomeComStock(p: Publicacao): string {
-    const stock = this.stocks().get(p.id)?.stockAtual ?? 0;
-    return `${p.nome}  [Stock atual: ${stock} unid.]`;
+    const stock = this.stocks().get(p.id);
+    if (!stock) return p.nome;
+    return `${p.nome}  [Total: ${stock.stockAtual} | Balcão: ${stock.saldoBalcao} | Depósito: ${stock.saldoDeposito}]`;
   }
 
   codigo(publicacaoId: string): string {
@@ -469,10 +552,18 @@ export class ContagemFisicaComponent {
     return p?.codigo ?? '—';
   }
 
-  stepQty(delta: number) {
-    const next = this.quantidadeContada() + delta;
+  stepQty(campo: 'balcao' | 'deposito', delta: number) {
+    const control = campo === 'balcao'
+      ? this.form.controls.quantidadeBalcao
+      : this.form.controls.quantidadeDeposito;
+
+    const next = (control.value ?? 0) + delta;
     if (next < 0) return;
-    this.form.controls.quantidadeContada.setValue(next);
+    control.setValue(next);
+  }
+
+  formatDiff(n: number): string {
+    return n > 0 ? `+${n}` : String(n);
   }
 
   diferencaBadgeClass(d: number): string {
@@ -488,11 +579,16 @@ export class ContagemFisicaComponent {
     }
     const v = this.form.value;
     this.saving.set(true);
+    const balcao = v.quantidadeBalcao ?? 0;
+    const deposito = v.quantidadeDeposito ?? 0;
+
     this.service.create({
       data: v.data!,
       publicacaoId: v.publicacaoId!,
       congregacaoId: v.congregacaoId!,
-      quantidadeContada: v.quantidadeContada!,
+      quantidadeContada: balcao + deposito,
+      quantidadeBalcao: balcao,
+      quantidadeDeposito: deposito,
     }).subscribe({
       next: () => {
         this.saving.set(false);

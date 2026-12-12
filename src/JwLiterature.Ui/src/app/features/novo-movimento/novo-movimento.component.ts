@@ -9,7 +9,7 @@ import { NotificationService } from '../../core/services/notification.service';
 import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner.component';
 import { todayIso } from '../../shared/utils/date.utils';
 
-type TipoKey = 'Entrada' | 'SaidaPublicador' | 'SaidaUsoGeral' | 'Cedencia';
+type TipoKey = 'Entrada' | 'SaidaPublicador' | 'Transferencia' | 'Cedencia';
 
 interface TipoOption {
   key: TipoKey;
@@ -21,7 +21,7 @@ interface TipoOption {
 const TIPOS: TipoOption[] = [
   { key: 'Entrada', label: 'Entrada', sub: 'Remessa ou devolução', icon: 'input' },
   { key: 'SaidaPublicador', label: 'Saída a Publicador', sub: 'Entrega individual direta', icon: 'person_check' },
-  { key: 'SaidaUsoGeral', label: 'Uso Geral', sub: 'Balcão ou púlpito local', icon: 'meeting_room' },
+  { key: 'Transferencia', label: 'Transferir para balcão', sub: 'Depósito → balcão; total não muda', icon: 'swap_horiz' },
   { key: 'Cedencia', label: 'Cedência', sub: 'Outra congregação', icon: 'share_location' },
 ];
 
@@ -168,9 +168,12 @@ const TIPOS: TipoOption[] = [
               </div>
               <div class="flex items-center justify-between text-on-surface-variant font-caption text-caption">
                 <span>
-                  @if (isSaida()) {
+                  @if (isTransferencia()) {
+                    Máximo no depósito:
+                    <strong class="text-on-surface font-numeric-badge text-numeric-badge">{{ currentDeposito() }} unid.</strong>
+                  } @else if (isSaida()) {
                     Máximo disponível:
-                    <strong class="text-on-surface font-numeric-badge text-numeric-badge">{{ currentStock() }} unid.</strong>
+                    <strong class="text-on-surface font-numeric-badge text-numeric-badge">{{ maxQuantidade() }} unid.</strong>
                   } @else {
                     Sem limite de entrada
                   }
@@ -218,16 +221,29 @@ const TIPOS: TipoOption[] = [
             </div>
           </div>
 
-          <!-- 6. Condicional: Saída a Publicador -->
-          @if (form.controls.tipo.value === 'SaidaPublicador') {
+          <!-- 6. Condicional: transferência ou origem da saída -->
+          @if (form.controls.tipo.value === 'Transferencia') {
+            <div class="p-space-md rounded-xl bg-secondary-container/30 border-l-4 border-primary">
+              <div class="flex items-center gap-space-xs text-primary font-headline-sm text-headline-sm">
+                <span class="material-symbols-outlined text-[20px]">swap_horiz</span>
+                <span>Transferência depósito → balcão</span>
+              </div>
+              <p class="font-caption text-caption text-on-surface-variant mt-1">
+                O total mantém-se. Máximo disponível no depósito: <strong>{{ currentDeposito() }} unid.</strong>
+              </p>
+            </div>
+          }
+
+          @if (form.controls.tipo.value === 'SaidaPublicador' || form.controls.tipo.value === 'Cedencia') {
             <div class="p-space-md rounded-xl bg-surface-container-low space-y-space-md transition-all">
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-space-xs text-primary font-headline-sm text-headline-sm">
-                  <span class="material-symbols-outlined text-[20px]">badge</span>
-                  <span>Dados do Recetor</span>
+                  <span class="material-symbols-outlined text-[20px]">{{ form.controls.tipo.value === 'Cedencia' ? 'share_location' : 'badge' }}</span>
+                  <span>{{ form.controls.tipo.value === 'Cedencia' ? 'Dados da Cedência' : 'Dados do Recetor' }}</span>
                 </div>
-                <span class="text-on-surface-variant font-caption text-caption bg-surface-container px-2 py-0.5 rounded">Obrigatório p/ Saída</span>
+                <span class="text-on-surface-variant font-caption text-caption bg-surface-container px-2 py-0.5 rounded">Obrigatório</span>
               </div>
+              @if (form.controls.tipo.value === 'SaidaPublicador') {
               <div class="space-y-1.5">
                 <label class="block font-headline-sm text-headline-sm text-on-surface" for="input-publicador">
                   Publicador <span class="text-error">*</span>
@@ -248,6 +264,7 @@ const TIPOS: TipoOption[] = [
                 }
                 <p class="font-caption text-caption text-on-surface-variant">Nome do publicador ou servo que recebe a publicação</p>
               </div>
+              }
               <div class="space-y-1.5">
                 <label class="block font-headline-sm text-headline-sm text-on-surface" for="input-origem">
                   Origem da Saída <span class="text-error">*</span>
@@ -359,6 +376,7 @@ export class NovoMovimentoComponent {
       });
     });
     this.congService.getAll().subscribe(congs => this.congregacoes.set(congs));
+    this.form.controls.origem.valueChanges.subscribe(() => this.validateQty());
   }
 
   optionLabel(p: Publicacao): string {
@@ -374,20 +392,60 @@ export class NovoMovimentoComponent {
     return this.stockMap().get(pid)?.stockAtual ?? 0;
   }
 
+  currentBalcao(): number {
+    const pid = this.form.value.publicacaoId;
+    if (!pid) return 0;
+    return this.stockMap().get(pid)?.saldoBalcao ?? 0;
+  }
+
+  currentDeposito(): number {
+    const pid = this.form.value.publicacaoId;
+    if (!pid) return 0;
+    return this.stockMap().get(pid)?.saldoDeposito ?? 0;
+  }
+
   isSaida(): boolean {
-    return this.form.value.tipo !== 'Entrada';
+    return this.form.value.tipo === 'SaidaPublicador' || this.form.value.tipo === 'Cedencia';
+  }
+
+  isTransferencia(): boolean {
+    return this.form.value.tipo === 'Transferencia';
+  }
+
+  maxQuantidade(): number {
+    if (this.isTransferencia())
+      return this.currentDeposito();
+
+    if (this.isSaida())
+      return this.form.controls.origem.value === 'Balcao'
+        ? this.currentBalcao()
+        : this.currentDeposito();
+
+    return Infinity;
   }
 
   selectTipo(t: TipoKey) {
     this.form.controls.tipo.setValue(t);
-    if (t !== 'SaidaPublicador') {
-      this.form.controls.publicador.clearValidators();
-      this.form.controls.origem.clearValidators();
-      this.form.controls.origem.setValue('');
-    } else {
+
+    if (t === 'SaidaPublicador') {
       this.form.controls.publicador.setValidators([Validators.required]);
       this.form.controls.origem.setValidators([Validators.required]);
+    } else if (t === 'Cedencia') {
+      this.form.controls.publicador.clearValidators();
+      this.form.controls.publicador.setValue('');
+      this.form.controls.origem.setValidators([Validators.required]);
+    } else if (t === 'Transferencia') {
+      this.form.controls.publicador.clearValidators();
+      this.form.controls.publicador.setValue('');
+      this.form.controls.origem.clearValidators();
+      this.form.controls.origem.setValue('Deposito');
+    } else {
+      this.form.controls.publicador.clearValidators();
+      this.form.controls.publicador.setValue('');
+      this.form.controls.origem.clearValidators();
+      this.form.controls.origem.setValue('');
     }
+
     this.form.controls.publicador.updateValueAndValidity();
     this.form.controls.origem.updateValueAndValidity();
     this.validateQty();
@@ -397,14 +455,14 @@ export class NovoMovimentoComponent {
     const q = this.form.controls.quantidade;
     const next = (q.value ?? 1) + delta;
     if (next < 1) return;
-    const max = this.isSaida() ? this.currentStock() : Infinity;
+    const max = this.maxQuantidade();
     if (next > max) return;
     q.setValue(next);
   }
 
   validateQty() {
     const q = this.form.controls.quantidade;
-    const max = this.isSaida() ? this.currentStock() : Infinity;
+    const max = this.maxQuantidade();
     q.setValidators([Validators.required, Validators.min(1), Validators.max(max)]);
     if (q.value !== null && q.value > max) q.setValue(max);
     q.updateValueAndValidity();
@@ -417,11 +475,28 @@ export class NovoMovimentoComponent {
   projection(): { text: string; ok: boolean } {
     const q = this.form.value.quantidade ?? 0;
     const stock = this.currentStock();
-    if (this.isSaida()) {
-      const left = stock - q;
-      if (left >= 0) return { text: `Saldo resultante: ${left} unid.`, ok: true };
-      return { text: `Aviso: ultrapassa o stock disponível (${left})`, ok: false };
+
+    if (this.isTransferencia()) {
+      const deposito = this.currentDeposito();
+      const balcao = this.currentBalcao();
+      const left = deposito - q;
+      if (left >= 0)
+        return { text: `Total: ${stock} unid. · Balcão: ${balcao + q} · Depósito: ${left}`, ok: true };
+      return { text: `Aviso: ultrapassa o depósito (${left})`, ok: false };
     }
+
+    if (this.isSaida()) {
+      const origem = this.form.controls.origem.value;
+      const base = origem === 'Balcao' ? this.currentBalcao() : this.currentDeposito();
+      const left = base - q;
+      if (left >= 0)
+        return {
+          text: `Saldo ${origem === 'Balcao' ? 'no balcão' : 'no depósito'}: ${left} unid. · Total: ${stock - q}`,
+          ok: true
+        };
+      return { text: `Aviso: ultrapassa o saldo disponível (${left})`, ok: false };
+    }
+
     return { text: `Saldo resultante: ${stock + q} unid.`, ok: true };
   }
 
@@ -432,14 +507,18 @@ export class NovoMovimentoComponent {
     }
     this.saving.set(true);
     const v = this.form.value;
+    const tipo = v.tipo as TipoMovimento;
+
     this.service.create({
       data: v.data!,
-      tipo: v.tipo as TipoMovimento,
+      tipo,
       publicacaoId: v.publicacaoId!,
       congregacaoId: v.congregacaoId!,
-      publicador: v.publicador?.trim() || undefined,
+      publicador: tipo === 'SaidaPublicador' ? (v.publicador?.trim() || undefined) : undefined,
       quantidade: v.quantidade!,
-      origem: (v.origem as OrigemMovimento) || undefined,
+      origem: tipo === 'Transferencia'
+        ? 'Deposito'
+        : ((v.origem as OrigemMovimento) || undefined),
       observacoes: v.observacoes?.trim() || undefined,
     }).subscribe({
       next: () => {
