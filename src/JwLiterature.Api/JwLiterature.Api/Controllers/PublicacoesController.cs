@@ -15,12 +15,10 @@ public class PublicacoesController : ControllerBase
     public PublicacoesController(PublicacaoService service) => _service = service;
 
     [HttpGet]
-    [AllowAnonymous]
     public async Task<ActionResult<List<PublicacaoResponse>>> GetAll()
         => Ok(await _service.GetAllAsync());
 
     [HttpGet("{id:guid}")]
-    [AllowAnonymous]
     public async Task<ActionResult<PublicacaoResponse>> GetById(Guid id)
     {
         var result = await _service.GetByIdAsync(id);

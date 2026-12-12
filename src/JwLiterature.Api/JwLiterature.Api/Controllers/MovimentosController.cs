@@ -16,7 +16,6 @@ public class MovimentosController : ControllerBase
     public MovimentosController(MovimentoService service) => _service = service;
 
     [HttpGet]
-    [AllowAnonymous]
     public async Task<ActionResult<List<MovimentoResponse>>> GetAll(
         [FromQuery] Guid? publicacaoId,
         [FromQuery] TipoMovimento? tipo,
@@ -26,7 +25,6 @@ public class MovimentosController : ControllerBase
         => Ok(await _service.GetAllAsync(publicacaoId, tipo, de, ate, incluirCancelados));
 
     [HttpGet("{id:guid}")]
-    [AllowAnonymous]
     public async Task<ActionResult<MovimentoResponse>> GetById(Guid id)
     {
         var result = await _service.GetByIdAsync(id);

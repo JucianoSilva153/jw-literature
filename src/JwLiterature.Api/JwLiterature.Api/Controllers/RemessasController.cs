@@ -16,7 +16,6 @@ public class RemessasController : ControllerBase
     public RemessasController(RemessaService service) => _service = service;
 
     [HttpGet]
-    [AllowAnonymous]
     public async Task<ActionResult<List<RemessaResumoResponse>>> GetAll(
         [FromQuery] EstadoRemessa? estado,
         [FromQuery] DateTime? de,
@@ -25,12 +24,10 @@ public class RemessasController : ControllerBase
         => Ok(await _service.GetAllAsync(estado, de, ate, incluirCanceladas));
 
     [HttpGet("divergencias")]
-    [AllowAnonymous]
     public async Task<ActionResult<List<DivergenciaResponse>>> GetDivergencias()
         => Ok(await _service.GetDivergenciasAsync());
 
     [HttpGet("{id:guid}")]
-    [AllowAnonymous]
     public async Task<ActionResult<RemessaResponse>> GetById(Guid id)
     {
         var result = await _service.GetAsync(id);

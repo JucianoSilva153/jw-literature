@@ -15,12 +15,10 @@ public class CategoriasController : ControllerBase
     public CategoriasController(CategoriaService service) => _service = service;
 
     [HttpGet]
-    [AllowAnonymous]
     public async Task<ActionResult<List<CategoriaResponse>>> GetAll()
         => Ok(await _service.GetAllAsync());
 
     [HttpGet("{id:guid}")]
-    [AllowAnonymous]
     public async Task<ActionResult<CategoriaResponse>> GetById(Guid id)
     {
         var result = await _service.GetByIdAsync(id);

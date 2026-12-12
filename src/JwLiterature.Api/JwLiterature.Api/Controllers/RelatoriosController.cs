@@ -15,7 +15,6 @@ public class RelatoriosController : ControllerBase
     public RelatoriosController(RelatorioMensalService service) => _service = service;
 
     [HttpGet("mensal")]
-    [AllowAnonymous]
     public async Task<ActionResult<RelatorioMensalResponse>> GetMensal([FromQuery] int ano, [FromQuery] int mes)
     {
         if (mes < 1 || mes > 12)

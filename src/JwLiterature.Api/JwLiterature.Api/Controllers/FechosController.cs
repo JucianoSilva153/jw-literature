@@ -15,7 +15,6 @@ public class FechosController : ControllerBase
     public FechosController(FechoMensalService service) => _service = service;
 
     [HttpGet]
-    [AllowAnonymous]
     public async Task<ActionResult<List<FechoMensalResumoResponse>>> GetResumo(
         [FromQuery] int ano,
         [FromQuery] int mes)
@@ -31,7 +30,6 @@ public class FechosController : ControllerBase
     }
 
     [HttpGet("{id:guid}")]
-    [AllowAnonymous]
     public async Task<ActionResult<FechoMensalResponse>> GetById(Guid id)
     {
         var result = await _service.GetAsync(id);

@@ -145,7 +145,7 @@ S-28 / relatório no JW Hub
 - Serviços em `Services`, registados em `Program.cs` como `Scoped`.
 - DTOs em `Dtos`; resposta sempre via `ToResponse` estático no serviço.
 - Validação de negócio com `InvalidOperationException`; controller devolve `BadRequest(new { error = ex.Message })`.
-- Leitura: `GET` com `[AllowAnonymous]` quando já é hábito no projeto. Escrita: `[Authorize]`.
+- Leitura e escrita: `[Authorize]`. Só o login (`AuthController`) funciona sem sessão.
 - Datas: `DateTime` em UTC (converter global no `DbContext`); entradas do UI são *date-only* e normalizadas.
 - Migrations EF por fase, aplicadas no arranque (`Database.MigrateAsync`).
 

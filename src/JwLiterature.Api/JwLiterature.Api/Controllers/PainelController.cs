@@ -15,7 +15,6 @@ public class PainelController : ControllerBase
     public PainelController(PainelService service) => _service = service;
 
     [HttpGet]
-    [AllowAnonymous]
     public async Task<ActionResult<PainelResponse>> Get()
         => Ok(await _service.GetAsync());
 }

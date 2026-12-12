@@ -16,7 +16,6 @@ public class PedidosController : ControllerBase
     public PedidosController(PedidoService service) => _service = service;
 
     [HttpGet]
-    [AllowAnonymous]
     public async Task<ActionResult<List<PedidoResponse>>> GetAll(
         [FromQuery] EstadoPedido? estado,
         [FromQuery] Guid? idiomaId,
@@ -26,7 +25,6 @@ public class PedidosController : ControllerBase
         => Ok(await _service.GetAllAsync(estado, idiomaId, tipo, texto, incluirCancelados));
 
     [HttpGet("sugestoes")]
-    [AllowAnonymous]
     public async Task<ActionResult<List<SugestaoPedidoResponse>>> GetSugestoes([FromQuery] Guid idiomaId)
     {
         try
@@ -40,7 +38,6 @@ public class PedidosController : ControllerBase
     }
 
     [HttpGet("{id:guid}")]
-    [AllowAnonymous]
     public async Task<ActionResult<PedidoResponse>> GetById(Guid id)
     {
         var result = await _service.GetByIdAsync(id);

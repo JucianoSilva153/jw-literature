@@ -15,7 +15,6 @@ public class IdiomasController : ControllerBase
     public IdiomasController(IdiomaService service) => _service = service;
 
     [HttpGet]
-    [AllowAnonymous]
     public async Task<ActionResult<List<IdiomaResponse>>> GetAll()
         => Ok(await _service.GetAllAsync());
 }

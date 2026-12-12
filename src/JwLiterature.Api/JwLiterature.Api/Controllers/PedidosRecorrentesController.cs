@@ -15,17 +15,14 @@ public class PedidosRecorrentesController : ControllerBase
     public PedidosRecorrentesController(PedidoRecorrenteService service) => _service = service;
 
     [HttpGet]
-    [AllowAnonymous]
     public async Task<ActionResult<List<PedidoRecorrenteResponse>>> GetAll([FromQuery] bool incluirInativos = true)
         => Ok(await _service.GetAllAsync(incluirInativos));
 
     [HttpGet("devidos")]
-    [AllowAnonymous]
     public async Task<ActionResult<List<PedidoRecorrenteResponse>>> GetDevidos()
         => Ok(await _service.GetDevidosAsync());
 
     [HttpGet("{id:guid}")]
-    [AllowAnonymous]
     public async Task<ActionResult<PedidoRecorrenteResponse>> GetById(Guid id)
     {
         var result = await _service.GetByIdAsync(id);

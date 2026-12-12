@@ -16,7 +16,6 @@ public class EntregasController : ControllerBase
     public EntregasController(EntregaService service) => _service = service;
 
     [HttpGet]
-    [AllowAnonymous]
     public async Task<ActionResult<List<EntregaResumoResponse>>> GetAll(
         [FromQuery] Guid? congregacaoId,
         [FromQuery] SentidoEntrega? sentido,
@@ -26,7 +25,6 @@ public class EntregasController : ControllerBase
         => Ok(await _service.GetAllAsync(congregacaoId, sentido, de, ate, incluirCanceladas));
 
     [HttpGet("resumo")]
-    [AllowAnonymous]
     public async Task<ActionResult<ResumoEntregaResponse>> GetResumo(
         [FromQuery] Guid congregacaoId,
         [FromQuery] DateTime? de,
@@ -37,7 +35,6 @@ public class EntregasController : ControllerBase
     }
 
     [HttpGet("{id:guid}")]
-    [AllowAnonymous]
     public async Task<ActionResult<EntregaResponse>> GetById(Guid id)
     {
         var result = await _service.GetByIdAsync(id);
