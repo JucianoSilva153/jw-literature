@@ -59,7 +59,7 @@ import { formatDateToPT } from '../../shared/utils/date.utils';
         <div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-x-auto">
           <table class="w-full text-left min-w-[850px]">
             <thead>
-              <tr class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header uppercase tracking-wider">
+              <tr class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header">
                 <th class="py-space-sm px-space-md font-semibold">Data</th>
                 <th class="py-space-sm px-space-md font-semibold">Congregação</th>
                 <th class="py-space-sm px-space-md font-semibold">Sentido</th>
@@ -82,7 +82,7 @@ import { formatDateToPT } from '../../shared/utils/date.utils';
                   <td class="py-space-sm px-space-md text-on-surface-variant">{{ e.entreguePor || '—' }}</td>
                   <td class="py-space-sm px-space-md text-right">
                     <a [routerLink]="['/entregas', e.id]"
-                       class="w-8 h-8 inline-flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors">
+                       class="w-8 h-8 inline-flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-link transition-colors">
                       <span class="material-symbols-outlined text-[18px]">chevron_right</span>
                     </a>
                   </td>
@@ -164,7 +164,7 @@ export class EntregasListComponent {
   sentidoClass(sentido: SentidoEntrega): string {
     const base = 'inline-flex items-center px-space-sm py-0.5 rounded-full font-caption text-caption font-semibold ';
     return sentido === 'Cedencia'
-      ? base + 'bg-primary-container/50 text-on-primary-container'
+      ? base + 'bg-info-container text-on-info-container'
       : base + 'bg-secondary-container text-on-secondary-container';
   }
 

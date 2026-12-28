@@ -14,7 +14,7 @@ import { formatDateToPT, todayIso } from '../../shared/utils/date.utils';
   template: `
     <div class="max-w-4xl mx-auto w-full pb-space-xl">
       <nav class="flex items-center gap-space-xs font-caption text-caption text-on-surface-variant mb-space-md">
-        <a routerLink="/pedidos" class="hover:text-primary transition-colors flex items-center gap-1">
+        <a routerLink="/pedidos" class="hover:text-link transition-colors flex items-center gap-1">
           <span class="material-symbols-outlined text-[15px]">shopping_cart</span>
           Pedidos
         </a>
@@ -72,19 +72,19 @@ import { formatDateToPT, todayIso } from '../../shared/utils/date.utils';
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-space-md mb-space-md">
           <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
-            <div class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Pedido</div>
+            <div class="font-caption text-caption text-on-surface-variant">Pedido</div>
             <div class="font-headline-lg text-headline-lg font-bold text-on-surface">{{ p.quantidade }}</div>
           </div>
           <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
-            <div class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Recebido</div>
+            <div class="font-caption text-caption text-on-surface-variant">Recebido</div>
             <div class="font-headline-lg text-headline-lg font-bold text-secondary">{{ p.quantidadeRecebida }}</div>
           </div>
           <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
-            <div class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Enviado JW</div>
+            <div class="font-caption text-caption text-on-surface-variant">Enviado JW</div>
             <div class="font-headline-md text-headline-md font-semibold text-on-surface">{{ formatDate(p.dataEnvioJW) }}</div>
           </div>
           <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
-            <div class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Receção</div>
+            <div class="font-caption text-caption text-on-surface-variant">Receção</div>
             <div class="font-headline-md text-headline-md font-semibold text-on-surface">{{ formatDate(p.dataRececao) }}</div>
           </div>
         </div>
@@ -92,13 +92,13 @@ import { formatDateToPT, todayIso } from '../../shared/utils/date.utils';
         <div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col gap-space-md">
           @if (p.solicitante) {
             <div>
-              <div class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Solicitante</div>
+              <div class="font-caption text-caption text-on-surface-variant">Solicitante</div>
               <div class="font-body-md text-body-md text-on-surface">{{ p.solicitante }}</div>
             </div>
           }
           @if (p.observacoes) {
             <div>
-              <div class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Observações</div>
+              <div class="font-caption text-caption text-on-surface-variant">Observações</div>
               <div class="font-body-md text-body-md text-on-surface whitespace-pre-line">{{ p.observacoes }}</div>
             </div>
           }
@@ -108,7 +108,7 @@ import { formatDateToPT, todayIso } from '../../shared/utils/date.utils';
             </div>
           }
           @if (p.tipo === 'Especial') {
-            <div class="p-space-sm rounded-lg bg-amber-50 text-amber-900 font-body-sm">
+            <div class="p-space-sm rounded-lg bg-warning-container text-on-warning-container font-body-sm">
               Este item não entra no stock nem no fecho mensal.
             </div>
           }
@@ -293,8 +293,8 @@ export class PedidoDetailComponent {
   estadoClass(estado: EstadoPedido): string {
     const base = 'inline-flex items-center px-space-sm py-0.5 rounded-full font-caption text-caption font-semibold ';
     switch (estado) {
-      case 'EnviadoJW': return base + 'bg-primary-container/50 text-on-primary-container';
-      case 'RecebidoParcial': return base + 'bg-amber-100 text-amber-800';
+      case 'EnviadoJW': return base + 'bg-info-container text-on-info-container';
+      case 'RecebidoParcial': return base + 'bg-warning-container text-on-warning-container';
       case 'Recebido': return base + 'bg-secondary-container text-on-secondary-container';
       case 'Cancelado': return base + 'bg-surface-container-highest text-on-surface-variant';
       default: return base + 'bg-surface-container-high text-on-surface-variant';

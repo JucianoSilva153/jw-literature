@@ -50,21 +50,21 @@ const TIPO_ICONS: Record<TipoMovimento, string> = {
       <!-- Filters -->
       <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
         <div class="flex flex-col gap-1.5">
-          <label class="font-caption text-caption text-on-surface-variant uppercase tracking-wider font-semibold">De</label>
+          <label class="font-caption text-caption text-on-surface-variant font-semibold">De</label>
           <div class="flex items-center gap-1.5 flex-1 bg-surface-container-low px-2 py-1 rounded-lg">
             <span class="material-symbols-outlined text-[16px] text-outline">calendar_today</span>
             <input [formControl]="deControl" type="date" class="w-full bg-transparent font-numeric-table text-numeric-table text-on-surface outline-none" />
           </div>
         </div>
         <div class="flex flex-col gap-1.5">
-          <label class="font-caption text-caption text-on-surface-variant uppercase tracking-wider font-semibold">Até</label>
+          <label class="font-caption text-caption text-on-surface-variant font-semibold">Até</label>
           <div class="flex items-center gap-1.5 flex-1 bg-surface-container-low px-2 py-1 rounded-lg">
             <span class="material-symbols-outlined text-[16px] text-outline">event</span>
             <input [formControl]="ateControl" type="date" class="w-full bg-transparent font-numeric-table text-numeric-table text-on-surface outline-none" />
           </div>
         </div>
         <div class="flex flex-col gap-1.5">
-          <label class="font-caption text-caption text-on-surface-variant uppercase tracking-wider font-semibold">Publicação</label>
+          <label class="font-caption text-caption text-on-surface-variant font-semibold">Publicação</label>
           <div class="relative bg-surface-container-low rounded-lg">
             <select [formControl]="publicacaoControl" class="w-full appearance-none bg-transparent px-space-md py-2 text-on-surface font-body-sm text-body-sm outline-none cursor-pointer pr-8">
               <option value="">Todas as Publicações</option>
@@ -76,7 +76,7 @@ const TIPO_ICONS: Record<TipoMovimento, string> = {
           </div>
         </div>
         <div class="flex flex-col gap-1.5">
-          <label class="font-caption text-caption text-on-surface-variant uppercase tracking-wider font-semibold">Tipo de Movimento</label>
+          <label class="font-caption text-caption text-on-surface-variant font-semibold">Tipo de Movimento</label>
           <div class="relative bg-surface-container-low rounded-lg">
             <select [formControl]="tipoControl" class="w-full appearance-none bg-transparent px-space-md py-2 text-on-surface font-body-sm text-body-sm outline-none cursor-pointer pr-8">
               <option value="">Todos os Tipos</option>
@@ -113,7 +113,7 @@ const TIPO_ICONS: Record<TipoMovimento, string> = {
           <div class="overflow-x-auto">
             <table class="w-full text-left">
               <thead>
-                <tr class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header uppercase select-none">
+                <tr class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header select-none">
                   <th class="py-3 px-4 font-semibold">Data</th>
                   <th class="py-3 px-4 font-semibold">Publicação</th>
                   <th class="py-3 px-4 font-semibold">Tipo</th>
@@ -132,7 +132,7 @@ const TIPO_ICONS: Record<TipoMovimento, string> = {
                     </td>
                     <td class="py-3.5 px-4 whitespace-nowrap">
                       <div class="flex items-center gap-2">
-                        <div class="w-7 h-7 rounded bg-surface-container-high flex items-center justify-center text-primary">
+                        <div class="w-7 h-7 rounded bg-surface-container-high flex items-center justify-center text-link">
                           <span class="material-symbols-outlined text-[16px]">{{ tipoIcon(m.tipo) }}</span>
                         </div>
                         <div class="flex flex-col">

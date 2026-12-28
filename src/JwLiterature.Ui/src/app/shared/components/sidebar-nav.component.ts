@@ -1,50 +1,55 @@
 import { Component, inject, input, output } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
+interface NavItem {
+  path: string;
+  label: string;
+}
+
+interface NavGroup {
+  titulo: string | null;
+  itens: NavItem[];
+}
+
 @Component({
   selector: 'app-sidebar-nav',
   standalone: true,
   imports: [RouterLink],
   template: `
     @if (open()) {
-      <div class="fixed inset-0 bg-on-surface/50 z-40 lg:hidden" (click)="close.emit()"></div>
+      <div class="fixed inset-0 bg-scrim/60 z-40 lg:hidden" (click)="close.emit()"></div>
     }
     <aside
-      [class]="'fixed left-0 top-0 h-dvh w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between select-none transition-transform duration-300 ease-in-out ' + (open() ? 'translate-x-0 lg:translate-x-0' : '-translate-x-full lg:translate-x-0')">
-      <div class="flex flex-col flex-1 overflow-y-auto">
-        <!-- Logo -->
-        <div class="h-14 px-margin flex items-center gap-space-sm bg-surface-container-low">
-          <div class="w-7 h-7 rounded-lg bg-primary flex items-center justify-center">
-            <span class="material-symbols-outlined text-on-primary text-[18px]">menu_book</span>
-          </div>
-          <div class="flex flex-col">
-            <span class="font-headline-sm text-headline-sm text-on-surface leading-tight">Publicações</span>
-            <span class="font-caption text-caption text-on-surface-variant leading-none">Gestão de Stock</span>
-          </div>
-        </div>
-        <!-- Navigation -->
-        <nav class="flex-1 px-space-sm py-space-md flex flex-col gap-space-xs">
-          @for (item of navItems; track item.path) {
+      [class]="'fixed left-0 top-0 h-dvh w-60 bg-surface-container-lowest z-50 flex flex-col select-none transition-[transform,visibility] duration-300 ease-in-out lg:visible lg:translate-x-0 ' + (open() ? 'translate-x-0' : 'invisible -translate-x-full')">
+      <a routerLink="/" (click)="close.emit()" class="h-14 shrink-0 px-4 flex items-center gap-2.5 bg-brand text-on-brand">
+        <span class="material-symbols-outlined text-[26px]" aria-hidden="true">menu_book</span>
+        <span class="text-[17px] font-semibold">JW Literature</span>
+      </a>
+      <nav aria-label="Principal" class="flex-1 overflow-y-auto py-3 flex flex-col">
+        @for (grupo of grupos; track grupo.titulo) {
+          @if (grupo.titulo) {
+            <h2 class="px-4 pt-3 pb-1 text-[13px] font-bold text-on-surface">{{ grupo.titulo }}</h2>
+          }
+          @for (item of grupo.itens; track item.path) {
             <a
               [routerLink]="item.path"
-              (click)="navigate()"
-              [class]="isActive(item)
-                ? 'flex items-center px-space-md py-space-sm rounded-lg bg-primary-container text-on-primary-container font-medium transition-colors font-body-md text-body-md'
-                : 'flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md'">
-              <span class="material-symbols-outlined text-[20px] mr-2">{{ item.icon }}</span>
+              (click)="close.emit()"
+              [attr.aria-current]="isActive(item) ? 'page' : null"
+              [class]="'flex items-center min-h-11 lg:min-h-9 px-4 text-[14px] transition-colors ' + (isActive(item)
+                ? 'bg-surface-container-high text-on-surface font-semibold'
+                : 'text-link hover:bg-surface-container-low')">
               {{ item.label }}
             </a>
           }
-        </nav>
-      </div>
-      <!-- Logout -->
-      <div class="p-space-sm bg-surface-container-low">
+        }
+      </nav>
+      <div class="py-2 shrink-0 border-t border-outline-variant/30">
         <a routerLink="/login"
-           (click)="navigate()"
-           class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors font-body-md text-body-md">
-          <span class="material-symbols-outlined text-[20px] mr-2">logout</span>
+           (click)="close.emit()"
+           class="flex items-center min-h-11 px-4 text-[14px] text-link hover:bg-surface-container-low transition-colors">
           Sair
         </a>
+        <p class="px-4 pb-1 text-[12px] text-on-surface-variant">Aplicação não oficial.</p>
       </div>
     </aside>
   `
@@ -55,31 +60,51 @@ export class SidebarNavComponent {
   open = input(false);
   close = output<void>();
 
-  navItems = [
-    { path: '/', label: 'Dashboard', icon: 'dashboard' },
-    { path: '/catalogo', label: 'Catálogo', icon: 'library_books' },
-    { path: '/congregacoes', label: 'Congregações', icon: 'church' },
-    { path: '/movimentos', label: 'Movimentos', icon: 'swap_horiz' },
-    { path: '/remessas', label: 'Remessas', icon: 'local_shipping' },
-    { path: '/entregas', label: 'Entregas', icon: 'handshake' },
-    { path: '/stock', label: 'Stock Atual', icon: 'inventory_2' },
-    { path: '/pedidos', label: 'Pedidos', icon: 'shopping_cart' },
-    { path: '/pedidos/recorrentes', label: 'Recorrências', icon: 'repeat' },
-    { path: '/contagem-fisica', label: 'Contagem Física', icon: 'countertops' },
-    { path: '/relatorio-mensal', label: 'Relatório Mensal', icon: 'summarize' },
-    { path: '/fechos', label: 'Fechos', icon: 'event_available' },
-    { path: '/categorias', label: 'Categorias', icon: 'folder' },
-    { path: '/backup', label: 'Backups', icon: 'database' },
+  grupos: NavGroup[] = [
+    { titulo: null, itens: [{ path: '/', label: 'Painel' }] },
+    {
+      titulo: 'Stock',
+      itens: [
+        { path: '/stock', label: 'Stock atual' },
+        { path: '/catalogo', label: 'Catálogo' },
+        { path: '/movimentos', label: 'Movimentos' },
+        { path: '/contagem-fisica', label: 'Contagem física' },
+      ]
+    },
+    {
+      titulo: 'Pedidos',
+      itens: [
+        { path: '/pedidos', label: 'Pedidos' },
+        { path: '/pedidos/recorrentes', label: 'Recorrências' },
+        { path: '/remessas', label: 'Remessas' },
+        { path: '/entregas', label: 'Entregas' },
+      ]
+    },
+    {
+      titulo: 'Fecho',
+      itens: [
+        { path: '/fechos', label: 'Fechos' },
+        { path: '/relatorio-mensal', label: 'Relatório mensal' },
+      ]
+    },
+    {
+      titulo: 'Gestão',
+      itens: [
+        { path: '/congregacoes', label: 'Congregações' },
+        { path: '/categorias', label: 'Categorias' },
+        { path: '/backup', label: 'Backups' },
+      ]
+    },
   ];
 
-  isActive(item: { path: string }): boolean {
-    if (item.path === '/') {
-      return this.router.url === '/';
-    }
-    return this.router.url.startsWith(item.path);
-  }
+  private itens = this.grupos.flatMap(g => g.itens);
 
-  navigate() {
-    this.close.emit();
+  /** O item ativo é o de caminho mais longo: em /pedidos/recorrentes só "Recorrências" fica marcado. */
+  isActive(item: NavItem): boolean {
+    const url = this.router.url.split(/[?#]/)[0];
+    const ativo = this.itens
+      .filter(i => url === i.path || (i.path !== '/' && url.startsWith(i.path + '/')))
+      .sort((a, b) => b.path.length - a.path.length)[0];
+    return ativo?.path === item.path;
   }
 }

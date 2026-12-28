@@ -18,7 +18,7 @@ const POR_PAGINA = 5;
     <div class="max-w-6xl mx-auto w-full pb-space-xl">
       <div class="flex flex-col gap-space-xs mb-space-lg">
         <div class="flex items-center gap-space-xs">
-          <span class="font-numeric-badge text-numeric-badge text-primary bg-primary-fixed/40 px-space-sm py-space-xs rounded-full uppercase tracking-wider">Auditoria Periódica</span>
+          <span class="font-numeric-badge text-numeric-badge text-link bg-info-container px-space-sm py-space-xs rounded-full">Auditoria Periódica</span>
           <span class="font-caption text-caption text-outline">Registo M-104</span>
         </div>
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm">
@@ -50,14 +50,14 @@ const POR_PAGINA = 5;
               <div>
                 <div class="flex items-center justify-between pb-space-sm mb-space-md">
                   <div class="flex items-center gap-space-xs">
-                    <span class="material-symbols-outlined text-primary text-[20px]">fact_check</span>
+                    <span class="material-symbols-outlined text-link text-[20px]">fact_check</span>
                     <span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Nova Aferição em Tempo Real</span>
                   </div>
                   <span class="font-caption text-caption text-on-surface-variant bg-surface-container px-space-sm py-space-xs rounded-md">Modo de Verificação Rápida</span>
                 </div>
                 <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-space-md">
                   <div>
-                    <label class="block font-caption text-caption uppercase text-on-surface-variant mb-space-xs font-semibold" for="select-pub">
+                    <label class="block font-caption text-caption text-on-surface-variant mb-space-xs font-semibold" for="select-pub">
                       Publicação <span class="text-error">*</span>
                     </label>
                     <div class="relative">
@@ -77,7 +77,7 @@ const POR_PAGINA = 5;
                     }
                   </div>
                   <div>
-                    <label class="block font-caption text-caption uppercase text-on-surface-variant mb-space-xs font-semibold" for="select-cong">
+                    <label class="block font-caption text-caption text-on-surface-variant mb-space-xs font-semibold" for="select-cong">
                       Congregação <span class="text-error">*</span>
                     </label>
                     <div class="relative">
@@ -98,7 +98,7 @@ const POR_PAGINA = 5;
                   </div>
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
                     <div>
-                      <label class="block font-caption text-caption uppercase text-on-surface-variant mb-space-xs font-semibold" for="qtd-balcao">
+                      <label class="block font-caption text-caption text-on-surface-variant mb-space-xs font-semibold" for="qtd-balcao">
                         Quantidade no Balcão <span class="text-error">*</span>
                       </label>
                       <div class="flex items-center h-10 bg-surface-container-low rounded-lg p-space-xs">
@@ -123,7 +123,7 @@ const POR_PAGINA = 5;
                       </div>
                     </div>
                     <div>
-                      <label class="block font-caption text-caption uppercase text-on-surface-variant mb-space-xs font-semibold" for="qtd-deposito">
+                      <label class="block font-caption text-caption text-on-surface-variant mb-space-xs font-semibold" for="qtd-deposito">
                         Quantidade no Depósito <span class="text-error">*</span>
                       </label>
                       <div class="flex items-center h-10 bg-surface-container-low rounded-lg p-space-xs">
@@ -152,7 +152,7 @@ const POR_PAGINA = 5;
                       <span>Calculado: <strong class="text-on-surface">{{ stockCalculado() }} unid.</strong></span>
                     </div>
                     <div class="sm:col-span-2">
-                      <label class="block font-caption text-caption uppercase text-on-surface-variant mb-space-xs font-semibold" for="data-contagem">
+                      <label class="block font-caption text-caption text-on-surface-variant mb-space-xs font-semibold" for="data-contagem">
                         Data da Contagem
                       </label>
                       <div class="flex items-center h-10 px-space-md bg-surface-container-low rounded-lg gap-space-sm">
@@ -168,14 +168,14 @@ const POR_PAGINA = 5;
                   @if (selecionada()) {
                     <div class="pt-space-xs flex flex-wrap gap-space-sm">
                       <span class="inline-flex items-center gap-1 font-caption text-caption text-on-surface-variant bg-surface-container px-space-sm py-space-xs rounded-md">
-                        <span class="material-symbols-outlined text-[14px] text-primary">timeline</span>
+                        <span class="material-symbols-outlined text-[14px] text-link">timeline</span>
                         Última contagem: {{ ultimaContagemTexto() }}
                       </span>
                     </div>
                   }
                   <div class="pt-space-xs">
                     <button
-                      class="w-full sm:w-auto h-10 px-space-xl bg-primary text-on-primary font-body-md text-body-md font-semibold rounded-lg hover:bg-on-secondary-container active:scale-[0.99] transition-all flex items-center justify-center gap-space-xs shadow-sm disabled:opacity-50"
+                      class="w-full sm:w-auto h-10 px-space-xl bg-primary text-on-primary font-body-md text-body-md font-semibold rounded-lg hover:bg-primary-container active:scale-[0.99] transition-all flex items-center justify-center gap-space-xs shadow-sm disabled:opacity-50"
                       type="submit"
                       [disabled]="saving()">
                       @if (saving()) {
@@ -193,7 +193,7 @@ const POR_PAGINA = 5;
             <div class="lg:w-80 flex flex-col gap-space-md bg-surface-container-low p-space-md rounded-xl justify-center">
               <div class="bg-surface-container-lowest p-space-md rounded-lg shadow-sm">
                 <div class="flex items-center justify-between mb-space-xs">
-                  <span class="font-caption text-caption uppercase text-outline font-semibold tracking-wide">Stock Calculado</span>
+                  <span class="font-caption text-caption text-outline font-semibold">Stock Calculado</span>
                   <span class="material-symbols-outlined text-outline text-[18px]">calculate</span>
                 </div>
                 <div class="flex items-baseline gap-1">
@@ -210,7 +210,7 @@ const POR_PAGINA = 5;
               </div>
               <div [class]="diffCardClass()">
                 <div class="flex items-center justify-between mb-space-xs">
-                  <span class="font-caption text-caption uppercase font-semibold tracking-wide" [class.text-on-error-container]="diferenca() < 0" [class.text-primary]="diferenca() >= 0">Diferença Apurada</span>
+                  <span class="font-caption text-caption font-semibold" [class.text-on-error-container]="diferenca() < 0" [class.text-link]="diferenca() >= 0">Diferença Apurada</span>
                   <span [class]="diffBadgeClass()">
                     @if (diferenca() !== 0) {
                       <span class="material-symbols-outlined text-[14px]">{{ diferenca() < 0 ? 'arrow_downward' : 'arrow_upward' }}</span>
@@ -239,7 +239,7 @@ const POR_PAGINA = 5;
                   <span class="inline-block w-2 h-2 rounded-full bg-primary"></span>
                   Regra: Diferença ≥ 0 fica conforme
                 </span>
-                <span class="font-numeric-badge text-numeric-badge text-primary bg-primary-fixed/40 px-1 rounded">+0 OK</span>
+                <span class="font-numeric-badge text-numeric-badge text-link bg-info-container px-1 rounded">+0 OK</span>
               </div>
             </div>
           </div>
@@ -249,7 +249,7 @@ const POR_PAGINA = 5;
           <div class="p-space-md bg-surface-container-lowest flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
             <div class="flex items-center gap-space-sm">
               <div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center">
-                <span class="material-symbols-outlined text-primary text-[18px]">history</span>
+                <span class="material-symbols-outlined text-link text-[18px]">history</span>
               </div>
               <div>
                 <h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Histórico de Reconciliações e Ajustes</h2>
@@ -265,7 +265,7 @@ const POR_PAGINA = 5;
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead>
-                <tr class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header uppercase">
+                <tr class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header">
                   <th class="py-space-sm px-space-md w-32 font-semibold">Data</th>
                   <th class="py-space-sm px-space-md font-semibold">Publicação</th>
                   <th class="py-space-sm px-space-md text-right font-semibold">Contado B/D</th>
@@ -281,7 +281,7 @@ const POR_PAGINA = 5;
                     <td class="py-space-xs px-space-md font-numeric-table text-numeric-table text-on-surface-variant">{{ formatDateToPT(c.data) }}</td>
                     <td class="py-space-xs px-space-md">
                       <div class="flex items-center gap-space-xs">
-                        <span class="font-caption text-caption text-primary bg-primary-fixed/40 px-1 rounded font-semibold">{{ codigo(c.publicacaoId) }}</span>
+                        <span class="font-caption text-caption text-link bg-info-container px-1 rounded font-semibold">{{ codigo(c.publicacaoId) }}</span>
                         <span class="font-body-sm text-body-sm font-medium text-on-surface">{{ c.publicacaoNome }}</span>
                       </div>
                     </td>
@@ -441,7 +441,7 @@ export class ContagemFisicaComponent {
   );
 
   diffValorClass = computed(() =>
-    this.diferenca() < 0 ? 'text-error' : 'text-primary'
+    this.diferenca() < 0 ? 'text-error' : 'text-link'
   );
 
   diffValorTexto = computed(() => {

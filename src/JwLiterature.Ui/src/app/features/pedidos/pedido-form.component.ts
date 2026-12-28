@@ -20,7 +20,7 @@ import { todayIso } from '../../shared/utils/date.utils';
   template: `
     <div class="max-w-5xl mx-auto w-full pb-space-xl">
       <nav class="flex items-center gap-space-xs font-caption text-caption text-on-surface-variant mb-space-md">
-        <a routerLink="/pedidos" class="hover:text-primary transition-colors flex items-center gap-1">
+        <a routerLink="/pedidos" class="hover:text-link transition-colors flex items-center gap-1">
           <span class="material-symbols-outlined text-[15px]">shopping_cart</span>
           Pedidos
         </a>
@@ -139,7 +139,7 @@ import { todayIso } from '../../shared/utils/date.utils';
                       Stock {{ s.stockAtual }} · Média {{ s.mediaMensal }} · Alvo {{ s.alvoMeses }}m
                     </div>
                     <div class="font-numeric-table text-numeric-table font-semibold mt-1"
-                         [class.text-primary]="(s.sugestao ?? 0) > 0"
+                         [class.text-link]="(s.sugestao ?? 0) > 0"
                          [class.text-on-surface-variant]="(s.sugestao ?? 0) === 0">
                       Sugestão: {{ s.sugestao ?? '—' }}
                     </div>

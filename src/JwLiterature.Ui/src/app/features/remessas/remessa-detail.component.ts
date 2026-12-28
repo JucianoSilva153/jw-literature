@@ -21,7 +21,7 @@ import { formatDateToPT, todayIso } from '../../shared/utils/date.utils';
   template: `
     <div class="max-w-7xl mx-auto w-full pb-space-xl">
       <nav class="flex items-center gap-space-xs font-caption text-caption text-on-surface-variant mb-space-md">
-        <a routerLink="/remessas" class="hover:text-primary transition-colors flex items-center gap-1">
+        <a routerLink="/remessas" class="hover:text-link transition-colors flex items-center gap-1">
           <span class="material-symbols-outlined text-[15px]">local_shipping</span>
           Remessas
         </a>
@@ -45,7 +45,7 @@ import { formatDateToPT, todayIso } from '../../shared/utils/date.utils';
               @if (r.dataRececao) { · Receção {{ formatDate(r.dataRececao) }} }
             </p>
             @if (r.diasEmTransito > 0 && r.estado === 'EmTransito') {
-              <p class="font-caption text-caption text-amber-700 mt-1">{{ r.diasEmTransito }} dias em trânsito</p>
+              <p class="font-caption text-caption text-warning mt-1">{{ r.diasEmTransito }} dias em trânsito</p>
             }
           </div>
 
@@ -85,7 +85,7 @@ import { formatDateToPT, todayIso } from '../../shared/utils/date.utils';
         </div>
 
         @if (r.mensagemBetel) {
-          <div class="mb-space-md p-space-md rounded-lg bg-amber-50 border-l-4 border-amber-500 text-amber-900 font-body-sm whitespace-pre-line">
+          <div class="mb-space-md p-space-md rounded-lg bg-warning-container border border-warning text-on-warning-container font-body-sm whitespace-pre-line">
             <strong>Mensagem da Betel:</strong> {{ r.mensagemBetel }}
           </div>
         }
@@ -97,19 +97,19 @@ import { formatDateToPT, todayIso } from '../../shared/utils/date.utils';
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-space-md mb-space-md">
           <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
-            <div class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Itens</div>
+            <div class="font-caption text-caption text-on-surface-variant">Itens</div>
             <div class="font-headline-lg text-headline-lg font-bold text-on-surface">{{ r.totalItens }}</div>
           </div>
           <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
-            <div class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Enviado</div>
+            <div class="font-caption text-caption text-on-surface-variant">Enviado</div>
             <div class="font-headline-lg text-headline-lg font-bold text-on-surface">{{ r.totalEnviado }}</div>
           </div>
           <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
-            <div class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Recebido</div>
+            <div class="font-caption text-caption text-on-surface-variant">Recebido</div>
             <div class="font-headline-lg text-headline-lg font-bold text-secondary">{{ r.totalRecebido }}</div>
           </div>
           <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
-            <div class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Divergências</div>
+            <div class="font-caption text-caption text-on-surface-variant">Divergências</div>
             <div class="font-headline-lg text-headline-lg font-bold"
                  [class.text-error]="r.divergenciasAbertas > 0"
                  [class.text-on-surface]="r.divergenciasAbertas === 0">{{ r.divergenciasAbertas }}</div>
@@ -119,7 +119,7 @@ import { formatDateToPT, todayIso } from '../../shared/utils/date.utils';
         <div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-x-auto">
           <table class="w-full text-left min-w-[1000px]">
             <thead>
-              <tr class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header uppercase tracking-wider">
+              <tr class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header">
                 <th class="py-space-sm px-space-md font-semibold">Publicação</th>
                 <th class="py-space-sm px-space-sm font-semibold">Destino</th>
                 <th class="py-space-sm px-space-sm font-semibold text-right">Enviada</th>
@@ -163,7 +163,7 @@ import { formatDateToPT, todayIso } from '../../shared/utils/date.utils';
                       <option value="QuantidadeAMais">A mais</option>
                     </select>
                     @if (item.resolvida) {
-                      <div class="font-caption text-caption text-primary mt-1">Resolvida</div>
+                      <div class="font-caption text-caption text-link mt-1">Resolvida</div>
                     }
                   </td>
                   <td class="py-space-sm px-space-md">
@@ -395,7 +395,7 @@ export class RemessaDetailComponent {
   estadoClass(estado: EstadoRemessa): string {
     const base = 'inline-flex items-center px-space-sm py-0.5 rounded-full font-caption text-caption font-semibold ';
     switch (estado) {
-      case 'Recebida': return base + 'bg-primary-container/50 text-on-primary-container';
+      case 'Recebida': return base + 'bg-info-container text-on-info-container';
       case 'ComDivergencia': return base + 'bg-error-container text-on-error-container';
       case 'Cancelada': return base + 'bg-surface-container-highest text-on-surface-variant';
       default: return base + 'bg-secondary-container text-on-secondary-container';

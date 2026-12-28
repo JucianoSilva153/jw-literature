@@ -31,7 +31,7 @@ interface ItemForm {
   template: `
     <div class="max-w-5xl mx-auto w-full pb-space-xl">
       <nav class="flex items-center gap-space-xs font-caption text-caption text-on-surface-variant mb-space-md">
-        <a routerLink="/remessas" class="hover:text-primary transition-colors flex items-center gap-1">
+        <a routerLink="/remessas" class="hover:text-link transition-colors flex items-center gap-1">
           <span class="material-symbols-outlined text-[15px]">local_shipping</span>
           Remessas
         </a>
@@ -117,7 +117,7 @@ interface ItemForm {
 
             <div class="flex flex-col sm:flex-row gap-space-sm items-stretch sm:items-end mb-space-md">
               <div class="flex flex-col gap-1.5 flex-1">
-                <label class="font-caption text-caption text-on-surface-variant uppercase tracking-wider font-semibold">Publicação</label>
+                <label class="font-caption text-caption text-on-surface-variant font-semibold">Publicação</label>
                 <select [formControl]="publicacaoControl"
                   class="h-10 px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-sm outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer">
                   <option value="">Selecione uma publicação...</option>
@@ -127,7 +127,7 @@ interface ItemForm {
                 </select>
               </div>
               <div class="flex flex-col gap-1.5 w-full sm:w-32">
-                <label class="font-caption text-caption text-on-surface-variant uppercase tracking-wider font-semibold">Quantidade</label>
+                <label class="font-caption text-caption text-on-surface-variant font-semibold">Quantidade</label>
                 <input type="number" min="1" [formControl]="quantidadeControl"
                   class="h-10 px-space-md rounded-lg bg-surface-container-low text-on-surface font-numeric-table outline-none focus:ring-2 focus:ring-primary/20" />
               </div>
@@ -145,7 +145,7 @@ interface ItemForm {
               <div class="overflow-x-auto">
                 <table class="w-full text-left">
                   <thead>
-                    <tr class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header uppercase tracking-wider">
+                    <tr class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header">
                       <th class="py-2 px-space-md font-semibold">Publicação</th>
                       <th class="py-2 px-space-md font-semibold text-right">Quantidade</th>
                       <th class="py-2 px-space-md"></th>

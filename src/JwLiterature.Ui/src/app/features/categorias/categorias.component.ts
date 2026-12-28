@@ -15,7 +15,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
         <div class="flex flex-col">
           <div class="flex items-center gap-space-md">
-            <span class="inline-flex items-center px-space-md py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-numeric-badge text-[10px] uppercase tracking-wide">
+            <span class="inline-flex items-center px-space-md py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-numeric-badge text-[10px]">
               {{ categorias().length }} Categorias
             </span>
           </div>
@@ -38,7 +38,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
           @for (c of categorias(); track c.id) {
             <div class="group flex items-center justify-between p-space-md rounded-xl bg-surface-container-lowest shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-md hover:bg-surface-container-low transition-all">
               <div class="flex items-center gap-space-md min-w-0">
-                <div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary group-hover:bg-primary-fixed group-hover:text-on-primary-fixed transition-colors flex-shrink-0">
+                <div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-link group-hover:bg-info-container group-hover:text-on-info-container transition-colors flex-shrink-0">
                   <span class="material-symbols-outlined text-[22px]">folder</span>
                 </div>
                 <div class="flex flex-col min-w-0">
@@ -48,7 +48,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
               <div class="flex items-center gap-space-xs ml-space-md flex-shrink-0">
                 <button
                   aria-label="Editar categoria"
-                  class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors"
+                  class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-link hover:bg-surface-container-high transition-colors"
                   type="button"
                   (click)="openEdit(c)">
                   <span class="material-symbols-outlined text-[19px]">edit</span>

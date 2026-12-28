@@ -19,7 +19,7 @@ const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julh
             <span class="material-symbols-outlined text-[14px]">chevron_right</span>
             <span>Relatórios Operacionais</span>
             <span class="material-symbols-outlined text-[14px]">chevron_right</span>
-            <span class="text-primary font-semibold">Balanço Mensal</span>
+            <span class="text-link font-semibold">Balanço Mensal</span>
           </div>
           <h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Relatório Mensal</h1>
           <p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
@@ -42,7 +42,7 @@ const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julh
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md mb-space-lg">
           <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between">
             <div class="flex items-center justify-between">
-              <span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Abertura de Mês</span>
+              <span class="font-caption text-caption text-on-surface-variant">Abertura de Mês</span>
               <div class="w-7 h-7 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant">
                 <span class="material-symbols-outlined text-[18px]">inventory_2</span>
               </div>
@@ -60,17 +60,17 @@ const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julh
           </div>
           <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between">
             <div class="flex items-center justify-between">
-              <span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Remessas / Entradas</span>
-              <div class="w-7 h-7 rounded-lg bg-secondary-container/40 flex items-center justify-center text-primary">
+              <span class="font-caption text-caption text-on-surface-variant">Remessas / Entradas</span>
+              <div class="w-7 h-7 rounded-lg bg-secondary-container/40 flex items-center justify-center text-link">
                 <span class="material-symbols-outlined text-[18px]">arrow_downward</span>
               </div>
             </div>
             <div class="mt-space-sm">
-              <div class="font-headline-lg text-headline-lg text-primary font-numeric-table">
+              <div class="font-headline-lg text-headline-lg text-link font-numeric-table">
                 +{{ relatorio()?.totalEntradas ?? '—' }}
                 <span class="font-caption text-caption text-on-surface-variant font-normal">unid.</span>
               </div>
-              <div class="font-caption text-caption text-primary mt-1 font-medium flex items-center gap-0.5">
+              <div class="font-caption text-caption text-link mt-1 font-medium flex items-center gap-0.5">
                 <span class="material-symbols-outlined text-[14px]">south</span>
                 {{ variacaoEntradas() }}
               </div>
@@ -78,7 +78,7 @@ const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julh
           </div>
           <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between">
             <div class="flex items-center justify-between">
-              <span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Distribuições / Saídas</span>
+              <span class="font-caption text-caption text-on-surface-variant">Distribuições / Saídas</span>
               <div class="w-7 h-7 rounded-lg bg-error-container/40 flex items-center justify-center text-error">
                 <span class="material-symbols-outlined text-[18px]">arrow_upward</span>
               </div>
@@ -96,7 +96,7 @@ const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julh
           </div>
           <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between">
             <div class="flex items-center justify-between">
-              <span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Balanço Atual em Depósito</span>
+              <span class="font-caption text-caption text-on-surface-variant">Balanço Atual em Depósito</span>
               <div class="w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface">
                 <span class="material-symbols-outlined text-[18px]">account_balance</span>
               </div>
@@ -108,7 +108,7 @@ const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julh
               </div>
               <div class="font-caption text-caption text-on-surface-variant mt-1 flex items-center gap-1">
                 Variação líquida:
-                <span class="text-primary font-medium">{{ variacaoLiquida() }}</span>
+                <span class="text-link font-medium">{{ variacaoLiquida() }}</span>
               </div>
             </div>
           </div>
@@ -151,7 +151,7 @@ const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julh
               <div class="flex flex-col gap-space-xs self-end">
                 <label class="invisible font-caption text-caption select-none">Ação</label>
                 <button
-                  class="h-9 px-space-lg bg-primary hover:bg-tertiary text-on-primary font-headline-sm text-body-sm font-semibold rounded-lg shadow-sm transition-all flex items-center gap-space-xs active:scale-[0.98] disabled:opacity-50"
+                  class="h-9 px-space-lg bg-primary hover:bg-primary-container text-on-primary font-headline-sm text-body-sm font-semibold rounded-lg shadow-sm transition-all flex items-center gap-space-xs active:scale-[0.98] disabled:opacity-50"
                   type="button"
                   (click)="gerar()"
                   [disabled]="loading()">
@@ -161,13 +161,13 @@ const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julh
               </div>
             </div>
             <div class="flex items-center gap-space-sm bg-surface-container-low px-space-md py-space-sm rounded-lg self-stretch lg:self-end">
-              <span class="material-symbols-outlined text-primary text-[20px]">verified</span>
+              <span class="material-symbols-outlined text-link text-[20px]">verified</span>
               <div class="flex flex-col">
                 <span class="font-caption text-caption text-on-surface font-semibold tracking-tight">Período: {{ periodoTexto() }}</span>
                 <div class="flex items-center gap-space-xs font-caption text-[10px] text-on-surface-variant">
                   <span>Depósito Principal</span>
                   <span>•</span>
-                  <span class="inline-flex items-center text-primary font-medium">Balanço Consolidado</span>
+                  <span class="inline-flex items-center text-link font-medium">Balanço Consolidado</span>
                   <span>•</span>
                   <span>Auditado</span>
                 </div>
@@ -201,14 +201,14 @@ const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julh
                     class="flex items-center gap-space-sm px-space-md py-space-xs rounded font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low text-left w-full transition-colors"
                     type="button"
                     (click)="exportarCsv(); exportMenu = false">
-                    <span class="material-symbols-outlined text-primary text-[18px]">table_rows</span>
+                    <span class="material-symbols-outlined text-link text-[18px]">table_rows</span>
                     <span>Exportar CSV</span>
                   </button>
                   <button
                     class="flex items-center gap-space-sm px-space-md py-space-xs rounded font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low text-left w-full transition-colors"
                     type="button"
                     (click)="windowPrint(); exportMenu = false">
-                    <span class="material-symbols-outlined text-tertiary text-[18px]">print</span>
+                    <span class="material-symbols-outlined text-link text-[18px]">print</span>
                     <span>Imprimir Tabela</span>
                   </button>
                 </div>
@@ -219,7 +219,7 @@ const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julh
           <div class="w-full overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead>
-                <tr class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header uppercase tracking-wider">
+                <tr class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header">
                   <th class="py-space-sm px-space-lg font-semibold w-2/5">Publicação</th>
                   <th class="py-space-sm px-space-md font-semibold">Idioma</th>
                   <th class="py-space-sm px-space-md font-semibold text-right">Stock Inicial</th>
@@ -235,7 +235,7 @@ const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julh
                   <tr [class.bg-surface-container-low/20]="$even" class="hover:bg-surface-container-low/60 transition-colors group">
                     <td class="py-space-sm px-space-lg">
                       <div class="flex items-center gap-space-sm">
-                        <div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors shrink-0">
+                        <div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-link group-hover:bg-primary group-hover:text-on-primary transition-colors shrink-0">
                           <span class="material-symbols-outlined text-[18px]">{{ icone(item) }}</span>
                         </div>
                         <div class="flex flex-col min-w-0">
@@ -251,7 +251,7 @@ const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julh
                       <span class="inline-flex items-center px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface font-caption text-caption font-medium">{{ idioma(item) }}</span>
                     </td>
                     <td class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-on-surface-variant">{{ item.stockInicial }} unid.</td>
-                    <td class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-primary font-semibold">
+                    <td class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-link font-semibold">
                       {{ item.entradas > 0 ? '+' + item.entradas : item.entradas }} unid.
                     </td>
                     <td class="py-space-sm px-space-md text-right font-numeric-table text-numeric-table text-error font-medium">
@@ -277,12 +277,12 @@ const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julh
                   <tr class="bg-surface-container-high font-headline-sm text-body-md text-on-surface">
                     <td class="py-space-md px-space-lg" colspan="2">
                       <div class="flex items-center gap-space-xs">
-                        <span class="material-symbols-outlined text-primary text-[20px]">functions</span>
-                        <span class="font-semibold uppercase tracking-wider text-caption text-on-surface-variant">Total Geral de Fecho</span>
+                        <span class="material-symbols-outlined text-link text-[20px]">functions</span>
+                        <span class="font-semibold text-caption text-on-surface-variant">Total Geral de Fecho</span>
                       </div>
                     </td>
                     <td class="py-space-md px-space-md text-right font-numeric-table text-numeric-table font-bold text-on-surface">{{ relatorio()?.totalStockInicial ?? 0 }} unid.</td>
-                    <td class="py-space-md px-space-md text-right font-numeric-table text-numeric-table font-bold text-primary">+{{ relatorio()?.totalEntradas ?? 0 }} unid.</td>
+                    <td class="py-space-md px-space-md text-right font-numeric-table text-numeric-table font-bold text-link">+{{ relatorio()?.totalEntradas ?? 0 }} unid.</td>
                     <td class="py-space-md px-space-md text-right font-numeric-table text-numeric-table font-bold text-error">-{{ totalSaidas() }} unid.</td>
                     <td class="py-space-md px-space-lg text-right font-numeric-table text-numeric-table font-extrabold text-on-surface bg-surface-container-highest/60">{{ relatorio()?.totalStockFinal ?? 0 }} unid.</td>
                     <td class="py-space-md px-space-md text-right font-numeric-table text-numeric-table font-bold text-on-surface">{{ relatorio()?.totalSaldoBalcao ?? 0 }} unid.</td>
@@ -315,7 +315,7 @@ const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julh
         <!-- Rodapé informativo -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-space-md mt-space-md">
           <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-start gap-space-md">
-            <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0">
+            <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-link shrink-0">
               <span class="material-symbols-outlined text-[22px]">assignment_turned_in</span>
             </div>
             <div class="flex flex-col">

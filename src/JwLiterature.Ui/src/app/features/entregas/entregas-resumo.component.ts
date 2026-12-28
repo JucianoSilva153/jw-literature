@@ -18,7 +18,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
   template: `
     <div class="max-w-5xl mx-auto w-full pb-space-xl print:p-0">
       <nav class="flex items-center gap-space-xs font-caption text-caption text-on-surface-variant mb-space-md print:hidden">
-        <a routerLink="/entregas" class="hover:text-primary transition-colors flex items-center gap-1">
+        <a routerLink="/entregas" class="hover:text-link transition-colors flex items-center gap-1">
           <span class="material-symbols-outlined text-[15px]">handshake</span>
           Entregas
         </a>
@@ -63,7 +63,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
         <app-loading-spinner />
       } @else if (resumo(); as r) {
         <div class="text-center mb-6 hidden print:block">
-          <h1 class="font-headline-md text-headline-md font-bold uppercase tracking-wide text-on-surface">
+          <h1 class="font-headline-md text-headline-md font-bold text-on-surface">
             Resumo de Entregas por Congregação
           </h1>
           <p class="mt-1 text-sm text-on-surface-variant">
@@ -77,7 +77,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
         <div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-x-auto">
           <table class="w-full text-left min-w-[700px]">
             <thead>
-              <tr class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header uppercase tracking-wider">
+              <tr class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header">
                 <th class="py-space-sm px-space-md font-semibold">Publicação</th>
                 <th class="py-space-sm px-space-md font-semibold">Idioma</th>
                 <th class="py-space-sm px-space-md font-semibold text-right">Cedido</th>

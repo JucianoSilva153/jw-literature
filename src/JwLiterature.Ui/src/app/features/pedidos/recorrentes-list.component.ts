@@ -22,7 +22,7 @@ import { formatDateToPT, todayIso } from '../../shared/utils/date.utils';
   template: `
     <div class="max-w-6xl mx-auto w-full pb-space-xl">
       <nav class="flex items-center gap-space-xs font-caption text-caption text-on-surface-variant mb-space-md">
-        <a routerLink="/pedidos" class="hover:text-primary transition-colors flex items-center gap-1">
+        <a routerLink="/pedidos" class="hover:text-link transition-colors flex items-center gap-1">
           <span class="material-symbols-outlined text-[15px]">shopping_cart</span>
           Pedidos
         </a>
@@ -61,7 +61,7 @@ import { formatDateToPT, todayIso } from '../../shared/utils/date.utils';
         <div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-x-auto">
           <table class="w-full text-left min-w-[980px]">
             <thead>
-              <tr class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header uppercase tracking-wider">
+              <tr class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header">
                 <th class="py-space-sm px-space-md font-semibold">Publicação</th>
                 <th class="py-space-sm px-space-md font-semibold">Idioma / Formato</th>
                 <th class="py-space-sm px-space-sm font-semibold text-right">Qtd.</th>
@@ -106,7 +106,7 @@ import { formatDateToPT, todayIso } from '../../shared/utils/date.utils';
                         Gerar
                       </button>
                       <button (click)="abrirEdicao(r)"
-                        class="w-8 h-8 inline-flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors">
+                        class="w-8 h-8 inline-flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-link transition-colors">
                         <span class="material-symbols-outlined text-[18px]">edit</span>
                       </button>
                       <button (click)="alternarAtivo(r)" [disabled]="busy()"

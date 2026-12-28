@@ -20,7 +20,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
         <div class="flex flex-col">
           <div class="flex items-center gap-space-md">
-            <span class="inline-flex items-center px-space-md py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-numeric-badge text-[10px] uppercase tracking-wide">
+            <span class="inline-flex items-center px-space-md py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-numeric-badge text-[10px]">
               {{ congregacoes().length }} Registadas
             </span>
           </div>
@@ -44,7 +44,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
             <div class="group flex items-center justify-between p-space-md rounded-xl bg-surface-container-lowest shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-md hover:bg-surface-container-low transition-all"
                  [class.opacity-60]="!c.ativa">
               <div class="flex items-center gap-space-md min-w-0">
-                <div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary group-hover:bg-primary-fixed group-hover:text-on-primary-fixed transition-colors flex-shrink-0">
+                <div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-link group-hover:bg-info-container group-hover:text-on-info-container transition-colors flex-shrink-0">
                   <span class="material-symbols-outlined text-[22px]">{{ tipoIcon(c.tipo) }}</span>
                 </div>
                 <div class="flex flex-col min-w-0">
@@ -65,7 +65,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
               <div class="flex items-center gap-space-xs ml-space-md flex-shrink-0">
                 <button
                   aria-label="Editar congregação"
-                  class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors"
+                  class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-link hover:bg-surface-container-high transition-colors"
                   type="button"
                   (click)="openEdit(c)">
                   <span class="material-symbols-outlined text-[19px]">edit</span>
@@ -109,7 +109,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
         </div>
         <form class="flex flex-col gap-space-md" [formGroup]="form" (ngSubmit)="save()">
           <div class="flex flex-col gap-space-xs">
-            <label class="font-table-header text-table-header uppercase text-on-surface-variant tracking-wider" for="congregation-name-input">
+            <label class="font-table-header text-table-header text-on-surface-variant" for="congregation-name-input">
               Nome da Congregação
             </label>
             <div class="relative flex items-center">
@@ -129,7 +129,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
             <div class="flex flex-col gap-space-xs">
-              <label class="font-table-header text-table-header uppercase text-on-surface-variant tracking-wider" for="cong-tipo">Tipo</label>
+              <label class="font-table-header text-table-header text-on-surface-variant" for="cong-tipo">Tipo</label>
               <select id="cong-tipo" formControlName="tipo"
                 class="w-full h-11 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md outline-none shadow-sm">
                 @for (tipo of tipos; track tipo.valor) {
@@ -147,13 +147,13 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
             <div class="flex flex-col gap-space-xs">
-              <label class="font-table-header text-table-header uppercase text-on-surface-variant tracking-wider" for="cong-contacto">Contacto</label>
+              <label class="font-table-header text-table-header text-on-surface-variant" for="cong-contacto">Contacto</label>
               <input id="cong-contacto" formControlName="contacto" type="text"
                 class="w-full h-11 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md outline-none shadow-sm"
                 placeholder="Nome/telefone do contacto" />
             </div>
             <div class="flex flex-col gap-space-xs">
-              <label class="font-table-header text-table-header uppercase text-on-surface-variant tracking-wider" for="cong-endereco">Endereço de entrega</label>
+              <label class="font-table-header text-table-header text-on-surface-variant" for="cong-endereco">Endereço de entrega</label>
               <input id="cong-endereco" formControlName="enderecoEntrega" type="text"
                 class="w-full h-11 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md outline-none shadow-sm"
                 placeholder="Endereço" />
@@ -161,7 +161,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
           </div>
 
           <div class="flex flex-col gap-space-xs">
-            <label class="font-table-header text-table-header uppercase text-on-surface-variant tracking-wider" for="cong-obs">Observações</label>
+            <label class="font-table-header text-table-header text-on-surface-variant" for="cong-obs">Observações</label>
             <textarea id="cong-obs" formControlName="observacoes" rows="2"
               class="w-full bg-surface-container-lowest rounded-lg p-3 font-body-md outline-none shadow-sm resize-none"></textarea>
           </div>

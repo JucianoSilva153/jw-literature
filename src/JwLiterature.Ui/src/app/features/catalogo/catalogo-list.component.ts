@@ -95,14 +95,14 @@ const LOCAL_LABELS: Record<LocalArmazenamento, string> = {
             <table class="w-full">
             <thead>
               <tr class="bg-surface-container-low">
-                <th class="font-table-header text-table-header text-on-surface-variant uppercase tracking-wider text-left px-space-lg py-space-sm">Código</th>
-                <th class="font-table-header text-table-header text-on-surface-variant uppercase tracking-wider text-left px-space-lg py-space-sm">Nome</th>
-                <th class="font-table-header text-table-header text-on-surface-variant uppercase tracking-wider text-left px-space-lg py-space-sm">Idioma</th>
-                <th class="font-table-header text-table-header text-on-surface-variant uppercase tracking-wider text-left px-space-lg py-space-sm">Categoria</th>
-                <th class="font-table-header text-table-header text-on-surface-variant uppercase tracking-wider text-left px-space-lg py-space-sm">Tipo / Formato</th>
-                <th class="font-table-header text-table-header text-on-surface-variant uppercase tracking-wider text-left px-space-lg py-space-sm">Local</th>
-                <th class="font-table-header text-table-header text-on-surface-variant uppercase tracking-wider text-center px-space-lg py-space-sm">Estado</th>
-                <th class="font-table-header text-table-header text-on-surface-variant uppercase tracking-wider text-right px-space-lg py-space-sm">Ações</th>
+                <th class="font-table-header text-table-header text-on-surface-variant text-left px-space-lg py-space-sm">Código</th>
+                <th class="font-table-header text-table-header text-on-surface-variant text-left px-space-lg py-space-sm">Nome</th>
+                <th class="font-table-header text-table-header text-on-surface-variant text-left px-space-lg py-space-sm">Idioma</th>
+                <th class="font-table-header text-table-header text-on-surface-variant text-left px-space-lg py-space-sm">Categoria</th>
+                <th class="font-table-header text-table-header text-on-surface-variant text-left px-space-lg py-space-sm">Tipo / Formato</th>
+                <th class="font-table-header text-table-header text-on-surface-variant text-left px-space-lg py-space-sm">Local</th>
+                <th class="font-table-header text-table-header text-on-surface-variant text-center px-space-lg py-space-sm">Estado</th>
+                <th class="font-table-header text-table-header text-on-surface-variant text-right px-space-lg py-space-sm">Ações</th>
               </tr>
             </thead>
             <tbody>
