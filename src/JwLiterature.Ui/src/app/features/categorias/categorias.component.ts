@@ -98,7 +98,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
               <input
                 autofocus
                 formControlName="nome"
-                class="w-full h-11 pl-10 pr-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md placeholder:text-outline outline-none shadow-sm focus:ring-2 focus:ring-primary/40 transition-all"
+                class="w-full h-11 pl-10 pr-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline outline-none shadow-sm focus:ring-2 focus:ring-primary/40 transition-all"
                 placeholder="ex: Revistas"
                 required
                 type="text" />

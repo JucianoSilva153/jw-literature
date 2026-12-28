@@ -46,11 +46,11 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
       </div>
 
       <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-space-sm mb-space-md print:hidden">
-        <select [value]="congregacaoId()" (change)="setCongregacao($event)"
+        <select (change)="setCongregacao($event)"
           class="h-10 px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-sm outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer">
           <option value="">Selecione a congregação...</option>
           @for (c of congregacoes(); track c.id) {
-            <option [value]="c.id">{{ c.nome }}</option>
+            <option [value]="c.id" [selected]="c.id === congregacaoId()">{{ c.nome }}</option>
           }
         </select>
         <input type="date" [value]="de()" (change)="setDe($event)"

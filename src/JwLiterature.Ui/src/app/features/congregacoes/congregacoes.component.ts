@@ -117,7 +117,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
               <input
                 autofocus
                 formControlName="nome"
-                class="w-full h-11 pl-10 pr-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md placeholder:text-outline outline-none shadow-sm focus:bg-surface-container-low transition-all"
+                class="w-full h-11 pl-10 pr-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline outline-none shadow-sm focus:ring-2 focus:ring-primary/40 transition-all"
                 placeholder="ex: Congregação Parque das Nações"
                 required
                 type="text" />
@@ -131,7 +131,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
             <div class="flex flex-col gap-space-xs">
               <label class="font-table-header text-table-header text-on-surface-variant" for="cong-tipo">Tipo</label>
               <select id="cong-tipo" formControlName="tipo"
-                class="w-full h-11 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md outline-none shadow-sm">
+                class="w-full h-11 px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md outline-none shadow-sm">
                 @for (tipo of tipos; track tipo.valor) {
                   <option [value]="tipo.valor">{{ tipo.label }}</option>
                 }
@@ -149,13 +149,13 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
             <div class="flex flex-col gap-space-xs">
               <label class="font-table-header text-table-header text-on-surface-variant" for="cong-contacto">Contacto</label>
               <input id="cong-contacto" formControlName="contacto" type="text"
-                class="w-full h-11 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md outline-none shadow-sm"
+                class="w-full h-11 px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md outline-none shadow-sm"
                 placeholder="Nome/telefone do contacto" />
             </div>
             <div class="flex flex-col gap-space-xs">
               <label class="font-table-header text-table-header text-on-surface-variant" for="cong-endereco">Endereço de entrega</label>
               <input id="cong-endereco" formControlName="enderecoEntrega" type="text"
-                class="w-full h-11 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md outline-none shadow-sm"
+                class="w-full h-11 px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-md outline-none shadow-sm"
                 placeholder="Endereço" />
             </div>
           </div>
@@ -163,7 +163,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
           <div class="flex flex-col gap-space-xs">
             <label class="font-table-header text-table-header text-on-surface-variant" for="cong-obs">Observações</label>
             <textarea id="cong-obs" formControlName="observacoes" rows="2"
-              class="w-full bg-surface-container-lowest rounded-lg p-3 font-body-md outline-none shadow-sm resize-none"></textarea>
+              class="w-full bg-surface-container-low rounded-lg p-3 font-body-md outline-none shadow-sm resize-none"></textarea>
           </div>
 
           <div class="px-space-xl -mx-space-xl py-space-lg bg-surface-container-low flex items-center justify-end gap-space-sm mt-space-md">

@@ -1,5 +1,6 @@
-import { Component, inject, input, output } from '@angular/core';
+import { Component, inject, input, output, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../core/services/auth.service';
 
 interface NavItem {
   path: string;
@@ -44,11 +45,13 @@ interface NavGroup {
         }
       </nav>
       <div class="py-2 shrink-0 border-t border-outline-variant/30">
-        <a routerLink="/login"
-           (click)="close.emit()"
-           class="flex items-center min-h-11 px-4 text-[14px] text-link hover:bg-surface-container-low transition-colors">
+        <button type="button" (click)="sair()" [disabled]="aSair()"
+           class="w-full flex items-center min-h-11 px-4 text-[14px] text-link hover:bg-surface-container-low transition-colors cursor-pointer disabled:opacity-50">
           Sair
-        </a>
+        </button>
+        @if (erroSair()) {
+          <p role="alert" class="px-4 pb-2 text-[12px] text-error">Não foi possível terminar a sessão. Tente novamente.</p>
+        }
         <p class="px-4 pb-1 text-[12px] text-on-surface-variant">Aplicação não oficial.</p>
       </div>
     </aside>
@@ -56,9 +59,12 @@ interface NavGroup {
 })
 export class SidebarNavComponent {
   private router = inject(Router);
+  private auth = inject(AuthService);
 
   open = input(false);
   close = output<void>();
+  aSair = signal(false);
+  erroSair = signal(false);
 
   grupos: NavGroup[] = [
     { titulo: null, itens: [{ path: '/', label: 'Painel' }] },
@@ -98,6 +104,22 @@ export class SidebarNavComponent {
   ];
 
   private itens = this.grupos.flatMap(g => g.itens);
+
+  /** Só vai para o login depois de o servidor terminar a sessão. */
+  sair() {
+    this.aSair.set(true);
+    this.erroSair.set(false);
+    this.auth.logout().subscribe({
+      next: () => {
+        this.close.emit();
+        this.router.navigate(['/login']);
+      },
+      error: () => {
+        this.aSair.set(false);
+        this.erroSair.set(true);
+      }
+    });
+  }
 
   /** O item ativo é o de caminho mais longo: em /pedidos/recorrentes só "Recorrências" fica marcado. */
   isActive(item: NavItem): boolean {

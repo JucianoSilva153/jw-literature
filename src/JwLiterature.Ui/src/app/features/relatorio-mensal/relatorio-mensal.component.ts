@@ -124,10 +124,9 @@ const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julh
                   <select
                     class="w-full bg-surface-container-low text-on-surface font-body-sm text-body-sm h-9 px-space-md pr-8 rounded-lg appearance-none cursor-pointer focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20"
                     id="select-month"
-                    [value]="mes()"
                     (change)="onMesChange($any($event.target).value)">
                     @for (m of [1,2,3,4,5,6,7,8,9,10,11,12]; track m) {
-                      <option [value]="m">{{ MESES[m - 1] }}</option>
+                      <option [value]="m" [selected]="m === mes()">{{ MESES[m - 1] }}</option>
                     }
                   </select>
                   <span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant text-[18px]">arrow_drop_down</span>
@@ -139,10 +138,9 @@ const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julh
                   <select
                     class="w-full bg-surface-container-low text-on-surface font-body-sm text-body-sm h-9 px-space-md pr-8 rounded-lg appearance-none cursor-pointer focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/20"
                     id="select-year"
-                    [value]="ano()"
                     (change)="onAnoChange($any($event.target).value)">
                     @for (a of anosDisponiveis(); track a) {
-                      <option [value]="a">{{ a }}</option>
+                      <option [value]="a" [selected]="a === ano()">{{ a }}</option>
                     }
                   </select>
                   <span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant text-[18px]">arrow_drop_down</span>

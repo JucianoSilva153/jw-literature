@@ -210,7 +210,7 @@ import { formatDateToPT, todayIso } from '../../shared/utils/date.utils';
           <button type="button" class="h-10 px-space-lg rounded-lg bg-surface-container-high text-on-surface font-headline-sm hover:bg-surface-container-highest transition-colors"
             (click)="receberOpen.set(false)">Cancelar</button>
           <button type="button" [disabled]="busy()" (click)="receber()"
-            class="h-10 px-space-lg rounded-lg bg-primary text-on-primary font-headline-sm hover:bg-primary-container transition-colors disabled:opacity-50">
+            class="h-10 px-space-lg whitespace-nowrap rounded-lg bg-primary text-on-primary font-headline-sm hover:bg-primary-container transition-colors disabled:opacity-50">
             Confirmar receção
           </button>
         </div>

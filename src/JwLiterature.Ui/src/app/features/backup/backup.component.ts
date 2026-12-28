@@ -109,7 +109,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
 
       <!-- Restore -->
       @if (restaurarCandidate(); as b) {
-        <app-modal (close)="closeRestore(b)">
+        <app-modal (closeEvent)="closeRestore(b)">
           <div class="flex flex-col gap-space-md">
             <div class="flex gap-space-md">
               <div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container shrink-0">
@@ -141,7 +141,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
       }
 
       @if (preview(); as p) {
-        <app-modal (close)="preview.set(null)">
+        <app-modal (closeEvent)="preview.set(null)">
           <div class="flex flex-col gap-space-md">
             <div class="flex gap-space-md">
               <div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container shrink-0">
@@ -187,7 +187,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
       }
 
       @if (restoreResult(); as r) {
-        <app-modal (close)="restoreResult.set(null)">
+        <app-modal (closeEvent)="restoreResult.set(null)">
           <div class="flex flex-col gap-space-md items-center text-center">
             <div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center">
               <span class="material-symbols-outlined text-[24px] text-on-secondary-container">check</span>

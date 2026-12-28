@@ -25,16 +25,16 @@ const MESES = [
           </p>
         </div>
         <div class="flex items-center gap-space-sm">
-          <select [value]="mes()" (change)="setMes($event)"
+          <select (change)="setMes($event)"
             class="h-10 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-sm cursor-pointer">
             @for (m of meses; track m.valor) {
-              <option [value]="m.valor">{{ m.label }}</option>
+              <option [value]="m.valor" [selected]="m.valor === mes()">{{ m.label }}</option>
             }
           </select>
-          <select [value]="ano()" (change)="setAno($event)"
+          <select (change)="setAno($event)"
             class="h-10 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-sm cursor-pointer">
             @for (a of anos; track a) {
-              <option [value]="a">{{ a }}</option>
+              <option [value]="a" [selected]="a === ano()">{{ a }}</option>
             }
           </select>
         </div>
