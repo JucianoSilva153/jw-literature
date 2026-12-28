@@ -21,9 +21,10 @@ const MESES = [
     }
   `],
   template: `
+    <div data-theme="light" class="min-h-screen bg-surface-container-lowest text-on-surface">
     <div class="max-w-4xl mx-auto w-full p-6 print:p-0">
       <div class="flex items-center justify-between gap-space-md mb-space-lg print:hidden">
-        <a routerLink="/fechos" class="inline-flex items-center gap-1 text-on-surface-variant hover:text-primary font-body-sm">
+        <a routerLink="/fechos" class="inline-flex items-center gap-1 text-on-surface-variant hover:text-link font-body-sm">
           <span class="material-symbols-outlined text-[18px]">arrow_back</span>
           Voltar aos fechos
         </a>
@@ -104,6 +105,7 @@ const MESES = [
           Documento gerado pela aplicação. O relatório oficial deve ser submetido no JW Hub.
         </p>
       }
+    </div>
     </div>
   `
 })

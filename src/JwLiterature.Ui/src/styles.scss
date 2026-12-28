@@ -3,76 +3,58 @@
 @source "app/";
 
 @theme {
-  /* ── Colors (Material Design 3) ── */
-  --color-primary: #00685f;
-  --color-primary-container: #008378;
+  /* ── Cores: tema claro. O tema escuro redefine os mesmos nomes mais abaixo. ── */
+  --color-brand: #00685f;
+  --color-on-brand: #ffffff;
+  --color-link: #1e5da6;
+  --color-primary: #2f6299;
+  --color-primary-container: #26527f;
   --color-on-primary: #ffffff;
-  --color-on-primary-container: #f4fffc;
-  --color-primary-fixed: #89f5e7;
-  --color-primary-fixed-dim: #6bd8cb;
-  --color-on-primary-fixed: #00201d;
-  --color-on-primary-fixed-variant: #005049;
-
-  --color-secondary: #006a63;
-  --color-secondary-container: #99efe5;
+  --color-on-primary-container: #ffffff;
+  --color-info-container: #dce8f6;
+  --color-on-info-container: #174a85;
+  --color-secondary: #1c6b40;
+  --color-secondary-container: #d5eedf;
   --color-on-secondary: #ffffff;
-  --color-on-secondary-container: #006f67;
-  --color-secondary-fixed: #9cf2e8;
-  --color-secondary-fixed-dim: #80d5cb;
-  --color-on-secondary-fixed: #00201d;
-  --color-on-secondary-fixed-variant: #00504a;
-
-  --color-tertiary: #00685d;
-  --color-tertiary-container: #008376;
+  --color-on-secondary-container: #14512f;
+  --color-tertiary: #7a5200;
+  --color-tertiary-container: #fff0cc;
   --color-on-tertiary: #ffffff;
-  --color-on-tertiary-container: #f4fffb;
-  --color-tertiary-fixed: #71f8e4;
-  --color-tertiary-fixed-dim: #4fdbc8;
-  --color-on-tertiary-fixed: #00201c;
-  --color-on-tertiary-fixed-variant: #005048;
-
-  --color-error: #ba1a1a;
-  --color-error-container: #ffdad6;
+  --color-on-tertiary-container: #5c3d00;
+  --color-warning: #7a5200;
+  --color-warning-container: #fff0cc;
+  --color-on-warning-container: #5c3d00;
+  --color-error: #b3261e;
+  --color-error-container: #fbe0dd;
   --color-on-error: #ffffff;
-  --color-on-error-container: #93000a;
-
-  --color-surface: #faf8ff;
-  --color-surface-dim: #d2d9f4;
-  --color-surface-bright: #faf8ff;
+  --color-on-error-container: #7d150f;
+  --color-surface: #f2f4f4;
+  --color-surface-bright: #ffffff;
   --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f2f3ff;
-  --color-surface-container: #eaedff;
-  --color-surface-container-high: #e2e7ff;
-  --color-surface-container-highest: #dae2fd;
-  --color-surface-variant: #dae2fd;
-  --color-surface-tint: #006a61;
-  --color-on-surface: #131b2e;
-  --color-on-surface-variant: #3d4947;
-  --color-on-background: #131b2e;
-  --color-background: #faf8ff;
-
-  --color-outline: #6d7a77;
-  --color-outline-variant: #bcc9c6;
-
-  --color-inverse-surface: #283044;
-  --color-inverse-on-surface: #eef0ff;
-  --color-inverse-primary: #6bd8cb;
+  --color-surface-container-low: #f3f6f5;
+  --color-surface-container: #e9eeed;
+  --color-surface-container-high: #e1e7e6;
+  --color-surface-container-highest: #d3dbd9;
+  --color-on-surface: #1b2120;
+  --color-on-surface-variant: #55605e;
+  --color-outline: #66716e;
+  --color-outline-variant: #6f7a77;
+  --color-scrim: #000000;
 
   /* ── Typography ── */
-  --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-jetbrains: "JetBrains Mono", ui-monospace, monospace;
+  --font-noto: "Noto Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
 
-  --font-headline-xl: var(--font-inter);
-  --font-headline-lg: var(--font-inter);
-  --font-headline-md: var(--font-inter);
-  --font-headline-sm: var(--font-inter);
-  --font-body-lg: var(--font-inter);
-  --font-body-md: var(--font-inter);
-  --font-body-sm: var(--font-inter);
-  --font-caption: var(--font-inter);
-  --font-table-header: var(--font-inter);
-  --font-numeric-table: var(--font-jetbrains);
-  --font-numeric-badge: var(--font-jetbrains);
+  --font-headline-xl: var(--font-noto);
+  --font-headline-lg: var(--font-noto);
+  --font-headline-md: var(--font-noto);
+  --font-headline-sm: var(--font-noto);
+  --font-body-lg: var(--font-noto);
+  --font-body-md: var(--font-noto);
+  --font-body-sm: var(--font-noto);
+  --font-caption: var(--font-noto);
+  --font-table-header: var(--font-noto);
+  --font-numeric-table: var(--font-noto);
+  --font-numeric-badge: var(--font-noto);
 
   --text-headline-xl: 28px;
   --text-headline-xl--line-height: 36px;
@@ -80,22 +62,22 @@
   --text-headline-lg--line-height: 28px;
   --text-headline-md: 18px;
   --text-headline-md--line-height: 24px;
-  --text-headline-sm: 15px;
-  --text-headline-sm--line-height: 20px;
+  --text-headline-sm: 16px;
+  --text-headline-sm--line-height: 22px;
   --text-body-lg: 16px;
   --text-body-lg--line-height: 24px;
-  --text-body-md: 14px;
-  --text-body-md--line-height: 20px;
-  --text-body-sm: 13px;
-  --text-body-sm--line-height: 18px;
-  --text-caption: 11px;
+  --text-body-md: 15px;
+  --text-body-md--line-height: 22px;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 20px;
+  --text-caption: 12px;
   --text-caption--line-height: 16px;
-  --text-table-header: 11px;
-  --text-table-header--line-height: 16px;
-  --text-numeric-table: 13px;
-  --text-numeric-table--line-height: 18px;
-  --text-numeric-badge: 11px;
-  --text-numeric-badge--line-height: 14px;
+  --text-table-header: 13px;
+  --text-table-header--line-height: 18px;
+  --text-numeric-table: 14px;
+  --text-numeric-table--line-height: 20px;
+  --text-numeric-badge: 12px;
+  --text-numeric-badge--line-height: 16px;
 
   --font-weight-regular: 400;
   --font-weight-medium: 500;
@@ -120,6 +102,87 @@
   --radius-full: 0.75rem;
 }
 
+/* Também em [data-theme="light"], para a folha S-28 ficar sempre clara. */
+[data-theme="light"] {
+  color-scheme: light;
+  --color-brand: #00685f;
+  --color-on-brand: #ffffff;
+  --color-link: #1e5da6;
+  --color-primary: #2f6299;
+  --color-primary-container: #26527f;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #ffffff;
+  --color-info-container: #dce8f6;
+  --color-on-info-container: #174a85;
+  --color-secondary: #1c6b40;
+  --color-secondary-container: #d5eedf;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #14512f;
+  --color-tertiary: #7a5200;
+  --color-tertiary-container: #fff0cc;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #5c3d00;
+  --color-warning: #7a5200;
+  --color-warning-container: #fff0cc;
+  --color-on-warning-container: #5c3d00;
+  --color-error: #b3261e;
+  --color-error-container: #fbe0dd;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #7d150f;
+  --color-surface: #f2f4f4;
+  --color-surface-bright: #ffffff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f3f6f5;
+  --color-surface-container: #e9eeed;
+  --color-surface-container-high: #e1e7e6;
+  --color-surface-container-highest: #d3dbd9;
+  --color-on-surface: #1b2120;
+  --color-on-surface-variant: #55605e;
+  --color-outline: #66716e;
+  --color-outline-variant: #6f7a77;
+  --color-scrim: #000000;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-brand: #00685f;
+  --color-on-brand: #ffffff;
+  --color-link: #93bcf0;
+  --color-primary: #2f6299;
+  --color-primary-container: #3b74b3;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #ffffff;
+  --color-info-container: #1f3650;
+  --color-on-info-container: #b9d4f7;
+  --color-secondary: #86d3a4;
+  --color-secondary-container: #1d3b2b;
+  --color-on-secondary: #08200f;
+  --color-on-secondary-container: #a6e3bf;
+  --color-tertiary: #f2c75c;
+  --color-tertiary-container: #40341a;
+  --color-on-tertiary: #241a00;
+  --color-on-tertiary-container: #f6d88e;
+  --color-warning: #f2c75c;
+  --color-warning-container: #40341a;
+  --color-on-warning-container: #f6d88e;
+  --color-error: #ff9f92;
+  --color-error-container: #4a221d;
+  --color-on-error: #3a0a05;
+  --color-on-error-container: #ffc9c1;
+  --color-surface: #0b0d0d;
+  --color-surface-bright: #2b3030;
+  --color-surface-container-lowest: #1f2323;
+  --color-surface-container-low: #262b2b;
+  --color-surface-container: #2b3030;
+  --color-surface-container-high: #323838;
+  --color-surface-container-highest: #3f4646;
+  --color-on-surface: #e8ebea;
+  --color-on-surface-variant: #a6aeac;
+  --color-outline: #929b99;
+  --color-outline-variant: #828c8a;
+  --color-scrim: #000000;
+}
+
 /* ── Base layer ── */
 @layer base {
   html, body {
@@ -128,6 +191,14 @@
   }
   body {
     overscroll-behavior: none;
+    font-variant-numeric: tabular-nums;
+  }
+  h2, h3 {
+    font-weight: 600;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
   }
   main > :first-child {
     margin-top: 0 !important;

@@ -13,7 +13,7 @@ import { formatDateToPT } from '../../shared/utils/date.utils';
   template: `
     <div class="max-w-4xl mx-auto w-full pb-space-xl">
       <nav class="flex items-center gap-space-xs font-caption text-caption text-on-surface-variant mb-space-md">
-        <a routerLink="/entregas" class="hover:text-primary transition-colors flex items-center gap-1">
+        <a routerLink="/entregas" class="hover:text-link transition-colors flex items-center gap-1">
           <span class="material-symbols-outlined text-[15px]">handshake</span>
           Entregas
         </a>
@@ -68,11 +68,11 @@ import { formatDateToPT } from '../../shared/utils/date.utils';
 
         <div class="grid grid-cols-2 gap-space-md mb-space-md">
           <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
-            <div class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Itens</div>
+            <div class="font-caption text-caption text-on-surface-variant">Itens</div>
             <div class="font-headline-lg text-headline-lg font-bold text-on-surface">{{ e.totalItens }}</div>
           </div>
           <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
-            <div class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Volumes</div>
+            <div class="font-caption text-caption text-on-surface-variant">Volumes</div>
             <div class="font-headline-lg text-headline-lg font-bold text-on-surface">{{ e.totalVolumes }}</div>
           </div>
         </div>
@@ -80,7 +80,7 @@ import { formatDateToPT } from '../../shared/utils/date.utils';
         <div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-x-auto">
           <table class="w-full text-left">
             <thead>
-              <tr class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header uppercase tracking-wider">
+              <tr class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header">
                 <th class="py-space-sm px-space-md font-semibold">Publicação</th>
                 <th class="py-space-sm px-space-md font-semibold text-right">Quantidade</th>
               </tr>
@@ -177,7 +177,7 @@ export class EntregaDetailComponent {
   sentidoClass(sentido: SentidoEntrega): string {
     const base = 'inline-flex items-center px-space-sm py-0.5 rounded-full font-caption text-caption font-semibold ';
     return sentido === 'Cedencia'
-      ? base + 'bg-primary-container/50 text-on-primary-container'
+      ? base + 'bg-info-container text-on-info-container'
       : base + 'bg-secondary-container text-on-secondary-container';
   }
 

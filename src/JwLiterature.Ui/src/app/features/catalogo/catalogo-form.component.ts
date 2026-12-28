@@ -20,7 +20,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
   template: `
     <div class="max-w-4xl mx-auto w-full pb-space-xl">
       <nav class="flex items-center gap-space-xs font-caption text-caption text-on-surface-variant mb-space-md">
-        <a routerLink="/catalogo" class="hover:text-primary transition-colors flex items-center gap-1">
+        <a routerLink="/catalogo" class="hover:text-link transition-colors flex items-center gap-1">
           <span class="material-symbols-outlined text-[15px]">library_books</span>
           Catálogo
         </a>
@@ -194,7 +194,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
                   }
                 </select>
                 @if (form.controls.ehPedidoEspecial.value) {
-                  <span class="font-caption text-caption text-amber-700">
+                  <span class="font-caption text-caption text-warning">
                     Itens de pedido especial não entram no stock nem no fecho mensal.
                   </span>
                 }
@@ -211,7 +211,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
                   class="w-12 h-7 rounded-full transition-colors relative focus:outline-none shrink-0 ml-space-sm"
                   [class.bg-primary]="form.controls.ehPedidoEspecial.value"
                   [class.bg-surface-container-highest]="!form.controls.ehPedidoEspecial.value">
-                  <span class="absolute top-0.5 w-6 h-6 rounded-full bg-surface-container-lowest shadow-sm transition-transform"
+                  <span class="absolute left-0 top-0.5 w-6 h-6 rounded-full bg-white shadow-sm transition-transform"
                     [class.translate-x-5]="form.controls.ehPedidoEspecial.value"
                     [class.translate-x-0.5]="!form.controls.ehPedidoEspecial.value"></span>
                 </button>
@@ -226,7 +226,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
                   class="w-12 h-7 rounded-full transition-colors relative focus:outline-none shrink-0 ml-space-sm"
                   [class.bg-primary]="form.controls.ativo.value"
                   [class.bg-surface-container-highest]="!form.controls.ativo.value">
-                  <span class="absolute top-0.5 w-6 h-6 rounded-full bg-surface-container-lowest shadow-sm transition-transform"
+                  <span class="absolute left-0 top-0.5 w-6 h-6 rounded-full bg-white shadow-sm transition-transform"
                     [class.translate-x-5]="form.controls.ativo.value"
                     [class.translate-x-0.5]="!form.controls.ativo.value"></span>
                 </button>

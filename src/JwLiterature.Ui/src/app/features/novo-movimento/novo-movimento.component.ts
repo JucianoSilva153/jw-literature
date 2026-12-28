@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MovimentoService, TipoMovimento, OrigemMovimento } from '../../core/services/movimento.service';
 import { PublicacaoService, Publicacao } from '../../core/services/publicacao.service';
@@ -32,7 +32,7 @@ const TIPOS: TipoOption[] = [
   template: `
     <div class="max-w-4xl mx-auto w-full pb-space-xl">
       <nav class="flex items-center gap-space-xs font-caption text-caption text-on-surface-variant mb-space-md">
-        <a routerLink="/movimentos" class="hover:text-primary transition-colors flex items-center gap-1">
+        <a routerLink="/movimentos" class="hover:text-link transition-colors flex items-center gap-1">
           <span class="material-symbols-outlined text-[15px]">swap_vert</span>
           Movimentos
         </a>
@@ -93,11 +93,11 @@ const TIPOS: TipoOption[] = [
                   type="button"
                   (click)="selectTipo(t.key)"
                   class="text-left p-space-md rounded-xl transition-all flex flex-col gap-2 relative"
-                  [class.bg-secondary-container]="form.controls.tipo.value === t.key"
+                  [class.bg-info-container]="form.controls.tipo.value === t.key"
                   [class.bg-surface-container-low]="form.controls.tipo.value !== t.key"
                   [class.hover:bg-surface-container]="form.controls.tipo.value !== t.key">
                   @if (form.controls.tipo.value === t.key) {
-                    <div class="absolute top-2.5 right-2.5 text-primary">
+                    <div class="absolute top-2.5 right-2.5 text-link">
                       <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1;">check_circle</span>
                     </div>
                   }
@@ -178,7 +178,7 @@ const TIPOS: TipoOption[] = [
                     Sem limite de entrada
                   }
                 </span>
-                <span class="font-medium" [class.text-primary]="projection().ok" [class.text-error]="!projection().ok">
+                <span class="font-medium" [class.text-link]="projection().ok" [class.text-error]="!projection().ok">
                   {{ projection().text }}
                 </span>
               </div>
@@ -188,7 +188,7 @@ const TIPOS: TipoOption[] = [
           <!-- 5. Congregação (obrigatória pela API) -->
           <div class="p-space-md rounded-xl bg-surface-container-low space-y-space-md">
             <div class="flex items-center justify-between">
-              <div class="flex items-center gap-space-xs text-primary font-headline-sm text-headline-sm">
+              <div class="flex items-center gap-space-xs text-link font-headline-sm text-headline-sm">
                 <span class="material-symbols-outlined text-[20px]">apartment</span>
                 <span>Congregação</span>
               </div>
@@ -223,8 +223,8 @@ const TIPOS: TipoOption[] = [
 
           <!-- 6. Condicional: transferência ou origem da saída -->
           @if (form.controls.tipo.value === 'Transferencia') {
-            <div class="p-space-md rounded-xl bg-secondary-container/30 border-l-4 border-primary">
-              <div class="flex items-center gap-space-xs text-primary font-headline-sm text-headline-sm">
+            <div class="p-space-md rounded-xl bg-secondary-container/30 border border-outline-variant/40">
+              <div class="flex items-center gap-space-xs text-link font-headline-sm text-headline-sm">
                 <span class="material-symbols-outlined text-[20px]">swap_horiz</span>
                 <span>Transferência depósito → balcão</span>
               </div>
@@ -237,7 +237,7 @@ const TIPOS: TipoOption[] = [
           @if (form.controls.tipo.value === 'SaidaPublicador' || form.controls.tipo.value === 'Cedencia') {
             <div class="p-space-md rounded-xl bg-surface-container-low space-y-space-md transition-all">
               <div class="flex items-center justify-between">
-                <div class="flex items-center gap-space-xs text-primary font-headline-sm text-headline-sm">
+                <div class="flex items-center gap-space-xs text-link font-headline-sm text-headline-sm">
                   <span class="material-symbols-outlined text-[20px]">{{ form.controls.tipo.value === 'Cedencia' ? 'share_location' : 'badge' }}</span>
                   <span>{{ form.controls.tipo.value === 'Cedencia' ? 'Dados da Cedência' : 'Dados do Recetor' }}</span>
                 </div>
@@ -312,7 +312,7 @@ const TIPOS: TipoOption[] = [
           <!-- 8. Actions -->
           <div class="pt-space-sm space-y-space-md">
             <div class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface-variant font-caption text-caption">
-              <span class="material-symbols-outlined text-primary text-[18px]">sync_alt</span>
+              <span class="material-symbols-outlined text-link text-[18px]">sync_alt</span>
               <span>O stock será atualizado imediatamente após guardar este registo.</span>
             </div>
             <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-space-sm">
@@ -342,6 +342,7 @@ const TIPOS: TipoOption[] = [
 export class NovoMovimentoComponent {
   private fb = inject(FormBuilder);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
   private service = inject(MovimentoService);
   private pubService = inject(PublicacaoService);
   private congService = inject(CongregacaoService);
@@ -377,6 +378,10 @@ export class NovoMovimentoComponent {
     });
     this.congService.getAll().subscribe(congs => this.congregacoes.set(congs));
     this.form.controls.origem.valueChanges.subscribe(() => this.validateQty());
+
+    // Permite abrir já no tipo certo, p. ex. a partir do stock: ?tipo=Transferencia
+    const tipo = this.tipos.find(t => t.key === this.route.snapshot.queryParamMap.get('tipo'));
+    if (tipo) this.selectTipo(tipo.key);
   }
 
   optionLabel(p: Publicacao): string {

@@ -5,7 +5,7 @@ import { Component, inject, input, output } from '@angular/core';
   standalone: true,
   template: `
     <div class="fixed inset-0 z-[95] flex items-center justify-center p-4">
-      <div class="absolute inset-0 bg-on-surface/40 backdrop-blur-sm" (click)="cancelClicked()"></div>
+      <div class="absolute inset-0 bg-scrim/60" (click)="cancelClicked()"></div>
       <div class="relative bg-surface-container-lowest rounded-xl shadow-xl w-full max-w-sm p-space-xl flex flex-col gap-space-md">
         <div class="flex items-start gap-space-md">
           <div class="w-11 h-11 rounded-full bg-error-container flex items-center justify-center shrink-0">

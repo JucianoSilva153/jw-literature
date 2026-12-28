@@ -37,7 +37,7 @@ import { formatDateToPT } from '../../shared/utils/date.utils';
 
       <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-space-md mb-space-md">
         <div class="flex flex-col gap-1.5">
-          <label class="font-caption text-caption text-on-surface-variant uppercase tracking-wider font-semibold">Estado</label>
+          <label class="font-caption text-caption text-on-surface-variant font-semibold">Estado</label>
           <select [value]="estado()" (change)="setEstado($event)"
             class="h-10 px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-sm outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer">
             <option value="">Todas</option>
@@ -48,12 +48,12 @@ import { formatDateToPT } from '../../shared/utils/date.utils';
           </select>
         </div>
         <div class="flex flex-col gap-1.5">
-          <label class="font-caption text-caption text-on-surface-variant uppercase tracking-wider font-semibold">De</label>
+          <label class="font-caption text-caption text-on-surface-variant font-semibold">De</label>
           <input type="date" [value]="de()" (change)="setDe($event)"
             class="h-10 px-space-md rounded-lg bg-surface-container-low text-on-surface font-numeric-table outline-none focus:ring-2 focus:ring-primary/20" />
         </div>
         <div class="flex flex-col gap-1.5">
-          <label class="font-caption text-caption text-on-surface-variant uppercase tracking-wider font-semibold">Até</label>
+          <label class="font-caption text-caption text-on-surface-variant font-semibold">Até</label>
           <input type="date" [value]="ate()" (change)="setAte($event)"
             class="h-10 px-space-md rounded-lg bg-surface-container-low text-on-surface font-numeric-table outline-none focus:ring-2 focus:ring-primary/20" />
         </div>
@@ -65,7 +65,7 @@ import { formatDateToPT } from '../../shared/utils/date.utils';
         <div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-x-auto">
           <table class="w-full text-left min-w-[900px]">
             <thead>
-              <tr class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header uppercase tracking-wider">
+              <tr class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header">
                 <th class="py-space-sm px-space-md font-semibold">Número</th>
                 <th class="py-space-sm px-space-md font-semibold">Envio / Receção</th>
                 <th class="py-space-sm px-space-md font-semibold">Congregação</th>
@@ -81,7 +81,7 @@ import { formatDateToPT } from '../../shared/utils/date.utils';
               @for (r of remessas(); track r.id) {
                 <tr class="hover:bg-surface-container-low/60 transition-colors">
                   <td class="py-space-sm px-space-md">
-                    <a [routerLink]="['/remessas', r.id]" class="font-numeric-table font-semibold text-primary hover:underline">
+                    <a [routerLink]="['/remessas', r.id]" class="font-numeric-table font-semibold text-link hover:underline">
                       {{ r.numero }}
                     </a>
                     @if (r.diasEmTransito > 0) {
@@ -107,7 +107,7 @@ import { formatDateToPT } from '../../shared/utils/date.utils';
                   </td>
                   <td class="py-space-sm px-space-md text-right">
                     <a [routerLink]="['/remessas', r.id]"
-                       class="w-8 h-8 inline-flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors">
+                       class="w-8 h-8 inline-flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-link transition-colors">
                       <span class="material-symbols-outlined text-[18px]">chevron_right</span>
                     </a>
                   </td>
@@ -189,7 +189,7 @@ export class RemessasListComponent {
   estadoClass(estado: EstadoRemessa): string {
     const base = 'inline-flex items-center px-space-sm py-0.5 rounded-full font-caption text-caption font-semibold ';
     switch (estado) {
-      case 'Recebida': return base + 'bg-primary-container/50 text-on-primary-container';
+      case 'Recebida': return base + 'bg-info-container text-on-info-container';
       case 'ComDivergencia': return base + 'bg-error-container text-on-error-container';
       case 'Cancelada': return base + 'bg-surface-container-highest text-on-surface-variant';
       default: return base + 'bg-secondary-container text-on-secondary-container';

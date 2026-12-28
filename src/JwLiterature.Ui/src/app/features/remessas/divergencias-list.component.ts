@@ -12,7 +12,7 @@ import { CancelDialogComponent } from '../../shared/components/cancel-dialog.com
   template: `
     <div class="max-w-6xl mx-auto w-full pb-space-xl">
       <nav class="flex items-center gap-space-xs font-caption text-caption text-on-surface-variant mb-space-md">
-        <a routerLink="/remessas" class="hover:text-primary transition-colors flex items-center gap-1">
+        <a routerLink="/remessas" class="hover:text-link transition-colors flex items-center gap-1">
           <span class="material-symbols-outlined text-[15px]">local_shipping</span>
           Remessas
         </a>
@@ -33,7 +33,7 @@ import { CancelDialogComponent } from '../../shared/components/cancel-dialog.com
         <div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-x-auto">
           <table class="w-full text-left min-w-[900px]">
             <thead>
-              <tr class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header uppercase tracking-wider">
+              <tr class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header">
                 <th class="py-space-sm px-space-md font-semibold">Remessa</th>
                 <th class="py-space-sm px-space-md font-semibold">Publicação</th>
                 <th class="py-space-sm px-space-sm font-semibold">Tipo</th>
@@ -48,7 +48,7 @@ import { CancelDialogComponent } from '../../shared/components/cancel-dialog.com
               @for (d of divergencias(); track d.itemId) {
                 <tr class="hover:bg-surface-container-low/60 transition-colors">
                   <td class="py-space-sm px-space-md">
-                    <a [routerLink]="['/remessas', d.remessaId]" class="font-numeric-table font-semibold text-primary hover:underline">
+                    <a [routerLink]="['/remessas', d.remessaId]" class="font-numeric-table font-semibold text-link hover:underline">
                       {{ d.remessaNumero }}
                     </a>
                   </td>
@@ -73,7 +73,7 @@ import { CancelDialogComponent } from '../../shared/components/cancel-dialog.com
                 <tr>
                   <td colspan="8" class="py-12 text-center">
                     <div class="flex flex-col items-center gap-1 text-on-surface-variant">
-                      <span class="material-symbols-outlined text-[32px] text-primary">verified</span>
+                      <span class="material-symbols-outlined text-[32px] text-link">verified</span>
                       <span class="font-body-md">Sem divergências abertas.</span>
                     </div>
                   </td>
@@ -148,7 +148,7 @@ export class DivergenciasListComponent {
     const base = 'inline-flex items-center px-space-sm py-0.5 rounded-full font-caption text-caption font-semibold ';
     switch (tipo) {
       case 'Falta': return base + 'bg-error-container text-on-error-container';
-      case 'Danificado': return base + 'bg-amber-100 text-amber-800';
+      case 'Danificado': return base + 'bg-warning-container text-on-warning-container';
       case 'QuantidadeAMais': return base + 'bg-secondary-container text-on-secondary-container';
       default: return base + 'bg-surface-container-high text-on-surface-variant';
     }

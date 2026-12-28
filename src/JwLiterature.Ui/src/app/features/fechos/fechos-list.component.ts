@@ -25,16 +25,16 @@ const MESES = [
           </p>
         </div>
         <div class="flex items-center gap-space-sm">
-          <select [value]="mes()" (change)="setMes($event)"
+          <select (change)="setMes($event)"
             class="h-10 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-sm cursor-pointer">
             @for (m of meses; track m.valor) {
-              <option [value]="m.valor">{{ m.label }}</option>
+              <option [value]="m.valor" [selected]="m.valor === mes()">{{ m.label }}</option>
             }
           </select>
-          <select [value]="ano()" (change)="setAno($event)"
+          <select (change)="setAno($event)"
             class="h-10 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-sm cursor-pointer">
             @for (a of anos; track a) {
-              <option [value]="a">{{ a }}</option>
+              <option [value]="a" [selected]="a === ano()">{{ a }}</option>
             }
           </select>
         </div>
@@ -48,7 +48,7 @@ const MESES = [
             <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
             {{ prontos() }}/{{ resumos().length }} prontos
           </span>
-          <span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-primary-container/40 text-on-primary-container font-caption text-caption">
+          <span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-info-container text-on-info-container font-caption text-caption">
             <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
             {{ enviados() }}/{{ resumos().length }} enviados
           </span>
@@ -70,11 +70,11 @@ const MESES = [
 
               <div class="grid grid-cols-2 gap-space-sm">
                 <div class="bg-surface-container-low rounded-lg p-space-sm">
-                  <div class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Stock</div>
+                  <div class="font-caption text-caption text-on-surface-variant">Stock</div>
                   <div class="font-numeric-table text-numeric-table font-semibold text-on-surface">{{ r.totalStock }}</div>
                 </div>
                 <div class="bg-surface-container-low rounded-lg p-space-sm">
-                  <div class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Divergência</div>
+                  <div class="font-caption text-caption text-on-surface-variant">Divergência</div>
                   <div class="font-numeric-table text-numeric-table font-semibold"
                        [class.text-error]="r.totalDivergencia !== 0"
                        [class.text-on-surface]="r.totalDivergencia === 0">
@@ -87,7 +87,7 @@ const MESES = [
                 <div class="flex items-center justify-between font-caption text-caption text-on-surface-variant">
                   <span>{{ r.itensConcluidos }}/{{ r.totalItens }} itens concluídos</span>
                   <span [class.text-error]="r.estado !== 'Enviado' && r.diasAtePrazo < 0"
-                        [class.text-amber-700]="r.estado !== 'Enviado' && r.diasAtePrazo >= 0 && r.diasAtePrazo <= 3">
+                        [class.text-warning]="r.estado !== 'Enviado' && r.diasAtePrazo >= 0 && r.diasAtePrazo <= 3">
                     {{ prazoTexto(r) }}
                   </span>
                 </div>
@@ -220,10 +220,10 @@ export class FechosListComponent {
     const base = 'inline-flex items-center px-space-sm py-0.5 rounded-full font-caption text-caption font-semibold ';
     switch (estado) {
       case 'Pronto': return base + 'bg-secondary-container text-on-secondary-container';
-      case 'Enviado': return base + 'bg-primary-container/50 text-on-primary-container';
+      case 'Enviado': return base + 'bg-info-container text-on-info-container';
       case 'Cancelado': return base + 'bg-error-container text-on-error-container';
       case 'EmPreparacao': return base + 'bg-surface-container-high text-on-surface-variant';
-      default: return base + 'bg-surface-container-highest text-on-surface-variant';
+      default: return base + 'bg-surface-container-highest text-on-surface';
     }
   }
 

@@ -40,7 +40,7 @@ import { formatDateToPT } from '../../shared/utils/date.utils';
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-space-md mb-space-md">
         @for (kpi of kpis(); track kpi.estado) {
           <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
-            <div class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">{{ kpi.label }}</div>
+            <div class="font-caption text-caption text-on-surface-variant">{{ kpi.label }}</div>
             <div class="font-headline-lg text-headline-lg font-bold" [class]="kpi.class">{{ kpi.valor }}</div>
           </div>
         }
@@ -83,7 +83,7 @@ import { formatDateToPT } from '../../shared/utils/date.utils';
         <div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-x-auto">
           <table class="w-full text-left min-w-[900px]">
             <thead>
-              <tr class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header uppercase tracking-wider">
+              <tr class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header">
                 <th class="py-space-sm px-space-md font-semibold">Data</th>
                 <th class="py-space-sm px-space-md font-semibold">Item</th>
                 <th class="py-space-sm px-space-md font-semibold">Idioma</th>
@@ -118,7 +118,7 @@ import { formatDateToPT } from '../../shared/utils/date.utils';
                   <td class="py-space-sm px-space-md text-on-surface-variant">{{ p.solicitante || '—' }}</td>
                   <td class="py-space-sm px-space-md text-right">
                     <a [routerLink]="['/pedidos', p.id]"
-                       class="w-8 h-8 inline-flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-colors">
+                       class="w-8 h-8 inline-flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-link transition-colors">
                       <span class="material-symbols-outlined text-[18px]">chevron_right</span>
                     </a>
                   </td>
@@ -154,8 +154,8 @@ export class PedidosListComponent {
     const all = this.pedidos().filter(p => !p.cancelado);
     return [
       { estado: 'Registado', label: 'Registados', valor: all.filter(p => p.estado === 'Registado').length, class: 'text-on-surface' },
-      { estado: 'EnviadoJW', label: 'Enviados JW', valor: all.filter(p => p.estado === 'EnviadoJW').length, class: 'text-primary' },
-      { estado: 'RecebidoParcial', label: 'Parciais', valor: all.filter(p => p.estado === 'RecebidoParcial').length, class: 'text-amber-700' },
+      { estado: 'EnviadoJW', label: 'Enviados JW', valor: all.filter(p => p.estado === 'EnviadoJW').length, class: 'text-link' },
+      { estado: 'RecebidoParcial', label: 'Parciais', valor: all.filter(p => p.estado === 'RecebidoParcial').length, class: 'text-warning' },
       { estado: 'Recebido', label: 'Recebidos', valor: all.filter(p => p.estado === 'Recebido').length, class: 'text-secondary' },
     ];
   });
@@ -223,8 +223,8 @@ export class PedidosListComponent {
   estadoClass(estado: EstadoPedido): string {
     const base = 'inline-flex items-center px-space-sm py-0.5 rounded-full font-caption text-caption font-semibold ';
     switch (estado) {
-      case 'EnviadoJW': return base + 'bg-primary-container/50 text-on-primary-container';
-      case 'RecebidoParcial': return base + 'bg-amber-100 text-amber-800';
+      case 'EnviadoJW': return base + 'bg-info-container text-on-info-container';
+      case 'RecebidoParcial': return base + 'bg-warning-container text-on-warning-container';
       case 'Recebido': return base + 'bg-secondary-container text-on-secondary-container';
       case 'Cancelado': return base + 'bg-surface-container-highest text-on-surface-variant';
       default: return base + 'bg-surface-container-high text-on-surface-variant';

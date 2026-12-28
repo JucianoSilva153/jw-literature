@@ -19,7 +19,7 @@ const MESES = [
   template: `
     <div class="max-w-7xl mx-auto w-full pb-space-xl">
       <nav class="flex items-center gap-space-xs font-caption text-caption text-on-surface-variant mb-space-md">
-        <a routerLink="/fechos" class="hover:text-primary transition-colors flex items-center gap-1">
+        <a routerLink="/fechos" class="hover:text-link transition-colors flex items-center gap-1">
           <span class="material-symbols-outlined text-[15px]">event_available</span>
           Fechos
         </a>
@@ -86,29 +86,29 @@ const MESES = [
         </div>
 
         @if (f.observacoes) {
-          <div class="mb-space-md p-space-md rounded-lg bg-surface-container-low border-l-4 border-primary text-on-surface-variant font-body-sm text-body-sm whitespace-pre-line">
+          <div class="mb-space-md p-space-md rounded-lg bg-surface-container-low border border-outline-variant/40 text-on-surface-variant font-body-sm text-body-sm whitespace-pre-line">
             {{ f.observacoes }}
           </div>
         }
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-space-md mb-space-md">
           <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
-            <div class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Itens</div>
+            <div class="font-caption text-caption text-on-surface-variant">Itens</div>
             <div class="font-headline-lg text-headline-lg font-bold text-on-surface">{{ f.totais.stockAtual }}</div>
             <div class="font-caption text-caption text-on-surface-variant">stock atual total</div>
           </div>
           <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
-            <div class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Recebido</div>
+            <div class="font-caption text-caption text-on-surface-variant">Recebido</div>
             <div class="font-headline-lg text-headline-lg font-bold text-secondary">+{{ f.totais.recebido }}</div>
             <div class="font-caption text-caption text-on-surface-variant">no mês</div>
           </div>
           <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
-            <div class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Saídas registadas</div>
+            <div class="font-caption text-caption text-on-surface-variant">Saídas registadas</div>
             <div class="font-headline-lg text-headline-lg font-bold text-on-surface">{{ f.totais.saidasRegistadas }}</div>
             <div class="font-caption text-caption text-on-surface-variant">publicadores + cedências</div>
           </div>
           <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
-            <div class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Divergência</div>
+            <div class="font-caption text-caption text-on-surface-variant">Divergência</div>
             <div class="font-headline-lg text-headline-lg font-bold"
                  [class.text-error]="f.totais.divergencia !== 0"
                  [class.text-on-surface]="f.totais.divergencia === 0">{{ f.totais.divergencia }}</div>
@@ -134,7 +134,7 @@ const MESES = [
         <div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-x-auto">
           <table class="w-full text-left min-w-[1250px]">
             <thead>
-              <tr class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header uppercase tracking-wider">
+              <tr class="bg-surface-container-low text-on-surface-variant font-table-header text-table-header">
                 <th class="py-space-sm px-space-md font-semibold">Item</th>
                 <th class="py-space-sm px-space-sm font-semibold text-right">Stock ant.</th>
                 <th class="py-space-sm px-space-sm font-semibold text-right">Recebido</th>
@@ -170,7 +170,7 @@ const MESES = [
                       (change)="setStock(item, $event)"
                       [title]="item.stockAtualEditado ? 'Valor confirmado manualmente' : 'Valor calculado'"
                       class="w-20 text-right rounded px-2 py-1 font-numeric-table outline-none focus:ring-2 focus:ring-primary/30 disabled:opacity-70"
-                      [class.bg-primary-container]="item.stockAtualEditado"
+                      [class.bg-info-container]="item.stockAtualEditado"
                       [class.bg-surface-container-low]="!item.stockAtualEditado" />
                   </td>
                   <td class="py-space-sm px-space-sm text-right font-numeric-table">{{ item.saldoBalcao }}</td>
@@ -467,7 +467,7 @@ export class FechoDetailComponent {
     const base = 'inline-flex items-center px-space-sm py-0.5 rounded-full font-caption text-caption font-semibold ';
     switch (estado) {
       case 'Pronto': return base + 'bg-secondary-container text-on-secondary-container';
-      case 'Enviado': return base + 'bg-primary-container/50 text-on-primary-container';
+      case 'Enviado': return base + 'bg-info-container text-on-info-container';
       case 'Cancelado': return base + 'bg-error-container text-on-error-container';
       default: return base + 'bg-surface-container-high text-on-surface-variant';
     }

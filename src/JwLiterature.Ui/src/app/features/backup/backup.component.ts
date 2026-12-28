@@ -14,7 +14,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
         <div class="flex flex-col">
           <div class="flex items-center gap-space-md">
-            <span class="inline-flex items-center px-space-md py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-caption text-caption uppercase tracking-wide">
+            <span class="inline-flex items-center px-space-md py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-caption text-caption">
               {{ backups().length }} Backups
             </span>
           </div>
@@ -51,7 +51,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
           @for (b of backups(); track b.id) {
             <div class="group bg-surface-container-lowest rounded-xl p-space-md shadow-sm hover:shadow-md transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
               <div class="flex items-center gap-space-md min-w-0">
-                <div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shrink-0">
+                <div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-link shrink-0">
                   <span class="material-symbols-outlined text-[22px]">database</span>
                 </div>
                 <div class="flex flex-col min-w-0">
@@ -68,7 +68,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
               <div class="flex items-center gap-space-xs shrink-0 self-end sm:self-auto">
                 <button
                   aria-label="Descarregar JSON"
-                  class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors cursor-pointer"
+                  class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-link hover:bg-surface-container-high transition-colors cursor-pointer"
                   type="button"
                   (click)="descarregar(b, false)"
                   [title]="'Descarregar ' + b.fileName">
@@ -77,7 +77,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
                 <button
                   aria-label="Descarregar snapshot físico"
                   [disabled]="!b.hasPhysicalSnapshot"
-                  class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
+                  class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-link hover:bg-surface-container-high transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
                   type="button"
                   (click)="descarregar(b, true)"
                   [title]="b.hasPhysicalSnapshot ? 'Descarregar ficheiro .db' : 'Sem snapshot físico'">
@@ -85,7 +85,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
                 </button>
                 <button
                   aria-label="Restaurar"
-                  class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors cursor-pointer"
+                  class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-link hover:bg-surface-container-high transition-colors cursor-pointer"
                   type="button"
                   (click)="restaurarCandidate.set(b)">
                   <span class="material-symbols-outlined text-[19px]">settings_backup_restore</span>
@@ -109,7 +109,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
 
       <!-- Restore -->
       @if (restaurarCandidate(); as b) {
-        <app-modal (close)="closeRestore(b)">
+        <app-modal (closeEvent)="closeRestore(b)">
           <div class="flex flex-col gap-space-md">
             <div class="flex gap-space-md">
               <div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container shrink-0">
@@ -141,7 +141,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
       }
 
       @if (preview(); as p) {
-        <app-modal (close)="preview.set(null)">
+        <app-modal (closeEvent)="preview.set(null)">
           <div class="flex flex-col gap-space-md">
             <div class="flex gap-space-md">
               <div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container shrink-0">
@@ -187,7 +187,7 @@ import { LoadingSpinnerComponent } from '../../shared/components/loading-spinner
       }
 
       @if (restoreResult(); as r) {
-        <app-modal (close)="restoreResult.set(null)">
+        <app-modal (closeEvent)="restoreResult.set(null)">
           <div class="flex flex-col gap-space-md items-center text-center">
             <div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center">
               <span class="material-symbols-outlined text-[24px] text-on-secondary-container">check</span>
